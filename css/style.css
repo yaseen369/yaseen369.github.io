@@ -186,6 +186,7 @@ section { position: relative; }
 .tags li { font-family: var(--display); font-weight: 600; font-size: .88rem; padding: 5px 12px; border-radius: 999px; background: var(--soft); }
 .panel-link { font-family: var(--display); font-weight: 700; color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 2px; }
 .panel-link:hover { color: var(--fg); }
+.panel-links { display: flex; flex-wrap: wrap; gap: 10px 24px; }
 
 @media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
   /* JS sets .work height so vertical scroll drives the sideways movement */
