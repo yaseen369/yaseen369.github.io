@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yaseen Abdelrhman, Software Engineer</title>
-<meta name="description" content="Yaseen Abdelrhman is a software engineer who builds backend and AI-powered web apps. Try live demos of Recrify, CleanCut, a web performance tester and a Java system built in Turkish and English.">
+<meta name="description" content="Yaseen Abdelrhman is a software engineer who builds backend and AI-powered web apps. Try live demos of Recrify, Job Helper, CleanCut, a web performance tester and a Java system built in Turkish and English.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Yaseen Abdelrhman, Software Engineer">
 <meta property="og:description" content="Backend and AI-powered web apps, with live demos you can try in the browser.">
@@ -75,7 +75,7 @@
 
   <!-- INTRO: words light up as you scroll -->
   <section class="intro" aria-label="About me">
-    <p class="scrub-text">I'm a software engineer who graduated from Near East University in 2026 and now lives in Riyadh. I like the backend: designing APIs, shaping data, and wiring AI models into products people actually use. Below are four of my projects, each with something you can try or explore.</p>
+    <p class="scrub-text">I'm a software engineer who graduated from Near East University in 2026 and now lives in Riyadh. I like the backend: designing APIs, shaping data, and wiring AI models into products people actually use. Below are five of my projects, each with something you can try or explore.</p>
   </section>
 
   <!-- WORK: pinned horizontal scroll on desktop, stacked on mobile -->
@@ -84,7 +84,7 @@
       <div class="work-head">
         <h2 id="work-title">Selected work</h2>
         <div class="work-progress" aria-hidden="true"><span class="work-progress-bar"></span></div>
-        <p class="work-count" aria-hidden="true"><span class="work-count-now">1</span> / 4</p>
+        <p class="work-count" aria-hidden="true"><span class="work-count-now">1</span> / 5</p>
       </div>
       <div class="work-track">
 
@@ -130,6 +130,33 @@
                 <li data-resume="66" data-interview="55" data-email="yusuf.a@example.com"><span class="rank-pos">4</span><span class="rank-name">Yusuf A.</span><span class="rank-meter"><span></span></span><span class="rank-score">62</span><span class="rank-sub">Resume 66, interview 55</span></li>
               </ol>
               <p class="demo-foot">Final score = resume × weight + interview × (1 − weight), the same formula Recrify uses.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- JOB HELPER -->
+        <article class="panel" id="jobhelper">
+          <div class="panel-info">
+            <p class="panel-kicker">Personal project, 2026</p>
+            <h3>Job Helper</h3>
+            <p>A free, bilingual web app for job seekers. It searches six open job sites and about 190 company <button type="button" class="term" data-tip="Greenhouse, Lever, Ashby and Workable career pages. Each one publishes a public API, so the app can list a company's jobs directly.">career pages</button> at once and ranks every job against your CV. For any job, an <button type="button" class="term" data-tip="Workers AI on Cloudflare, with two backup models if the first one fails or answers badly.">LLM</button> writes a cover letter, stronger CV points and an email in English or Arabic, and a tracker keeps your applications.</p>
+            <ul class="tags"><li tabindex="0" data-tip="Serverless platform. Runs the app&#x27;s API and serves the site for free.">Cloudflare Workers</li><li tabindex="0" data-tip="Language models on Cloudflare. Write the letters and pick job titles from the CV.">Workers AI</li><li tabindex="0" data-tip="The whole app, front end and API, with no framework or build step.">JavaScript</li><li tabindex="0" data-tip="Each job site is asked in its own request, and results are cached so the site stays fast and free.">REST APIs</li><li tabindex="0" data-tip="Runs the tests on every push and puts the new version live when they pass.">GitHub Actions</li><li tabindex="0" data-tip="Right-to-left layout and Arabic answers, side by side with English.">Arabic and English</li></ul>
+            <p class="panel-links"><a class="panel-link" href="https://hiring-tracker.yaseen369.workers.dev" data-cursor="Open">Open the live app</a> <a class="panel-link" href="https://github.com/yaseen369/hiring-tracker" data-cursor="Code">View code on GitHub</a></p>
+          </div>
+          <div class="demo demo-jobs" aria-labelledby="jobs-title">
+            <div class="demo-bar"><span id="jobs-title">Try it: search, pick a job, get a letter</span><span class="demo-note">Sample data</span></div>
+            <div class="jobs-top">
+              <p class="jobs-query"><span class="jobs-q">Python developer</span> <span class="jobs-cv">CV: Python, FastAPI, PostgreSQL, Git</span></p>
+              <div class="seg jobs-lang" role="group" aria-label="Letter language">
+                <button type="button" class="seg-btn is-on" data-lang="en" aria-pressed="true">English</button>
+                <button type="button" class="seg-btn" data-lang="ar" aria-pressed="false" lang="ar">العربية</button>
+              </div>
+            </div>
+            <p class="jobs-status" aria-live="polite"></p>
+            <ol class="jobs-list"></ol>
+            <div class="jobs-detail" aria-live="polite"></div>
+            <div class="jobs-controls">
+              <button type="button" class="chip-btn jobs-search">Search 6 sites</button>
             </div>
           </div>
         </article>
@@ -228,7 +255,7 @@
 
   <!-- NUMBERS -->
   <section class="numbers" aria-label="At a glance">
-    <div class="num"><span class="odo" data-value="4">4</span><p>projects you can try or explore above</p></div>
+    <div class="num"><span class="odo" data-value="5">5</span><p>projects you can try or explore above</p></div>
     <div class="num"><span class="odo" data-value="3">3</span><p>languages spoken: Arabic, Turkish, English</p></div>
   </section>
 
@@ -268,8 +295,8 @@
   <section class="skills" aria-labelledby="skills-title">
     <h2 id="skills-title" class="split">What I work with</h2>
     <dl class="skill-grid">
-      <div><dt>Languages</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify perf">Python</button></li><li><button type="button" class="skill" data-used="activity">Java</button></li><li><button type="button" class="skill" data-used="cleancut top">JavaScript</button></li><li><button type="button" class="skill" data-used="itcenter">TypeScript</button></li><li><button type="button" class="skill" data-used="recrify perf">SQL</button></li></ul></dd></div>
-      <div><dt>Backend</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify">FastAPI</button></li><li><button type="button" class="skill" data-used="bootcamp">Flask</button></li><li><button type="button" class="skill" data-used="cleancut">Node.js</button></li><li><button type="button" class="skill" data-used="cleancut">Express</button></li><li><button type="button" class="skill" data-used="recrify cleancut">REST APIs</button></li><li><button type="button" class="skill" data-used="recrify">WebSockets</button></li></ul></dd></div>
+      <div><dt>Languages</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify perf">Python</button></li><li><button type="button" class="skill" data-used="activity">Java</button></li><li><button type="button" class="skill" data-used="jobhelper cleancut top">JavaScript</button></li><li><button type="button" class="skill" data-used="itcenter">TypeScript</button></li><li><button type="button" class="skill" data-used="recrify perf">SQL</button></li></ul></dd></div>
+      <div><dt>Backend</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify">FastAPI</button></li><li><button type="button" class="skill" data-used="bootcamp">Flask</button></li><li><button type="button" class="skill" data-used="cleancut">Node.js</button></li><li><button type="button" class="skill" data-used="cleancut">Express</button></li><li><button type="button" class="skill" data-used="recrify jobhelper cleancut">REST APIs</button></li><li><button type="button" class="skill" data-used="recrify">WebSockets</button></li></ul></dd></div>
       <div><dt>Frontend</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify">React</button></li><li><button type="button" class="skill" data-used="itcenter">Next.js</button></li><li><button type="button" class="skill" data-used="itcenter">Tailwind CSS</button></li><li><button type="button" class="skill" data-used="top">HTML and CSS</button></li></ul></dd></div>
       <div><dt>Data and AI</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify">PostgreSQL</button></li><li><button type="button" class="skill" data-used="perf">SQLite</button></li><li><button type="button" class="skill" data-used="recrify cleancut">Hugging Face APIs</button></li><li><button type="button" class="skill" data-used="cleancut">Whisper</button></li></ul></dd></div>
     </dl>

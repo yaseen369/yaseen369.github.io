@@ -14,7 +14,7 @@ python -m http.server 8000   # then visit http://localhost:8000
 index.html      page content and structure
 css/style.css   all styles; colours, light and dark themes and fonts are CSS variables at the top
 js/hero.js      particle name in the hero
-js/demos.js     the four project demos
+js/demos.js     the five project demos
 js/game.js      the "Fix my bugs" game
 js/main.js      cursor, scroll effects, counters, contact interactions
 js/interact.js  quiet interactions: tips, skills, headings, shortcuts
@@ -27,6 +27,7 @@ assets/         CV and Recrify screenshots
 | --- | --- | --- |
 | Particle name | `hero.js` | Draws "YASEEN" on a hidden canvas, samples its pixels into target points, then each frame springs every particle toward its target and pushes it away from the pointer. Pauses when the hero is off screen. |
 | Recrify ranking demo | `demos.js` | Recomputes `resume × w + interview × (1 − w)` for each row, re-sorts the list, and animates rows to their new places with the FLIP technique and the Web Animations API. A second tab rebuilds the HR report table (same columns and summary sentence as the real report) and can download it as CSV through a `Blob`. |
+| Job Helper demo | `demos.js` | Sample jobs arrive one site at a time (as in the real app, which asks each site in its own request), are re-sorted by how many of the CV's skills they mention, and a picked job shows matched and missing skills. "Write application" types the opening of a cover letter in English or Arabic (right to left). |
 | CleanCut demo | `demos.js` | A canvas waveform with word timestamps. A `requestAnimationFrame` loop moves the playhead, reveals words, and turns a Web Audio oscillator on over flagged words when sound is enabled. |
 | Performance Tester demo | `demos.js` | "Run a test" plays a simulated load test (1, 5, 10 and 20 users) and draws average and 95th-percentile times on a canvas chart. "Real report" shows the summary of a real run from the tool's `Test results` folder. |
 | Activity system demo | `demos.js` | A Türkçe/English switch between the two versions of the system: the Turkish Java EE web app and the layered English app. Class names come from the real code; pressing a box explains what it does. |

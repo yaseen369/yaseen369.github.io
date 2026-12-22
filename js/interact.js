@@ -108,7 +108,7 @@
 
   /* ---------- skills: point at one to see where it was used ---------- */
   const NAMES = {
-    recrify: 'Recrify', cleancut: 'CleanCut', perf: 'the Performance Tester',
+    recrify: 'Recrify', jobhelper: 'Job Helper', cleancut: 'CleanCut', perf: 'the Performance Tester',
     activity: 'the Activity & Project system', itcenter: 'my IT Center training',
     bootcamp: 'StudyBuddy at the bootcamp', top: 'this website',
   };

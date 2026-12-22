@@ -2,6 +2,7 @@
    Live project demos
    - Tabs shared by the demo cards
    - Recrify: re-rank candidates (FLIP animation) and build the HR report
+   - Job Helper: search several sites, rank jobs against a CV, write a letter
    - CleanCut: simulated waveform with flagged words, beep or mute
    - Performance Tester: a simulated load test, plus a real report
    - Activity system: the Turkish and English versions side by side
@@ -492,4 +493,90 @@ document.querySelectorAll('.tabs').forEach((list) => {
     render(b.dataset.v);
   }));
   render('en');
+})();
+
+/* ---------- Job Helper: search, rank against the CV, write a letter ---------- */
+(function jobsDemo() {
+  const root = document.querySelector('.demo-jobs');
+  if (!root) return;
+  const status = root.querySelector('.jobs-status');
+  const list = root.querySelector('.jobs-list');
+  const detail = root.querySelector('.jobs-detail');
+  const searchBtn = root.querySelector('.jobs-search');
+  const langBtns = [...root.querySelectorAll('.jobs-lang .seg-btn')];
+  const CV = ['Python', 'FastAPI', 'PostgreSQL', 'Git'];
+  // Sample jobs, one or two per site, the way the real app labels them.
+  const JOBS = [
+    { site: 'Remotive', title: 'Junior Python Developer', company: 'Brightpath Labs', skills: ['Python', 'FastAPI', 'Docker'] },
+    { site: 'Greenhouse', title: 'Backend Engineer, Python', company: 'Northwind Pay', skills: ['Python', 'PostgreSQL', 'AWS'] },
+    { site: 'Hacker News', title: 'Junior Backend Engineer', company: 'Acme Robotics', skills: ['Python', 'Git', 'Postgres'] },
+    { site: 'Arbeitnow', title: 'Python Developer (Berlin)', company: 'Gamma GmbH', skills: ['Python', 'Django', 'Git'] },
+    { site: 'Lever', title: 'Data Engineer', company: 'Atlas Analytics', skills: ['Python', 'SQL', 'Airflow'] },
+    { site: 'Himalayas', title: 'Software Engineer, APIs', company: 'Orbit', skills: ['FastAPI', 'PostgreSQL', 'Kubernetes'] },
+  ];
+  const has = (s) => CV.some((c) => c.toLowerCase() === s.toLowerCase() || (s === 'Postgres' && c === 'PostgreSQL') || (s === 'SQL' && c === 'PostgreSQL'));
+  JOBS.forEach((j) => { j.match = Math.round(30 + 65 * (j.skills.filter(has).length / j.skills.length) + (/python/i.test(j.title) ? 5 : 0)); });
+
+  const LETTER = {
+    en: (j) => `Dear ${j.company} team,\n\nI'm applying for the ${j.title} role. I build REST APIs in Python with FastAPI and PostgreSQL, and I use Git every day, which matches the ${j.skills.filter(has).join(' and ')} work you describe.`,
+    ar: (j) => `فريق ${j.company} المحترم،\n\nأتقدّم لوظيفة ${j.title}. أبني واجهات برمجية بلغة Python باستخدام FastAPI وPostgreSQL، وأستخدم Git يومياً، وهذا يناسب العمل الذي تصفونه بمهارات ${j.skills.filter(has).join(' و')}.`,
+  };
+  let lang = 'en';
+  let picked = null;
+  let timers = [];
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
+
+  function row(j) {
+    const li = document.createElement('li');
+    li.innerHTML = `<button type="button" class="job-row" aria-pressed="false"><span class="job-title">${j.title}</span><span class="job-sub">${j.company} · via ${j.site}</span><span class="rank-meter"><span style="width:${j.match}%"></span></span><span class="job-match">${j.match}%</span></button>`;
+    li.querySelector('button').addEventListener('click', () => pick(j, li));
+    return li;
+  }
+  function pick(j, li) {
+    picked = j;
+    list.querySelectorAll('.job-row').forEach((b) => { b.classList.remove('is-on'); b.setAttribute('aria-pressed', 'false'); });
+    li.querySelector('.job-row').classList.add('is-on');
+    li.querySelector('.job-row').setAttribute('aria-pressed', 'true');
+    const chips = (arr, cls) => arr.map((s) => `<span class="job-chip ${cls}">${s}</span>`).join('');
+    const missing = j.skills.filter((s) => !has(s));
+    detail.innerHTML = `<p class="job-skills"><span>In your CV</span> ${chips(j.skills.filter(has), 'yes')} ` + (missing.length ? `<span>Missing</span> ${chips(missing, 'no')}` : '<span>Nothing missing</span>') + '</p>' +
+      '<button type="button" class="chip-btn jobs-write">Write application</button><p class="job-letter"></p>';
+    detail.querySelector('.jobs-write').addEventListener('click', write);
+  }
+  function write() {
+    if (!picked) return;
+    clear();
+    const out = detail.querySelector('.job-letter');
+    const text = LETTER[lang](picked);
+    out.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    out.lang = lang;
+    if (reduceMotionDemos) { out.textContent = text; return; }
+    let i = 0;
+    const step = () => { i = Math.min(text.length, i + 3); out.textContent = text.slice(0, i); if (i < text.length) timers.push(setTimeout(step, 16)); };
+    step();
+  }
+  function search() {
+    clear();
+    list.innerHTML = '';
+    detail.innerHTML = '';
+    picked = null;
+    const shown = [];
+    JOBS.forEach((j, k) => {
+      const add = () => {
+        shown.push(j);
+        shown.sort((a, b) => b.match - a.match);
+        list.replaceChildren(...shown.map(row));
+        status.textContent = k < JOBS.length - 1 ? `Searching 6 sites… ${k + 1}/6` : `${JOBS.length} jobs, best matches first. Pick one.`;
+      };
+      if (reduceMotionDemos) add(); else timers.push(setTimeout(add, 260 * (k + 1)));
+    });
+    searchBtn.textContent = 'Search again';
+  }
+  searchBtn.addEventListener('click', search);
+  langBtns.forEach((b) => b.addEventListener('click', () => {
+    lang = b.dataset.lang;
+    langBtns.forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
+    if (picked && detail.querySelector('.job-letter').textContent) write();
+  }));
+  status.textContent = 'Press search to look through six job sites at once.';
 })();
