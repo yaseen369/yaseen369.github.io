@@ -231,6 +231,8 @@ section { position: relative; }
 
 /* Hiring Tracker: real screenshots */
 .shot-seg { margin-bottom: 12px; }
+.shot-seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+@media (max-width: 480px) { .shot-seg .seg-btn { padding: 6px 10px; font-size: .82rem; white-space: nowrap; } }
 .shot { margin: 0; }
 .shot a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid #2A3A5C; background: var(--night-2); }
 .shot a[hidden] { display: none; }

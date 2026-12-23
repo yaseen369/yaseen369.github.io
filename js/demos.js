@@ -410,7 +410,8 @@ document.querySelectorAll('.shots').forEach((root) => {
   const shots = [...root.querySelectorAll('.shot > a')];
   const cap = root.querySelector('.shot-cap');
   const CAPS = [
-    '538 real jobs for "Backend Developer", best match first.',
+    'The home page: one button to start, in English or Arabic.',
+    '533 real jobs for "Backend Developer", best match first.',
     'A job opened: the match with the CV, the skills it found, and Apply.',
     'A cover letter written in Arabic, plus CV points, an email and interview prep.',
   ];
