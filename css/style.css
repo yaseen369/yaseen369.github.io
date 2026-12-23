@@ -229,7 +229,7 @@ section { position: relative; }
 .rank-score { font-weight: 800; font-size: 1.15rem; text-align: right; font-variant-numeric: tabular-nums; }
 .rank-sub { grid-column: 2 / -1; font-size: .8rem; color: #93A0B5; font-weight: 500; }
 
-/* Job Helper: real screenshots */
+/* Hiring Tracker: real screenshots */
 .shot-seg { margin-bottom: 12px; }
 .shot { margin: 0; }
 .shot a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid #2A3A5C; background: var(--night-2); }

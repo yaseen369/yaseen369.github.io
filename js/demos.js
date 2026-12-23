@@ -2,7 +2,7 @@
    Live project demos
    - Tabs shared by the demo cards
    - Recrify: re-rank candidates (FLIP animation) and build the HR report
-   - Job Helper: screenshots of the real app, one at a time
+   - Hiring Tracker: screenshots of the real app, one at a time
    - CleanCut: simulated waveform with flagged words, beep or mute
    - Performance Tester: a simulated load test, plus a real report
    ========================================================== */
@@ -404,7 +404,7 @@ document.querySelectorAll('.tabs').forEach((list) => {
 })();
 
 
-/* ---------- Job Helper: real screenshots, one at a time ---------- */
+/* ---------- Hiring Tracker: real screenshots, one at a time ---------- */
 document.querySelectorAll('.shots').forEach((root) => {
   const btns = [...root.querySelectorAll('.shot-seg .seg-btn')];
   const shots = [...root.querySelectorAll('.shot > a')];
