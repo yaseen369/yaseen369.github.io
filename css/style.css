@@ -229,37 +229,12 @@ section { position: relative; }
 .rank-score { font-weight: 800; font-size: 1.15rem; text-align: right; font-variant-numeric: tabular-nums; }
 .rank-sub { grid-column: 2 / -1; font-size: .8rem; color: #93A0B5; font-weight: 500; }
 
-/* Job Helper demo */
-.jobs-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; margin-bottom: 12px; }
-.jobs-query { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
-.jobs-q { font-weight: 800; background: var(--night-2); border-radius: 999px; padding: 5px 12px; }
-.jobs-cv { font-size: .82rem; color: #93A0B5; font-weight: 500; }
-.jobs-status { font-size: .88rem; color: #C4CDDB; min-height: 1.4em; margin-bottom: 10px; }
-.jobs-list { list-style: none; display: grid; gap: 6px; max-height: 260px; overflow-y: auto; }
-.job-row {
-  width: 100%; display: grid; grid-template-columns: 1fr minmax(60px, 1fr) 44px; grid-template-rows: auto auto; column-gap: 12px; align-items: center;
-  text-align: left; background: var(--night-2); border-radius: 12px; padding: 9px 14px; color: var(--paper); border: 1.5px solid transparent;
-}
-.job-row:hover { border-color: #3A4B72; }
-.job-row.is-on { border-color: var(--nile-bright); }
-.job-title { font-weight: 700; grid-column: 1; }
-.job-sub { grid-column: 1; grid-row: 2; font-size: .78rem; color: #93A0B5; font-weight: 500; }
-.job-row .rank-meter { grid-column: 2; grid-row: 1 / span 2; }
-.job-row .rank-meter span { transition: none; }
-.job-match { grid-column: 3; grid-row: 1 / span 2; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
-.jobs-detail { margin-top: 12px; }
-.job-skills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .82rem; color: #93A0B5; margin-bottom: 10px; }
-.job-chip { padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: .8rem; }
-.job-chip.yes { background: var(--nile-bright); color: var(--night); }
-.job-chip.no { border: 1.5px solid var(--clash); color: #F2B8B3; }
-.job-letter { margin-top: 12px; white-space: pre-line; font-family: var(--body); font-size: .98rem; line-height: 1.55; min-height: 0; }
-.job-letter:empty { display: none; }
-.jobs-controls { margin-top: 14px; }
+/* Job Helper: real screenshots */
 .shot-seg { margin-bottom: 12px; }
 .shot { margin: 0; }
 .shot a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid #2A3A5C; background: var(--night-2); }
 .shot a[hidden] { display: none; }
-.shot img { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 800; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
 .shot figcaption { margin-top: 10px; }
 .shot-cap { color: var(--paper); font-weight: 700; }
 
