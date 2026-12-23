@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yaseen Abdelrhman, Software Engineer</title>
-<meta name="description" content="Yaseen Abdelrhman is a software engineer who builds backend and AI-powered web apps. Try live demos of Recrify, Job Helper, CleanCut, a web performance tester and a Java system built in Turkish and English.">
+<meta name="description" content="Yaseen Abdelrhman is a software engineer who builds backend and AI-powered web apps. Try live demos of Recrify, Job Helper, CleanCut and a web performance tester.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Yaseen Abdelrhman, Software Engineer">
 <meta property="og:description" content="Backend and AI-powered web apps, with live demos you can try in the browser.">
@@ -75,7 +75,7 @@
 
   <!-- INTRO: words light up as you scroll -->
   <section class="intro" aria-label="About me">
-    <p class="scrub-text">I'm a software engineer who graduated from Near East University in 2026 and now lives in Riyadh. I like the backend: designing APIs, shaping data, and wiring AI models into products people actually use. Below are five of my projects, each with something you can try or explore.</p>
+    <p class="scrub-text">I'm a software engineer who graduated from Near East University in 2026 and now lives in Riyadh. I like the backend: designing APIs, shaping data, and wiring AI models into products people actually use. Below are four of my projects, each with something you can try or explore.</p>
   </section>
 
   <!-- WORK: pinned horizontal scroll on desktop, stacked on mobile -->
@@ -84,7 +84,7 @@
       <div class="work-head">
         <h2 id="work-title">Selected work</h2>
         <div class="work-progress" aria-hidden="true"><span class="work-progress-bar"></span></div>
-        <p class="work-count" aria-hidden="true"><span class="work-count-now">1</span> / 5</p>
+        <p class="work-count" aria-hidden="true"><span class="work-count-now">1</span> / 4</p>
       </div>
       <div class="work-track">
 
@@ -144,7 +144,12 @@
             <p class="panel-links"><a class="panel-link" href="https://hiring-tracker.yaseen369.workers.dev" data-cursor="Open">Open the live app</a> <a class="panel-link" href="https://github.com/yaseen369/hiring-tracker" data-cursor="Code">View code on GitHub</a></p>
           </div>
           <div class="demo demo-jobs" aria-labelledby="jobs-title">
-            <div class="demo-bar"><span id="jobs-title">Try it: search, pick a job, get a letter</span><span class="demo-note">Sample data</span></div>
+            <div class="demo-bar"><span id="jobs-title">Try it, or see the real app</span><span class="demo-note">Sample data in Try it</span></div>
+            <div class="tabs" role="tablist" aria-label="Job Helper views">
+              <button type="button" role="tab" class="tab is-on" aria-selected="true" aria-controls="jobs-try" id="jobs-try-tab">Try it</button>
+              <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="jobs-real" id="jobs-real-tab" tabindex="-1">Real app</button>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="jobs-try" aria-labelledby="jobs-try-tab">
             <div class="jobs-top">
               <p class="jobs-query"><span class="jobs-q">Python developer</span> <span class="jobs-cv">CV: Python, FastAPI, PostgreSQL, Git</span></p>
               <div class="seg jobs-lang" role="group" aria-label="Letter language">
@@ -157,6 +162,20 @@
             <div class="jobs-detail" aria-live="polite"></div>
             <div class="jobs-controls">
               <button type="button" class="chip-btn jobs-search">Search 6 sites</button>
+            </div>
+            </div>
+            <div class="tab-panel shots" role="tabpanel" id="jobs-real" aria-labelledby="jobs-real-tab" hidden>
+              <div class="seg shot-seg" role="group" aria-label="Screen">
+                <button type="button" class="seg-btn is-on" data-shot="0" aria-pressed="true">Search</button>
+                <button type="button" class="seg-btn" data-shot="1" aria-pressed="false">Job details</button>
+                <button type="button" class="seg-btn" data-shot="2" aria-pressed="false">Arabic letter</button>
+              </div>
+              <figure class="shot">
+                <a href="assets/job-helper-search.jpg" data-cursor="Open"><img src="assets/job-helper-search.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Job Helper search page: a Backend Developer search found 538 jobs from 8 sites, with filters, links to search the same on LinkedIn and other sites, and the best match first."></a>
+                <a href="assets/job-helper-details.jpg" data-cursor="Open" hidden><img src="assets/job-helper-details.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Job details for an Associate Backend Engineer role at GitLab: a 59% match bar, the skills found in the CV, and buttons to apply or write an application."></a>
+                <a href="assets/job-helper-letter-ar.jpg" data-cursor="Open" hidden><img src="assets/job-helper-letter-ar.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="The results page with an 85% match score and a cover letter written in Arabic, right to left, with tabs for CV points, email, keywords and interview prep."></a>
+                <figcaption class="demo-foot"><span class="shot-cap">538 real jobs for "Backend Developer", best match first.</span> Screenshots from the live app on 23 December 2026, with a sample CV.</figcaption>
+              </figure>
             </div>
           </div>
         </article>
@@ -228,34 +247,13 @@
           </div>
         </article>
 
-        <!-- ACTIVITY SYSTEM -->
-        <article class="panel" id="activity">
-          <div class="panel-info">
-            <p class="panel-kicker">Final project, SWE395</p>
-            <h3>Activity &amp; Project Management System</h3>
-            <p>A Java system for logging work activities against projects, with user accounts, project codes and work-hour tracking. I built it from scratch in two languages: a Turkish version as a Java EE web app with servlets and JSP pages, and an English version with a <button type="button" class="term" data-tip="Each layer has one job and only talks to the layer below it, so a change in one place doesn't ripple everywhere.">layered</button> design, a service layer, data access objects and validation in one place.</p>
-            <ul class="tags"><li tabindex="0" data-tip="Both versions are written in Java.">Java</li><li tabindex="0" data-tip="The Turkish version's web stack: JSP pages and servlets on an application server.">Servlets and JSP</li><li tabindex="0" data-tip="Data Access Object: one class per table that hides how data is stored.">DAO pattern</li><li tabindex="0" data-tip="The whole system exists twice: once with Turkish names and screens, once in English.">Turkish and English</li></ul>
-            <a class="panel-link" href="https://github.com/yaseen369/Activity-and-Project-Management-System" data-cursor="Code">View code on GitHub</a>
-          </div>
-          <div class="demo demo-arch" aria-labelledby="arch-title">
-            <div class="demo-bar"><span id="arch-title">Explore: the system in Turkish and in English</span></div>
-            <div class="seg arch-seg" role="group" aria-label="Version">
-              <button type="button" class="seg-btn" data-v="tr" aria-pressed="false" lang="tr">Türkçe</button>
-              <button type="button" class="seg-btn is-on" data-v="en" aria-pressed="true">English</button>
-            </div>
-            <div class="arch" data-v="en"></div>
-            <p class="arch-detail" aria-live="polite"></p>
-            <div class="arch-renames"></div>
-          </div>
-        </article>
-
       </div>
     </div>
   </section>
 
   <!-- NUMBERS -->
   <section class="numbers" aria-label="At a glance">
-    <div class="num"><span class="odo" data-value="5">5</span><p>projects you can try or explore above</p></div>
+    <div class="num"><span class="odo" data-value="4">4</span><p>projects you can try or explore above</p></div>
     <div class="num"><span class="odo" data-value="3">3</span><p>languages spoken: Arabic, Turkish, English</p></div>
   </section>
 
@@ -295,7 +293,7 @@
   <section class="skills" aria-labelledby="skills-title">
     <h2 id="skills-title" class="split">What I work with</h2>
     <dl class="skill-grid">
-      <div><dt>Languages</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify perf">Python</button></li><li><button type="button" class="skill" data-used="activity">Java</button></li><li><button type="button" class="skill" data-used="jobhelper cleancut top">JavaScript</button></li><li><button type="button" class="skill" data-used="itcenter">TypeScript</button></li><li><button type="button" class="skill" data-used="recrify perf">SQL</button></li></ul></dd></div>
+      <div><dt>Languages</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify perf">Python</button></li><li><button type="button" class="skill" data-note="in my university projects">Java</button></li><li><button type="button" class="skill" data-used="jobhelper cleancut top">JavaScript</button></li><li><button type="button" class="skill" data-used="itcenter">TypeScript</button></li><li><button type="button" class="skill" data-used="recrify perf">SQL</button></li></ul></dd></div>
       <div><dt>Backend</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify">FastAPI</button></li><li><button type="button" class="skill" data-used="bootcamp">Flask</button></li><li><button type="button" class="skill" data-used="cleancut">Node.js</button></li><li><button type="button" class="skill" data-used="cleancut">Express</button></li><li><button type="button" class="skill" data-used="recrify jobhelper cleancut">REST APIs</button></li><li><button type="button" class="skill" data-used="recrify">WebSockets</button></li></ul></dd></div>
       <div><dt>Frontend</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify">React</button></li><li><button type="button" class="skill" data-used="itcenter">Next.js</button></li><li><button type="button" class="skill" data-used="itcenter">Tailwind CSS</button></li><li><button type="button" class="skill" data-used="top">HTML and CSS</button></li></ul></dd></div>
       <div><dt>Data and AI</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify">PostgreSQL</button></li><li><button type="button" class="skill" data-used="perf">SQLite</button></li><li><button type="button" class="skill" data-used="recrify cleancut">Hugging Face APIs</button></li><li><button type="button" class="skill" data-used="cleancut">Whisper</button></li></ul></dd></div>

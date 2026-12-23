@@ -255,6 +255,13 @@ section { position: relative; }
 .job-letter { margin-top: 12px; white-space: pre-line; font-family: var(--body); font-size: .98rem; line-height: 1.55; min-height: 0; }
 .job-letter:empty { display: none; }
 .jobs-controls { margin-top: 14px; }
+.shot-seg { margin-bottom: 12px; }
+.shot { margin: 0; }
+.shot a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid #2A3A5C; background: var(--night-2); }
+.shot a[hidden] { display: none; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 800; }
+.shot figcaption { margin-top: 10px; }
+.shot-cap { color: var(--paper); font-weight: 700; }
 
 /* CleanCut censor demo */
 .wave { width: 100%; height: 130px; border-radius: 12px; background: var(--night-2); }
@@ -310,33 +317,6 @@ section { position: relative; }
 .perf-table td { padding: 8px 10px 8px 0; border-bottom: 1px solid #1E2B4D; white-space: nowrap; }
 .perf-table td.bad { color: #FF8A80; font-weight: 700; }
 .perf-table td.ok { color: var(--nile-bright); font-weight: 700; }
-
-/* Activity system: architecture before and after */
-.arch-seg { margin-bottom: 16px; }
-.arch { display: grid; gap: 0; }
-.arch-layer { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: center; }
-.arch-label { font-size: .78rem; font-weight: 700; color: #93A0B5; }
-.arch-boxes { display: flex; flex-wrap: wrap; gap: 6px; }
-.arch-box {
-  font-family: ui-monospace, Consolas, "Liberation Mono", monospace; font-size: .78rem; font-weight: 600;
-  padding: 7px 10px; border-radius: 8px; background: var(--night-2); border: 1.5px solid #2A3A5C; color: #D5DCE6;
-  transition: border-color .2s, background-color .2s, color .2s;
-  animation: boxIn .5s var(--ease-out) both; animation-delay: calc(var(--i) * 35ms);
-}
-.arch-box:hover { border-color: var(--nile-bright); }
-.arch-box.is-warn { border-color: rgba(217, 83, 74, .75); }
-.arch-box.is-on { background: var(--nile-bright); border-color: var(--nile-bright); color: var(--night); }
-.arch-box.is-warn.is-on { background: var(--clash); border-color: var(--clash); color: #fff; }
-@keyframes boxIn { from { opacity: 0; transform: translateY(6px) scale(.96); } }
-.arch-arrow { display: block; height: 16px; margin-left: 100px; width: 2px; background: #2A3A5C; position: relative; }
-.arch-arrow::after { content: ""; position: absolute; left: -3px; bottom: 0; border: 4px solid transparent; border-top-color: #2A3A5C; border-bottom: 0; }
-.arch-detail { margin-top: 14px; min-height: 4.6em; padding: 10px 12px; border-radius: 10px; background: var(--night-2); font-size: .9rem; font-weight: 500; line-height: 1.45; color: #C4CDDB; }
-.arch-detail b { color: var(--paper); font-family: ui-monospace, Consolas, monospace; font-size: .85rem; margin-right: 4px; }
-.arch-renames { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
-.arch-renames-label { font-size: .78rem; font-weight: 700; color: #93A0B5; margin-right: 4px; }
-.rename { font-family: ui-monospace, Consolas, monospace; font-size: .74rem; padding: 3px 9px; border-radius: 999px; border: 1px solid #2A3A5C; color: #93A0B5; }
-.rename .tr { color: var(--sand); }
-.rename b { color: var(--nile-bright); font-weight: 600; }
 
 /* ---------- numbers ---------- */
 .numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; gap: 28px; padding: clamp(70px, 12vh, 140px) var(--gutter); }
@@ -515,8 +495,6 @@ kbd { font-family: ui-monospace, Consolas, monospace; font-size: .85em; padding:
   .rank-list li { grid-template-columns: 30px 1fr 44px; }
   .rank-meter { grid-column: 2 / -1; grid-row: 3; margin-top: 6px; }
   .quote { text-align: left; margin-left: 0; }
-  .arch-layer { grid-template-columns: 1fr; gap: 6px; }
-  .arch-arrow { margin-left: 18px; height: 14px; margin-top: 4px; }
   .tab { padding: 8px 9px 11px; font-size: .88rem; }
   /* On phones the report drops the email column so the scores stay in view. */
   .report-doc { padding: 14px 12px 12px; }

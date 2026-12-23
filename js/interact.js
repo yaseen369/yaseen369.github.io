@@ -109,13 +109,14 @@
   /* ---------- skills: point at one to see where it was used ---------- */
   const NAMES = {
     recrify: 'Recrify', jobhelper: 'Job Helper', cleancut: 'CleanCut', perf: 'the Performance Tester',
-    activity: 'the Activity & Project system', itcenter: 'my IT Center training',
+    itcenter: 'my IT Center training',
     bootcamp: 'StudyBuddy at the bootcamp', top: 'this website',
   };
   const readout = $('.skill-used');
   const defaultText = readout ? readout.textContent : '';
   let pinned = null;
   function describe(btn) {
+    if (!btn.dataset.used) { readout.innerHTML = `I used <b>${btn.textContent}</b> ${btn.dataset.note || 'in my studies'}.`; return; }
     const ids = btn.dataset.used.split(' ');
     const links = ids.map((id) => `<button type="button" class="go" data-go="${id}">${NAMES[id]}</button>`);
     const list = links.length > 1 ? links.slice(0, -1).join(', ') + ' and ' + links[links.length - 1] : links[0];

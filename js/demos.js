@@ -2,10 +2,9 @@
    Live project demos
    - Tabs shared by the demo cards
    - Recrify: re-rank candidates (FLIP animation) and build the HR report
-   - Job Helper: search several sites, rank jobs against a CV, write a letter
+   - Job Helper: search several sites, rank jobs against a CV, write a letter; real screenshots
    - CleanCut: simulated waveform with flagged words, beep or mute
    - Performance Tester: a simulated load test, plus a real report
-   - Activity system: the Turkish and English versions side by side
    ========================================================== */
 const reduceMotionDemos = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -404,96 +403,6 @@ document.querySelectorAll('.tabs').forEach((list) => {
   line('Ready. This tab simulates a target so you can see the steps.', 'dim');
 })();
 
-/* ---------- Activity & Project Management: Turkish and English versions ---------- */
-(function archDemo() {
-  const root = document.querySelector('.demo-arch');
-  if (!root) return;
-  const stage = root.querySelector('.arch');
-  const detail = root.querySelector('.arch-detail');
-  const names = root.querySelector('.arch-renames');
-  const btns = [...root.querySelectorAll('.seg-btn')];
-
-  // Class and page names are taken from the real code of each version.
-  const VERSIONS = {
-    tr: {
-      intro: 'The Turkish version is a Java EE web app. Pick a box to see what each part does.',
-      layers: [
-        ['Pages', [
-          ['faaliyet.jsp', 'The activity form, where a user logs a day of work: date, hours, project, work done and location. On success it shows "Faaliyetiniz başarıyla eklenmiştir" (your activity was added successfully).'],
-          ['tarihSor.jsp', 'Asks for a date range and a project before listing activities. "Tarih sor" means "ask for the date".'],
-          ['faaliyetSonuc.jsp', 'Lists the activities found for that date range, where each one can be edited or deleted.'],
-          ['faaliyetRapor.jsp', 'The activity report page.'],
-        ]],
-        ['Servlet', [
-          ['FaaliyetServlet', 'Adds, updates, lists and deletes activities. It reads and checks each form, keeps the user\'s lists in the session and chooses the next page.'],
-          ['FormVerifier', 'Checks every form field by type, such as dates and text, before anything is saved. Errors come back as Hata, Turkish for "error".'],
-        ]],
-        ['Data', [
-          ['FaaliyetDS', 'The data source the servlet calls: faaliyetEkle (add), faaliyetGuncelle (update), faaliyetGoster (list) and faaliyetSil (delete).'],
-        ]],
-        ['Model', [
-          ['Faaliyet', 'An activity, with fields such as tarih (date), calismaSaati (work hours) and projeKod (project code).'],
-          ['Kullanici', 'A user account.'],
-          ['Proje', 'A project with its code and name.'],
-        ]],
-      ],
-    },
-    en: {
-      intro: 'The English version has one job per layer, and each layer only talks to the one below. Pick a box to see what it does.',
-      layers: [
-        ['Wiring', [
-          ['AppConfig', 'Creates each DAO and the service once and hands them out, so no class builds its own dependencies.'],
-        ]],
-        ['Service', [
-          ['ActivityService', 'addActivity checks the data with ValidationUtil, makes sure the project and the user exist, then saves through ActivityDAO. Anything wrong is thrown as an ActivityException with a clear message.'],
-        ]],
-        ['Rules', [
-          ['ValidationUtil', 'Every check in one place: isValidString, isValidProjectCode (P followed by three digits) and isValidDate (no dates in the future).'],
-          ['ActivityException', 'One exception type for business errors, so every problem reaches the user with a clear message.'],
-        ]],
-        ['Data', [
-          ['ActivityDAO', 'saveActivity, getAllActivities and getActivityByProjectCode. Storage details stay inside this layer.'],
-          ['ProjectDAO', 'Saves projects and finds one by its code.'],
-          ['UserDAO', 'Saves users and checks a password with verifyUser.'],
-        ]],
-        ['Model', [
-          ['Activity', 'An activity, with fields such as date, workHours, projectCode and workLocation.'],
-          ['Project', 'A project with its code and name.'],
-          ['User', 'A user, with password checking kept inside the class.'],
-        ]],
-      ],
-    },
-  };
-  const PAIRS = [['Faaliyet', 'Activity'], ['Kullanici', 'User'], ['Proje', 'Project'], ['tarih', 'date'], ['calismaSaati', 'workHours'], ['projeKod', 'projectCode']];
-
-  names.innerHTML = '<span class="arch-renames-label">Same names in both</span>' +
-    PAIRS.map(([tr, en]) => `<span class="rename"><span class="tr" lang="tr">${tr}</span> <span aria-hidden="true">=</span><span class="sr-only">is</span> <b>${en}</b></span>`).join('');
-
-  function render(v) {
-    const ver = VERSIONS[v];
-    stage.dataset.v = v;
-    let n = 0;
-    stage.innerHTML = ver.layers.map(([label, boxes], li) =>
-      (li ? '<span class="arch-arrow" aria-hidden="true"></span>' : '') +
-      `<div class="arch-layer"><span class="arch-label">${label}</span><div class="arch-boxes">` +
-      boxes.map(([name]) => `<button type="button" class="arch-box" style="--i:${n++}" aria-pressed="false">${name}</button>`).join('') +
-      '</div></div>'
-    ).join('');
-    detail.textContent = ver.intro;
-    const lookup = Object.fromEntries(ver.layers.flatMap(([, boxes]) => boxes.map(([name, text]) => [name, text])));
-    stage.querySelectorAll('.arch-box').forEach((b) => b.addEventListener('click', () => {
-      const on = b.getAttribute('aria-pressed') !== 'true';
-      stage.querySelectorAll('.arch-box').forEach((x) => { x.classList.remove('is-on'); x.setAttribute('aria-pressed', 'false'); });
-      if (on) { b.classList.add('is-on'); b.setAttribute('aria-pressed', 'true'); }
-      detail.innerHTML = on ? `<b>${b.textContent}</b> ${lookup[b.textContent]}` : ver.intro;
-    }));
-  }
-  btns.forEach((b) => b.addEventListener('click', () => {
-    btns.forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
-    render(b.dataset.v);
-  }));
-  render('en');
-})();
 
 /* ---------- Job Helper: search, rank against the CV, write a letter ---------- */
 (function jobsDemo() {
@@ -580,3 +489,21 @@ document.querySelectorAll('.tabs').forEach((list) => {
   }));
   status.textContent = 'Press search to look through six job sites at once.';
 })();
+
+/* ---------- Real screenshots: one at a time ---------- */
+document.querySelectorAll('.shots').forEach((root) => {
+  const btns = [...root.querySelectorAll('.shot-seg .seg-btn')];
+  const shots = [...root.querySelectorAll('.shot > a')];
+  const cap = root.querySelector('.shot-cap');
+  const CAPS = [
+    '538 real jobs for "Backend Developer", best match first.',
+    'A job opened: the match with the CV, the skills it found, and Apply.',
+    'A cover letter written in Arabic, plus CV points, an email and interview prep.',
+  ];
+  btns.forEach((btn) => btn.addEventListener('click', () => {
+    const n = Number(btn.dataset.shot);
+    btns.forEach((b) => { const on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+    shots.forEach((a, i) => { a.hidden = i !== n; });
+    if (cap) cap.textContent = CAPS[n];
+  }));
+});
