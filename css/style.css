@@ -211,6 +211,7 @@ section { position: relative; }
 
 /* Recrify ranking demo */
 .rank-slider { display: block; margin-bottom: 18px; }
+.rank-slider[hidden] { display: none; }
 .rank-weights { display: flex; justify-content: space-between; font-size: .95rem; color: #C4CDDB; margin-bottom: 8px; }
 .rank-weights b { color: var(--paper); font-variant-numeric: tabular-nums; }
 .rank-slider input { width: 100%; accent-color: var(--nile-bright); height: 28px; }

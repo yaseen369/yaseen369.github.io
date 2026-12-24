@@ -419,9 +419,16 @@ document.querySelectorAll('.shots').forEach((root) => {
     const n = Number(btn.dataset.shot);
     btns.forEach((b) => { const on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
     shots.forEach((a, i) => { a.hidden = i !== n; });
-    if (cap) cap.textContent = CAPS[n];
+    if (cap) cap.textContent = btn.dataset.cap || CAPS[n];
   }));
 });
+
+/* Recrify: the weight slider only applies to the report and ranking, so hide it on the real-app tab. */
+(() => {
+  const tabs = document.querySelector('.demo-rank .tabs');
+  const slider = document.querySelector('.demo-rank .rank-slider');
+  if (tabs && slider) tabs.addEventListener('tabchange', (e) => { slider.hidden = e.detail === 'app-tab'; });
+})();
 
 /* ---------- Screenshot viewer with a Back button ----------
    A screenshot opens over the page instead of as a bare image, so there is always a way back:
