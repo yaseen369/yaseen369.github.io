@@ -433,7 +433,10 @@ document.querySelectorAll('.shots').forEach((root) => {
   const cap = viewer.querySelector('figcaption');
   const backBtn = viewer.querySelector('.viewer-back');
   let opener = null;
+  let savedY = 0;
+  const restore = () => window.scrollTo({ top: savedY, left: 0, behavior: 'instant' });
   function open(a) {
+    savedY = window.scrollY;
     const thumb = a.querySelector('img');
     img.src = a.getAttribute('href');
     img.alt = thumb ? thumb.alt : '';
@@ -449,6 +452,8 @@ document.querySelectorAll('.shots').forEach((root) => {
     if (viewer.hidden) return;
     viewer.hidden = true;
     document.documentElement.classList.remove('viewer-open');
+    restore(); // the page stays where it was, on the same project
+    requestAnimationFrame(restore);
     if (opener) opener.focus({ preventScroll: true });
   }
   function close() {
