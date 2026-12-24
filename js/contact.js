@@ -19,6 +19,15 @@
   }
   globalThis.portfolioContactUrl = contactUrl; // for tests
 
+  // The Email and WhatsApp buttons above pick that choice in the form and move to it.
+  document.querySelectorAll("a[data-via]").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    const pick = form.querySelector(`input[name="via"][value="${a.dataset.via}"]`);
+    if (pick) { pick.checked = true; form.dispatchEvent(new Event("change")); }
+    form.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    $("cfText").focus({ preventScroll: true });
+  }));
+
   form.addEventListener("change", () => { $("cfSend").textContent = via() === "whatsapp" ? "Open WhatsApp" : "Open email"; });
   form.addEventListener("submit", (e) => {
     e.preventDefault();
