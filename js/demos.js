@@ -422,3 +422,51 @@ document.querySelectorAll('.shots').forEach((root) => {
     if (cap) cap.textContent = CAPS[n];
   }));
 });
+
+/* ---------- Screenshot viewer with a Back button ----------
+   A screenshot opens over the page instead of as a bare image, so there is always a way back:
+   the Back button, Esc, a tap outside the picture, or the browser's and phone's back button. */
+(() => {
+  const viewer = document.querySelector('.viewer');
+  if (!viewer) return;
+  const img = viewer.querySelector('img');
+  const cap = viewer.querySelector('figcaption');
+  const backBtn = viewer.querySelector('.viewer-back');
+  let opener = null;
+  function open(a) {
+    const thumb = a.querySelector('img');
+    img.src = a.getAttribute('href');
+    img.alt = thumb ? thumb.alt : '';
+    const shotCap = a.closest('.shots') && a.closest('.shots').querySelector('.shot-cap');
+    cap.textContent = shotCap ? shotCap.textContent : '';
+    opener = a;
+    viewer.hidden = false;
+    document.documentElement.classList.add('viewer-open');
+    try { history.pushState({ viewer: true }, ''); } catch (e) { /* ignore */ }
+    backBtn.focus();
+  }
+  function hide() {
+    if (viewer.hidden) return;
+    viewer.hidden = true;
+    document.documentElement.classList.remove('viewer-open');
+    if (opener) opener.focus({ preventScroll: true });
+  }
+  function close() {
+    if (history.state && history.state.viewer) history.back(); // popstate hides it
+    else hide();
+  }
+  document.querySelectorAll('.shot > a').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; // new tab still works
+    e.preventDefault();
+    open(a);
+  }));
+  backBtn.addEventListener('click', close);
+  viewer.addEventListener('click', (e) => { if (e.target === viewer || e.target.classList.contains('viewer-fig')) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (viewer.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'Tab') { e.preventDefault(); backBtn.focus(); }
+    if (e.key !== 'Enter' && e.key !== ' ') e.stopImmediatePropagation(); // page shortcuts wait until it closes
+  }, true);
+  window.addEventListener('popstate', hide);
+})();
