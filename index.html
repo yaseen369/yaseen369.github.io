@@ -46,7 +46,7 @@
       <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
       <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
-    <a class="nav-cv magnetic" href="assets/Yaseen_Abdelrhman_CV.pdf" download>Download CV</a>
+    <a class="nav-cv magnetic" href="assets/Yaseen_Abdelrhman_CV.pdf" download target="_blank" rel="noopener noreferrer">Download CV</a>
   </div>
 </header>
 
@@ -60,8 +60,8 @@
       <p class="hero-lede reveal-lines">I build backend and AI-powered web apps, from LLM resume screening to speech-to-text video tools.</p>
       <div class="hero-actions">
         <a class="btn btn-light magnetic" href="#work">See my work</a>
-        <a class="btn btn-ghost magnetic" href="https://github.com/yaseen369">GitHub</a>
-        <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/yaseen-abdelrhman-905aaa253">LinkedIn</a>
+        <a class="btn btn-ghost magnetic" href="https://github.com/yaseen369" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/yaseen-abdelrhman-905aaa253" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </div>
     <div class="hero-foot">
@@ -95,7 +95,7 @@
             <h3>Recrify</h3>
             <p>An AI hiring tool for HR teams. It scores each resume against the job with an <button type="button" class="term" data-tip="A large language model, the kind of AI behind chat assistants. Recrify sends it the resume and the job and gets back a structured score.">LLM</button>, interviews the candidate live over <button type="button" class="term" data-tip="A connection that stays open, so the server can send each interview question the moment it is ready.">WebSockets</button>, and ranks everyone by a <button type="button" class="term" data-tip="Resume score × weight + interview score × (1 − weight). Try the slider to see it change the ranking.">weighted final score</button>.</p>
             <ul class="tags"><li tabindex="0" data-tip="UI library. Recrify&#x27;s candidate portal and HR dashboard are built with it.">React</li><li tabindex="0" data-tip="Python web framework. Runs Recrify&#x27;s API and its interview sessions.">FastAPI</li><li tabindex="0" data-tip="Relational database. Stores Recrify&#x27;s jobs, applicants and interview records.">PostgreSQL</li><li tabindex="0" data-tip="Live two-way connection. Streams interview questions and answers.">WebSockets</li><li tabindex="0" data-tip="Large language models. Score the resumes and write the interview feedback.">LLMs</li><li tabindex="0" data-tip="Live on Cloudflare Pages, with the API on Railway and Llama 3.3 on Cloudflare Workers AI.">Cloudflare</li></ul>
-            <p class="panel-links"><a class="panel-link" href="https://recrify.pages.dev" data-cursor="Open">Open the live app</a> <a class="panel-link" href="https://github.com/yaseen369/Recrify" data-cursor="Code">View code on GitHub</a></p>
+            <p class="panel-links"><a class="panel-link" href="https://recrify.pages.dev" data-cursor="Open" target="_blank" rel="noopener noreferrer">Open the live app</a> <a class="panel-link" href="https://github.com/yaseen369/Recrify" data-cursor="Code" target="_blank" rel="noopener noreferrer">View code on GitHub</a></p>
           </div>
           <div class="demo demo-rank" aria-labelledby="rank-title">
             <div class="demo-bar"><span id="rank-title">Try it: change the weights, watch the HR report update</span><span class="demo-note">Sample data</span></div>
@@ -141,7 +141,7 @@
             <h3>Hiring Tracker</h3>
             <p>A free, bilingual web app for job seekers. It searches nine open job sites, among them the talabat and Bosch hiring pages for Egypt and the Gulf, and about 190 company <button type="button" class="term" data-tip="Greenhouse, Lever, Ashby and Workable career pages. Each one publishes a public API, so the app can list a company's jobs directly.">career pages</button> at once and ranks every job against your CV. For any job, an <button type="button" class="term" data-tip="Workers AI on Cloudflare, with two backup models if the first one fails or answers badly.">LLM</button> writes a cover letter, stronger CV points and an email in English or Arabic, and a tracker keeps your applications.</p>
             <ul class="tags"><li tabindex="0" data-tip="Serverless platform. Runs the app&#x27;s API and serves the site for free.">Cloudflare Workers</li><li tabindex="0" data-tip="Language models on Cloudflare. Write the letters and pick job titles from the CV.">Workers AI</li><li tabindex="0" data-tip="The whole app, front end and API, with no framework or build step.">JavaScript</li><li tabindex="0" data-tip="Each job site is asked in its own request, and results are cached so the site stays fast and free.">REST APIs</li><li tabindex="0" data-tip="Runs the tests on every push and puts the new version live when they pass.">GitHub Actions</li><li tabindex="0" data-tip="Right-to-left layout and Arabic answers, side by side with English.">Arabic and English</li></ul>
-            <p class="panel-links"><a class="panel-link" href="https://hiring-tracker.yaseen369.workers.dev" data-cursor="Open">Open the live app</a> <a class="panel-link" href="https://github.com/yaseen369/hiring-tracker" data-cursor="Code">View code on GitHub</a></p>
+            <p class="panel-links"><a class="panel-link" href="https://hiring-tracker.yaseen369.workers.dev" data-cursor="Open" target="_blank" rel="noopener noreferrer">Open the live app</a> <a class="panel-link" href="https://github.com/yaseen369/hiring-tracker" data-cursor="Code" target="_blank" rel="noopener noreferrer">View code on GitHub</a></p>
           </div>
           <div class="demo demo-jobs" aria-labelledby="jobs-title">
             <div class="demo-bar"><span id="jobs-title">The real app: home page, search, job details, a letter in Arabic</span><span class="demo-note">Screenshots</span></div>
@@ -170,7 +170,7 @@
             <h3>CleanCut</h3>
             <p>A web app that finds swear words in a video and mutes or bleeps them. A <button type="button" class="term" data-tip="NVIDIA's Parakeet, a small speech-to-text model. The app also searches its output for each swear word directly.">speech model</button> listens to the audio right in the browser, so videos never leave your device. I first built it with Whisper and a Node.js server, then rebuilt it to run without one.</p>
             <ul class="tags"><li tabindex="0" data-tip="JavaScript on the server. Ran the first version&#x27;s backend.">Node.js</li><li tabindex="0" data-tip="Node.js web framework. Received video uploads in the first version.">Express</li><li tabindex="0" data-tip="OpenAI&#x27;s speech-to-text model. Found the words in the first versions.">Whisper</li><li tabindex="0" data-tip="Audio and video toolkit. Pulled the audio out of videos in the first version.">ffmpeg</li><li tabindex="0" data-tip="The browser&#x27;s sound engine. Mutes or beeps words during preview.">Web Audio API</li></ul>
-            <p class="panel-links"><a class="panel-link" href="https://yaseen369.github.io/CleanCut/" data-cursor="Open">Open the live app</a> <a class="panel-link" href="https://github.com/yaseen369/CleanCut" data-cursor="Code">View code on GitHub</a></p>
+            <p class="panel-links"><a class="panel-link" href="https://yaseen369.github.io/CleanCut/" data-cursor="Open" target="_blank" rel="noopener noreferrer">Open the live app</a> <a class="panel-link" href="https://github.com/yaseen369/CleanCut" data-cursor="Code" target="_blank" rel="noopener noreferrer">View code on GitHub</a></p>
           </div>
           <div class="demo demo-censor" aria-labelledby="censor-title">
             <div class="demo-bar"><span id="censor-title">Try it: play a clip and watch the flagged words</span><span class="demo-note">Simulated audio</span></div>
@@ -194,7 +194,7 @@
             <h3>Web App Performance Tester</h3>
             <p>A Python tool that stress-tests any website, API or bot. It runs <button type="button" class="term" data-tip="Many simulated users send requests at the same time, to see how response times change as traffic grows.">load tests</button>, injects failures, fires request bursts to find <button type="button" class="term" data-tip="A limit a server puts on how many requests one client can send in a short time.">rate limits</button> and runs long stability checks, then saves everything to SQLite, CSV and a PDF report.</p>
             <ul class="tags"><li tabindex="0" data-tip="The language the whole tool is written in.">Python</li><li tabindex="0" data-tip="HTTP library. Sends every test request.">requests</li><li tabindex="0" data-tip="Reads CPU and RAM usage while the tests run.">psutil</li><li tabindex="0" data-tip="Groups the results by test type and computes the summary.">pandas</li><li tabindex="0" data-tip="Draws the graphs in the PDF report.">matplotlib</li><li tabindex="0" data-tip="A file-based database. Stores every request the tool sends.">SQLite</li></ul>
-            <a class="panel-link" href="https://github.com/yaseen369/Web-Applications-test" data-cursor="Code">View code on GitHub</a>
+            <a class="panel-link" href="https://github.com/yaseen369/Web-Applications-test" data-cursor="Code" target="_blank" rel="noopener noreferrer">View code on GitHub</a>
           </div>
           <div class="demo demo-perf" aria-labelledby="perf-title">
             <div class="demo-bar"><span id="perf-title">Try it: run a load test, or open a real report</span></div>
@@ -225,7 +225,7 @@
                   </tbody>
                 </table>
               </div>
-              <p class="demo-foot">Real run against www.neu.edu.tr on 26 May 2025, 506 requests. The site never answered within the tool's 10-second timeout, and the tool caught and reported that. Its failure-injection check flagged all 15 broken endpoints. <a href="https://github.com/yaseen369/Web-Applications-test/tree/main/Test%20results">See the raw files</a></p>
+              <p class="demo-foot">Real run against www.neu.edu.tr on 26 May 2025, 506 requests. The site never answered within the tool's 10-second timeout, and the tool caught and reported that. Its failure-injection check flagged all 15 broken endpoints. <a href="https://github.com/yaseen369/Web-Applications-test/tree/main/Test%20results" target="_blank" rel="noopener noreferrer">See the raw files</a></p>
             </div>
           </div>
         </article>
@@ -330,10 +330,10 @@
   <h2 id="contact-title" class="flex-type">Let's build something</h2>
   <p class="contact-lede">I'm looking for a software engineering role, backend or AI-focused. Email is the fastest way to reach me.</p>
   <ul class="contact-links">
-    <li><a class="btn btn-ghost magnetic" href="https://github.com/yaseen369">GitHub<span class="link-sub">github.com/yaseen369</span></a></li>
-    <li><a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/yaseen-abdelrhman-905aaa253">LinkedIn<span class="link-sub">Yaseen Abdelrhman</span></a></li>
+    <li><a class="btn btn-ghost magnetic" href="https://github.com/yaseen369" target="_blank" rel="noopener noreferrer">GitHub<span class="link-sub">github.com/yaseen369</span></a></li>
+    <li><a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/yaseen-abdelrhman-905aaa253" target="_blank" rel="noopener noreferrer">LinkedIn<span class="link-sub">Yaseen Abdelrhman</span></a></li>
     <li><a class="btn btn-ghost magnetic" href="mailto:yassin.freelance.eng@gmail.com">Email<span class="link-sub">yassin.freelance.eng@gmail.com</span></a></li>
-    <li><a class="btn btn-ghost magnetic" href="https://wa.me/905488665458">WhatsApp<span class="link-sub">+90 548 866 5458</span></a></li>
+    <li><a class="btn btn-ghost magnetic" href="https://wa.me/905488665458" target="_blank" rel="noopener noreferrer">WhatsApp<span class="link-sub">+90 548 866 5458</span></a></li>
   </ul>
   <figure class="quote quote-end">
     <blockquote><p>“The best way to predict the future is to invent it.”</p></blockquote>
