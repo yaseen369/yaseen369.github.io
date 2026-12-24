@@ -3,7 +3,7 @@
    - Tabs shared by the demo cards
    - Recrify: re-rank candidates (FLIP animation) and build the HR report
    - Hiring Tracker: screenshots of the real app, one at a time
-   - CleanCut: simulated waveform with flagged words, beep or mute
+   - CleanCut: a spoken clip with flagged words, beep or mute
    - Performance Tester: a simulated load test, plus a real report
    ========================================================== */
 const reduceMotionDemos = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -133,40 +133,41 @@ document.querySelectorAll('.tabs').forEach((list) => {
   const soundBtn = root.querySelector('.censor-sound');
   const modeBtns = root.querySelectorAll('.seg-btn');
 
-  // A short fake clip. Times are in seconds, like Whisper's word timestamps.
-  // Flagged words are never shown as text, only as a blocked-out bar.
-  const DURATION = 7;
+  // A spoken clip (computer voice). Word times are in seconds, found by CleanCut's own speech model.
+  // Flagged words are never shown as text, and they are cut out of the sound file itself.
+  const clip = new Audio();
+  clip.preload = 'none';
+  clip.src = 'assets/cleancut-demo.mp3';
+  const DURATION = 6.06;
   const words = [
-    ['The', 0.2], ['build', 0.5], ['failed', 0.9], ['again,', 1.3], ['this', 1.8],
-    ['#', 2.15, true], ['bug', 2.6], ['is', 2.9], ['back.', 3.1], ['What', 3.7],
-    ['a', 3.95], ['#', 4.15, true], ['morning,', 4.6], ['time', 5.2], ['for', 5.5], ['coffee.', 5.75],
-  ].map(([text, start, bad], i, arr) => ({
-    text, start, bad: !!bad,
-    end: i < arr.length - 1 ? arr[i + 1][1] - 0.05 : start + 0.6,
-  }));
+    ['The', 0.2], ['build', 0.36], ['failed', 0.78], ['again!', 1.24], ['This', 1.72],
+    ['#', 1.95, 2.4], ['bug', 2.4], ['is', 2.78], ['back.', 3], ['What', 3.48],
+    ['a', 3.66], ['#', 3.73, 4.13], ['morning.', 4.13], ['Time', 4.84], ['for', 5.16], ['coffee.', 5.32],
+  ].map(([text, start, end]) => ({ text, start, end, bad: text === '#' }));
 
   transcriptEl.innerHTML = words
-    .map((w, i) => `<span class="tw${w.bad ? ' bad' : ''}" data-i="${i}">${w.bad ? 'xxxx' : w.text}</span>`)
+    .map((w) => `<span class="tw${w.bad ? ' bad' : ''}">${w.bad ? 'xxxx' : w.text}</span>`)
     .join(' ');
   const wordEls = transcriptEl.querySelectorAll('.tw');
 
-  // Fake amplitudes: a smooth noise envelope, louder where words are.
-  const BARS = 120;
-  const amps = Array.from({ length: BARS }, (_, i) => {
-    const t = (i / BARS) * DURATION;
-    const inWord = words.some((w) => t >= w.start && t <= w.end);
-    const base = inWord ? 0.45 + 0.4 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6)) : 0.06 + 0.05 * Math.abs(Math.sin(i));
-    return Math.min(base, 1);
-  });
+  // Loudness of the original clip, one value per bar.
+  const amps = [
+    .04, .10, .55, .58, .36, .40, .90, .98, .99, .71, .48, .35, .33, .25, .50, .55, .57, .55, .49, .37,
+    .41, .38, .22, .50, .64, .70, .53, .20, .10, .08, .04, .04, .04, .04, .28, .96, .82, .51, .20, .53,
+    .83, .72, .76, .78, .67, .54, .37, .22, .71, .86, .69, .36, .40, .46, .40, .22, .26, .62, .63, .64,
+    .39, .10, .04, .04, .06, .04, .04, .04, .04, .25, .81, .72, .63, .73, .57, .42, .39, 1.00, .64, .65,
+    .56, .62, .63, .72, .74, .77, .60, .44, .29, .15, .15, .07, .04, .04, .04, .31, .63, .67, .79, .87,
+    .85, .67, .32, .26, .59, .21, .29, .36, .77, .88, .80, .33, .27, .27, .42, .28, .17, .11, .04, .04,
+  ];
+  const BARS = amps.length;
 
   let mode = 'beep';
   let playing = false;
-  let soundOn = false;
+  let soundOn = true;
   let t = 0;
-  let last = 0;
   let w = 0, h = 0;
 
-  // Web Audio beep, created only after the visitor turns sound on.
+  // Web Audio beep, created on the first Play, because browsers only allow sound after a click.
   let audio = null, osc = null, gain = null;
   function ensureAudio() {
     if (audio) return;
@@ -180,72 +181,83 @@ document.querySelectorAll('.tabs').forEach((list) => {
   }
   function setBeep(on) {
     if (!gain) return;
-    const target = on && soundOn && mode === 'beep' && playing ? 0.08 : 0;
+    const target = on && soundOn && mode === 'beep' && playing ? 0.12 : 0;
     gain.gain.setTargetAtTime(target, audio.currentTime, 0.01);
   }
 
   function size() {
-    const rect = canvas.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = rect.width; h = rect.height;
+    w = canvas.clientWidth; h = canvas.clientHeight;
     canvas.width = w * dpr; canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     draw();
   }
 
+  const isBad = (time) => words.some((wd) => wd.bad && time >= wd.start && time < wd.end);
+
   function draw() {
     ctx.clearRect(0, 0, w, h);
     const barW = w / BARS;
-    const flagged = (time) => words.find((wd) => wd.bad && time >= wd.start && time <= wd.end);
     for (let i = 0; i < BARS; i++) {
       const time = (i / BARS) * DURATION;
-      const isBad = !!flagged(time);
-      const played = time <= t;
-      let amp = amps[i];
-      if (isBad && mode === 'mute') amp = 0.03;
+      const bad = isBad(time);
+      const amp = bad && mode === 'mute' ? 0.03 : amps[i];
       const bh = Math.max(2, amp * (h - 24));
-      ctx.fillStyle = isBad ? (mode === 'beep' ? '#D9534A' : '#5A6577') : played ? '#3CC9C0' : '#33456E';
+      ctx.fillStyle = bad ? (mode === 'beep' ? '#D9534A' : '#5A6577') : time < t ? '#3CC9C0' : '#33456E';
       ctx.fillRect(i * barW + 1, (h - bh) / 2, Math.max(1, barW - 2), bh);
     }
     // Playhead
-    const x = (t / DURATION) * w;
+    const x = Math.min(t / DURATION, 1) * w;
     ctx.fillStyle = '#F3F5F4';
     ctx.fillRect(x - 1, 6, 2, h - 12);
   }
 
-  function updateWords() {
-    let inBad = false;
-    words.forEach((wd, i) => {
-      wordEls[i].classList.toggle('said', t >= wd.start);
-      if (wd.bad && t >= wd.start && t <= wd.end) inBad = true;
-    });
-    setBeep(inBad);
+  function update() {
+    words.forEach((wd, i) => wordEls[i].classList.toggle('said', t > 0 && t >= wd.start));
+    setBeep(isBad(t));
+    draw();
   }
 
-  function tick(now) {
+  function tick() {
     if (!playing) return;
-    t += (now - last) / 1000;
-    last = now;
-    if (t > DURATION) t = 0;
-    updateWords();
-    draw();
+    t = clip.currentTime;
+    update();
     requestAnimationFrame(tick);
   }
 
+  function setPlaying(on) {
+    playing = on;
+    playBtn.textContent = on ? 'Pause' : 'Play';
+    playBtn.setAttribute('aria-pressed', on);
+    if (on) requestAnimationFrame(tick);
+    else { clip.pause(); setBeep(false); }
+  }
+
   playBtn.addEventListener('click', () => {
-    playing = !playing;
-    playBtn.textContent = playing ? 'Pause' : 'Play';
-    playBtn.setAttribute('aria-pressed', playing);
-    if (playing) { last = performance.now(); requestAnimationFrame(tick); }
-    else setBeep(false);
+    if (playing) { setPlaying(false); return; }
+    ensureAudio();
+    audio.resume();
+    setPlaying(true);
+    clip.play().catch((error) => {
+      // Pausing before the clip has loaded also ends up here, and is fine.
+      if (error.name !== 'AbortError') setPlaying(false);
+    });
+  });
+
+  // Ready to be played again from the start.
+  clip.addEventListener('ended', () => {
+    setPlaying(false);
+    clip.currentTime = 0;
+    t = 0;
+    draw();
   });
 
   soundBtn.addEventListener('click', () => {
     soundOn = !soundOn;
-    if (soundOn) { ensureAudio(); audio.resume(); }
+    clip.muted = !soundOn;
     soundBtn.textContent = soundOn ? 'Sound on' : 'Sound off';
     soundBtn.setAttribute('aria-pressed', soundOn);
-    setBeep(false);
+    setBeep(isBad(t));
   });
 
   modeBtns.forEach((btn) => btn.addEventListener('click', () => {
@@ -254,13 +266,17 @@ document.querySelectorAll('.tabs').forEach((list) => {
       b.classList.toggle('is-on', b === btn);
       b.setAttribute('aria-pressed', b === btn);
     });
+    setBeep(isBad(t));
     draw();
   }));
 
-  // Pause when scrolled away, so it doesn't beep off-screen.
+  // Pause when scrolled away or in another tab, so it doesn't play unseen.
   new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting && playing) playBtn.click();
+    if (!e.isIntersecting && playing) setPlaying(false);
   }).observe(root);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && playing) setPlaying(false);
+  });
 
   window.addEventListener('resize', size);
   size();
