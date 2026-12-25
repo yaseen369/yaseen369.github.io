@@ -267,6 +267,8 @@ section { position: relative; }
 .report-doc { background: #F7F8F6; color: var(--ink); border-radius: 12px; padding: 16px 18px 14px; }
 .report-title { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; }
 .report-meta { font-size: .8rem; font-weight: 500; color: var(--slate); margin: 2px 0 12px; }
+.json-view { margin: 0 0 12px; max-height: 330px; overflow: auto; padding: 12px 14px; border-radius: 10px; background: #0B1428; color: #C4CDDB; font-family: ui-monospace, Consolas, "Liberation Mono", monospace; font-size: .76rem; line-height: 1.5; white-space: pre; tab-size: 2; -webkit-overflow-scrolling: touch; }
+.json-view:focus-visible { outline: 2px solid var(--nile-bright); outline-offset: 2px; }
 .report-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .report-doc table { width: 100%; border-collapse: collapse; font-size: .8rem; font-variant-numeric: tabular-nums; }
 .report-doc th { background: var(--ink); color: #fff; text-align: left; padding: 6px 8px; font-weight: 700; white-space: nowrap; }
