@@ -439,11 +439,11 @@ document.querySelectorAll('.shots').forEach((root) => {
   }));
 });
 
-/* Recrify: the weight slider only applies to the report and ranking, so hide it on the real-app tab. */
+/* Recrify: the weight slider only applies to the report and ranking, so hide it on the real-app and job search tabs. */
 (() => {
   const tabs = document.querySelector('.demo-rank .tabs');
   const slider = document.querySelector('.demo-rank .rank-slider');
-  if (tabs && slider) tabs.addEventListener('tabchange', (e) => { slider.hidden = e.detail === 'app-tab'; });
+  if (tabs && slider) tabs.addEventListener('tabchange', (e) => { slider.hidden = e.detail === 'app-tab' || e.detail === 'actor-tab'; });
 })();
 
 /* ---------- Screenshot viewer with a Back button ----------

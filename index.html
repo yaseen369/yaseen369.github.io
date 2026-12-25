@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yaseen Abdelrhman, Software Engineer</title>
-<meta name="description" content="Yaseen Abdelrhman is a software engineer who builds backend and AI-powered web apps. Try live demos of Recrify, Hiring Tracker, CleanCut and a web performance tester, and see his job search Actor for Apify.">
+<meta name="description" content="Yaseen Abdelrhman is a software engineer who builds backend and AI-powered web apps. Try live demos of Recrify (with its job search Actor for Apify), Hiring Tracker, CleanCut and a web performance tester.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Yaseen Abdelrhman, Software Engineer">
 <meta property="og:description" content="Backend and AI-powered web apps, with live demos you can try in the browser.">
@@ -75,7 +75,7 @@
 
   <!-- INTRO: words light up as you scroll -->
   <section class="intro" aria-label="About me">
-    <p class="scrub-text">I'm a software engineer who graduated from Near East University in 2026 and now lives in Riyadh. I like the backend: designing APIs, shaping data, and wiring AI models into products people actually use. Below are five of my projects, each with something you can try or explore.</p>
+    <p class="scrub-text">I'm a software engineer who graduated from Near East University in 2026 and now lives in Riyadh. I like the backend: designing APIs, shaping data, and wiring AI models into products people actually use. Below are four of my projects, each with something you can try or explore.</p>
   </section>
 
   <!-- WORK: pinned horizontal scroll on desktop, stacked on mobile -->
@@ -84,7 +84,7 @@
       <div class="work-head">
         <h2 id="work-title">Selected work</h2>
         <div class="work-progress" aria-hidden="true"><span class="work-progress-bar"></span></div>
-        <p class="work-count" aria-hidden="true"><span class="work-count-now">1</span> / 5</p>
+        <p class="work-count" aria-hidden="true"><span class="work-count-now">1</span> / 4</p>
       </div>
       <div class="work-track">
 
@@ -93,9 +93,9 @@
           <div class="panel-info">
             <p class="panel-kicker">Graduation project, 2026</p>
             <h3>Recrify</h3>
-            <p>An AI hiring tool in Arabic and English. Companies post roles on their own careers page, and job seekers browse a public job board. Applicants upload a resume and take a short interview, typed or spoken, with a natural voice over <button type="button" class="term" data-tip="A connection that stays open, so the server can send each interview question the moment it is ready.">WebSockets</button>. An <button type="button" class="term" data-tip="A large language model, the kind of AI behind chat assistants. Recrify sends it the resume and the job and gets back a score with the evidence for each requirement.">LLM</button> scores each resume against <button type="button" class="term" data-tip="A requirement the candidate must have. If the CV doesn't show it, the resume score can't go above 35. Other requirements can count double or triple.">must-have</button> and weighted requirements, with evidence, and ranks everyone by a <button type="button" class="term" data-tip="Resume score × weight + interview score × (1 − weight). Try the slider to see it change the ranking.">weighted final score</button>. Companies can also upload CVs in bulk, scans read by <button type="button" class="term" data-tip="Optical character recognition: Tesseract reads the text in a photo or scanned PDF, in English and Arabic, on Recrify's own server.">OCR</button>, and export the ranking to Excel.</p>
-            <ul class="tags"><li tabindex="0" data-tip="UI library. Recrify&#x27;s candidate portal and HR dashboard are built with it.">React</li><li tabindex="0" data-tip="Python web framework. Runs Recrify&#x27;s API and its interview sessions.">FastAPI</li><li tabindex="0" data-tip="Supabase Postgres. Stores company accounts, roles, applications and decisions.">PostgreSQL</li><li tabindex="0" data-tip="Live two-way connection. Streams interview questions and answers.">WebSockets</li><li tabindex="0" data-tip="Llama 3.3 on Cloudflare Workers AI. Scores each resume and every interview answer, with reasons, and a Deepgram voice reads the questions.">LLMs</li><li tabindex="0" data-tip="Live on Cloudflare Pages, with the API on Railway and the AI on Cloudflare Workers AI.">Cloudflare</li><li tabindex="0" data-tip="Right-to-left layout, Arabic resumes and interviews, side by side with English.">Arabic and English</li></ul>
-            <p class="panel-links"><a class="panel-link" href="https://recrify.pages.dev" data-cursor="Open" target="_blank" rel="noopener noreferrer">Open the live app</a> <a class="panel-link" href="https://github.com/yaseen369/Recrify" data-cursor="Code" target="_blank" rel="noopener noreferrer">View code on GitHub</a></p>
+            <p>An AI hiring tool in Arabic and English. Applicants upload a resume and take a short interview, typed or spoken, over <button type="button" class="term" data-tip="A connection that stays open, so the server can send each interview question the moment it is ready.">WebSockets</button>; an <button type="button" class="term" data-tip="A large language model, the kind of AI behind chat assistants. Recrify sends it the resume and the job and gets back a score with the evidence for each requirement.">LLM</button> scores each resume against <button type="button" class="term" data-tip="A requirement the candidate must have. If the CV doesn't show it, the resume score can't go above 35. Other requirements can count double or triple.">must-have</button> and weighted requirements and ranks everyone by a <button type="button" class="term" data-tip="Resume score × weight + interview score × (1 − weight). Try the slider to see it change the ranking.">weighted final score</button>. Companies can bulk-upload CVs, scans read by <button type="button" class="term" data-tip="Optical character recognition: Tesseract reads the text in a photo or scanned PDF, in English and Arabic, on Recrify's own server.">OCR</button>, and export to Excel. Its job search also runs as a paid <button type="button" class="term" data-tip="A cloud program that runs on the Apify platform. People run it from the Apify Store and pay for each result.">Apify Actor</button> that pulls clean jobs from about 190 company career pages on nine <button type="button" class="term" data-tip="Applicant tracking systems: Greenhouse, Lever, Ashby, Workable, Recruitee, Personio, Teamtailor, BambooHR and Breezy HR. Each publishes a public list of a company's open jobs.">hiring systems</button>, in Arabic too.</p>
+            <ul class="tags"><li tabindex="0" data-tip="UI library. Recrify&#x27;s candidate portal and HR dashboard are built with it.">React</li><li tabindex="0" data-tip="Python web framework. Runs Recrify&#x27;s API and its interview sessions.">FastAPI</li><li tabindex="0" data-tip="JavaScript on the server. Runs the Apify Actor that collects jobs.">Node.js</li><li tabindex="0" data-tip="Supabase Postgres. Stores company accounts, roles, applications and decisions.">PostgreSQL</li><li tabindex="0" data-tip="Llama 3.3 on Cloudflare Workers AI. Scores each resume and every interview answer, with reasons, and a Deepgram voice reads the questions.">LLMs</li><li tabindex="0" data-tip="Recrify&#x27;s job search as a paid Actor on the Apify platform, with pay-per-result charging, built with the Apify SDK and tested on sample data from each site.">Apify</li><li tabindex="0" data-tip="Right-to-left layout, Arabic resumes and interviews, side by side with English.">Arabic and English</li></ul>
+            <p class="panel-links"><a class="panel-link" href="https://recrify.pages.dev" data-cursor="Open" target="_blank" rel="noopener noreferrer">Open the live app</a> <a class="panel-link" href="https://github.com/yaseen369/Recrify" data-cursor="Code" target="_blank" rel="noopener noreferrer">App code</a> <a class="panel-link" href="https://github.com/yaseen369/apify-job-search" data-cursor="Code" target="_blank" rel="noopener noreferrer">Actor code</a></p>
           </div>
           <div class="demo demo-rank" aria-labelledby="rank-title">
             <div class="demo-bar"><span id="rank-title">Try it: change the weights, watch the HR report update</span><span class="demo-note">Sample data</span></div>
@@ -103,6 +103,7 @@
               <button type="button" role="tab" class="tab is-on" aria-selected="true" aria-controls="report-view" id="report-tab">HR report</button>
               <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="rank-view" id="rank-tab" tabindex="-1">Ranking</button>
               <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="app-view" id="app-tab" tabindex="-1">The real app</button>
+              <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="actor-view" id="actor-tab" tabindex="-1">Job search (Apify)</button>
             </div>
             <label class="rank-slider">
               <span class="rank-weights"><span>Resume <b class="w-resume">60%</b></span><span>Interview <b class="w-interview">40%</b></span></span>
@@ -147,6 +148,40 @@
                 <figcaption class="demo-foot"><span class="shot-cap">The main page: one path for job seekers, one for companies.</span> From the live app, 24 December 2026, with the demo's sample candidates.</figcaption>
               </figure>
             </div>
+            <div class="tab-panel actor-panel" role="tabpanel" id="actor-view" aria-labelledby="actor-tab" hidden>
+              <p class="actor-sub">What a recruiter asks for</p>
+              <pre class="json-view json-short" tabindex="0">{
+  &quot;keywords&quot;: [&quot;python developer&quot;, &quot;محاسب&quot;],
+  &quot;location&quot;: &quot;Dubai&quot;,
+  &quot;postedWithinDays&quot;: 14,
+  &quot;seniority&quot;: [&quot;mid&quot;, &quot;senior&quot;],
+  &quot;minSalary&quot;: 200000,
+  &quot;salaryCurrency&quot;: &quot;AED&quot;,
+  &quot;onlyNewJobs&quot;: true,
+  &quot;companies&quot;: [&quot;https://jobs.lever.co/noon&quot;],
+  &quot;maxResults&quot;: 200
+}</pre>
+              <p class="actor-sub">One job it returns</p>
+              <pre class="json-view json-short" tabindex="0">{
+  &quot;title&quot;: &quot;Senior Backend Engineer (Python)&quot;,
+  &quot;company&quot;: &quot;Careem&quot;,
+  &quot;city&quot;: &quot;Dubai&quot;,
+  &quot;countryCode&quot;: &quot;AE&quot;,
+  &quot;workplaceType&quot;: &quot;onsite&quot;,
+  &quot;seniority&quot;: &quot;senior&quot;,
+  &quot;salary&quot;: {
+    &quot;min&quot;: 30000, &quot;max&quot;: 40000,
+    &quot;currency&quot;: &quot;AED&quot;, &quot;period&quot;: &quot;month&quot;,
+    &quot;yearlyMax&quot;: 480000
+  },
+  &quot;visaSponsorship&quot;: &quot;yes&quot;,
+  &quot;skills&quot;: [&quot;Python&quot;, &quot;Kubernetes&quot;],
+  &quot;applyUrl&quot;: &quot;https://boards.greenhouse.io/careem/jobs/…&quot;,
+  &quot;sourceName&quot;: &quot;Greenhouse&quot;,
+  &quot;alsoListedOn&quot;: []
+}</pre>
+              <p class="demo-foot">From a test run on sample data, shortened. Each job also has its description, posting date, job type and its page on the site it came from.</p>
+            </div>
           </div>
         </article>
 
@@ -176,58 +211,6 @@
                 <figcaption class="demo-foot"><span class="shot-cap">The home page: one button to start, in English or Arabic.</span> From the live app, 23 and 24 December 2026, with a sample CV.</figcaption>
               </figure>
             </div>
-          </div>
-        </article>
-
-        <!-- APIFY JOB SEARCH -->
-        <article class="panel" id="jobsactor">
-          <div class="panel-info">
-            <p class="panel-kicker">Personal project, 2026</p>
-            <h3>Job Search Actor for Apify</h3>
-            <p>Hiring Tracker's job search, rebuilt as a paid <button type="button" class="term" data-tip="A cloud program that runs on the Apify platform. People run it from the Apify Store and pay for each result.">Apify Actor</button> for recruiters and job seekers. It reads about 190 company career pages on nine <button type="button" class="term" data-tip="Applicant tracking systems: Greenhouse, Lever, Ashby, Workable, Recruitee, Personio, Teamtailor, BambooHR and Breezy HR. Each publishes a public list of a company's open jobs.">hiring systems</button> plus two remote job boards, and returns every job in one clean format: salary as numbers, city and country, skills, visa sponsorship, and no duplicates across sites. It searches in Arabic too, covers employers in Egypt and the Gulf, can return only the jobs that are new since the last run, and can score each job against a CV with an <button type="button" class="term" data-tip="Claude, with the user&#x27;s own Anthropic API key, writes a short summary and a CV match score with reasons.">LLM</button>.</p>
-            <ul class="tags"><li tabindex="0" data-tip="JavaScript on the server. Runs the whole Actor.">Node.js</li><li tabindex="0" data-tip="Apify&#x27;s library for storage, input and pay-per-result charging.">Apify SDK</li><li tabindex="0" data-tip="Each hiring system&#x27;s public jobs API, read with retries and timeouts so one slow site never stops a run.">REST APIs</li><li tabindex="0" data-tip="Anthropic&#x27;s API, for the optional job summaries and CV match scores.">Claude API</li><li tabindex="0" data-tip="Built-in node:test tests that run the whole Actor on sample data from each site.">Automated tests</li><li tabindex="0" data-tip="Search words, places and summaries in Arabic, side by side with English.">Arabic and English</li></ul>
-            <p class="panel-links"><a class="panel-link" href="https://github.com/yaseen369/apify-job-search" data-cursor="Code" target="_blank" rel="noopener noreferrer">View code on GitHub</a></p>
-          </div>
-          <div class="demo demo-actor" aria-labelledby="actor-title">
-            <div class="demo-bar"><span id="actor-title">What you ask for, and one job it returns</span><span class="demo-note">Example</span></div>
-            <div class="tabs" role="tablist" aria-label="Job Search Actor views">
-              <button type="button" role="tab" class="tab is-on" aria-selected="true" aria-controls="actor-in" id="actor-in-tab">Input</button>
-              <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="actor-out" id="actor-out-tab" tabindex="-1">One job</button>
-            </div>
-            <div class="tab-panel" role="tabpanel" id="actor-in" aria-labelledby="actor-in-tab">
-              <pre class="json-view" tabindex="0">{
-  &quot;keywords&quot;: [&quot;python developer&quot;, &quot;محاسب&quot;],
-  &quot;location&quot;: &quot;Dubai&quot;,
-  &quot;postedWithinDays&quot;: 14,
-  &quot;seniority&quot;: [&quot;mid&quot;, &quot;senior&quot;],
-  &quot;minSalary&quot;: 200000,
-  &quot;salaryCurrency&quot;: &quot;AED&quot;,
-  &quot;onlyNewJobs&quot;: true,
-  &quot;companies&quot;: [&quot;https://jobs.lever.co/noon&quot;],
-  &quot;maxResults&quot;: 200
-}</pre>
-            </div>
-            <div class="tab-panel" role="tabpanel" id="actor-out" aria-labelledby="actor-out-tab" hidden>
-              <pre class="json-view" tabindex="0">{
-  &quot;title&quot;: &quot;Senior Backend Engineer (Python)&quot;,
-  &quot;company&quot;: &quot;Careem&quot;,
-  &quot;city&quot;: &quot;Dubai&quot;,
-  &quot;countryCode&quot;: &quot;AE&quot;,
-  &quot;workplaceType&quot;: &quot;onsite&quot;,
-  &quot;seniority&quot;: &quot;senior&quot;,
-  &quot;salary&quot;: {
-    &quot;min&quot;: 30000, &quot;max&quot;: 40000,
-    &quot;currency&quot;: &quot;AED&quot;, &quot;period&quot;: &quot;month&quot;,
-    &quot;yearlyMax&quot;: 480000
-  },
-  &quot;visaSponsorship&quot;: &quot;yes&quot;,
-  &quot;skills&quot;: [&quot;Python&quot;, &quot;Kubernetes&quot;],
-  &quot;applyUrl&quot;: &quot;https://boards.greenhouse.io/careem/jobs/…&quot;,
-  &quot;sourceName&quot;: &quot;Greenhouse&quot;,
-  &quot;alsoListedOn&quot;: []
-}</pre>
-            </div>
-            <p class="demo-foot">The job comes from a test run on sample data and is shortened here. Each job also has its description, posting date, job type and the link to its page on the site it came from.</p>
           </div>
         </article>
 
@@ -304,7 +287,7 @@
 
   <!-- NUMBERS -->
   <section class="numbers" aria-label="At a glance">
-    <div class="num"><span class="odo" data-value="5">5</span><p>projects you can try or explore above</p></div>
+    <div class="num"><span class="odo" data-value="4">4</span><p>projects you can try or explore above</p></div>
     <div class="num"><span class="odo" data-value="3">3</span><p>languages spoken: Arabic, Turkish, English</p></div>
   </section>
 
@@ -344,8 +327,8 @@
   <section class="skills" aria-labelledby="skills-title">
     <h2 id="skills-title" class="split">What I work with</h2>
     <dl class="skill-grid">
-      <div><dt>Languages</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify perf">Python</button></li><li><button type="button" class="skill" data-note="in my university projects">Java</button></li><li><button type="button" class="skill" data-used="hiringtracker jobsactor cleancut top">JavaScript</button></li><li><button type="button" class="skill" data-used="itcenter">TypeScript</button></li><li><button type="button" class="skill" data-used="recrify perf">SQL</button></li></ul></dd></div>
-      <div><dt>Backend</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify">FastAPI</button></li><li><button type="button" class="skill" data-used="bootcamp">Flask</button></li><li><button type="button" class="skill" data-used="jobsactor cleancut">Node.js</button></li><li><button type="button" class="skill" data-used="cleancut">Express</button></li><li><button type="button" class="skill" data-used="recrify hiringtracker jobsactor cleancut">REST APIs</button></li><li><button type="button" class="skill" data-used="recrify">WebSockets</button></li></ul></dd></div>
+      <div><dt>Languages</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify perf">Python</button></li><li><button type="button" class="skill" data-note="in my university projects">Java</button></li><li><button type="button" class="skill" data-used="recrify hiringtracker cleancut top">JavaScript</button></li><li><button type="button" class="skill" data-used="itcenter">TypeScript</button></li><li><button type="button" class="skill" data-used="recrify perf">SQL</button></li></ul></dd></div>
+      <div><dt>Backend</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify">FastAPI</button></li><li><button type="button" class="skill" data-used="bootcamp">Flask</button></li><li><button type="button" class="skill" data-used="recrify cleancut">Node.js</button></li><li><button type="button" class="skill" data-used="cleancut">Express</button></li><li><button type="button" class="skill" data-used="recrify hiringtracker cleancut">REST APIs</button></li><li><button type="button" class="skill" data-used="recrify">WebSockets</button></li></ul></dd></div>
       <div><dt>Frontend</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify">React</button></li><li><button type="button" class="skill" data-used="itcenter">Next.js</button></li><li><button type="button" class="skill" data-used="itcenter">Tailwind CSS</button></li><li><button type="button" class="skill" data-used="top">HTML and CSS</button></li></ul></dd></div>
       <div><dt>Data and AI</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify">PostgreSQL</button></li><li><button type="button" class="skill" data-used="perf">SQLite</button></li><li><button type="button" class="skill" data-used="recrify cleancut">Hugging Face APIs</button></li><li><button type="button" class="skill" data-used="cleancut">Whisper</button></li><li><button type="button" class="skill" data-used="recrify">Tesseract OCR</button></li></ul></dd></div>
     </dl>
