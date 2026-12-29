@@ -75,7 +75,7 @@
 
   <!-- INTRO: words light up as you scroll -->
   <section class="intro" aria-label="About me">
-    <p class="scrub-text">I'm a software engineer who graduated from Near East University in 2026 and now lives in Riyadh. I like the backend: designing APIs, shaping data, and wiring AI models into products people actually use. Below are four of my projects, each with something you can try or explore.</p>
+    <p class="scrub-text">I'm a software engineer who graduated from Near East University in 2026 and now lives in Riyadh. I like the backend: designing APIs, shaping data, and wiring AI models into products people actually use. Below are five of my projects, each with something you can try or explore.</p>
   </section>
 
   <!-- WORK: pinned horizontal scroll on desktop, stacked on mobile -->
@@ -84,7 +84,7 @@
       <div class="work-head">
         <h2 id="work-title">Selected work</h2>
         <div class="work-progress" aria-hidden="true"><span class="work-progress-bar"></span></div>
-        <p class="work-count" aria-hidden="true"><span class="work-count-now">1</span> / 4</p>
+        <p class="work-count" aria-hidden="true"><span class="work-count-now">1</span> / 5</p>
       </div>
       <div class="work-track">
 
@@ -181,6 +181,35 @@
   &quot;alsoListedOn&quot;: []
 }</pre>
               <p class="demo-foot">From a test run on sample data, shortened. Each job also has its description, posting date, job type and its page on the site it came from.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ARHKAKA -->
+        <article class="panel" id="arhkaka">
+          <div class="panel-info">
+            <p class="panel-kicker">Personal project, 2026</p>
+            <h3>Arhkaka</h3>
+            <p>A party-games website for friends, in Arabic and English. One phone makes a room, everyone joins with a code or a QR, and 13 games run on each phone, among them Sudan Estates, a board game of Sudanese cities. Every room has <button type="button" class="term" data-tip="WebRTC: each phone talks straight to the others, with a TURN relay for phones on different networks.">voice chat</button>, and players can sign in for friends, invites and leaderboards, or just play as a guest.</p>
+            <ul class="tags"><li tabindex="0" data-tip="The whole front end: rooms, the 13 games and their animations.">React</li><li tabindex="0" data-tip="Shared types between the phones and the room server, so they never disagree.">TypeScript</li><li tabindex="0" data-tip="Each room is a Durable Object on Cloudflare that runs the game and keeps everyone in step.">Cloudflare Workers</li><li tabindex="0" data-tip="Every move reaches the other phones in real time.">WebSockets</li><li tabindex="0" data-tip="Voice chat between phones, straight from one to another.">WebRTC</li><li tabindex="0" data-tip="Accounts (Google or username), friends, stats and leaderboards, with row-level security.">Supabase</li><li tabindex="0" data-tip="Right-to-left layout and Arabic words and questions, side by side with English.">Arabic and English</li></ul>
+            <p class="panel-links"><a class="panel-link" href="https://arhkaka.yaseen369.workers.dev" data-cursor="Open" target="_blank" rel="noopener noreferrer">Open the live app</a> <a class="panel-link" href="https://github.com/yaseen369/sahra" data-cursor="Code" target="_blank" rel="noopener noreferrer">View code on GitHub</a></p>
+          </div>
+          <div class="demo demo-jobs" aria-labelledby="arhkaka-title">
+            <div class="demo-bar"><span id="arhkaka-title">The real app: home, a room, Sudan Estates, a game in Arabic</span><span class="demo-note">Screenshots</span></div>
+            <div class="shots">
+              <div class="seg shot-seg" role="group" aria-label="Screen">
+                <button type="button" class="seg-btn is-on" data-shot="0" aria-pressed="true">Home</button>
+                <button type="button" class="seg-btn" data-shot="1" aria-pressed="false">Room</button>
+                <button type="button" class="seg-btn" data-shot="2" aria-pressed="false">Sudan Estates</button>
+                <button type="button" class="seg-btn" data-shot="3" aria-pressed="false">In Arabic</button>
+              </div>
+              <figure class="shot">
+                <a href="assets/arhkaka-home.jpg?v=1" data-cursor="Open"><img src="assets/arhkaka-home.jpg?v=1" width="960" height="600" loading="lazy" decoding="async" alt="Arhkaka home page in sand and clay colours: the Arhkaka wordmark, a card to make or join a room, friends online, and 13 game tiles each in its own style."></a>
+                <a href="assets/arhkaka-lobby.jpg?v=1" data-cursor="Open" hidden><img src="assets/arhkaka-lobby.jpg?v=1" width="960" height="600" loading="lazy" decoding="async" alt="An Arhkaka room: the voice chat bar at the top, the room code with share and QR buttons, the players, and the games to pick from."></a>
+                <a href="assets/arhkaka-estates.jpg?v=1" data-cursor="Open" hidden><img src="assets/arhkaka-estates.jpg?v=1" width="960" height="600" loading="lazy" decoding="async" alt="Sudan Estates: a square board of Sudanese cities with players' tokens, a city card for sale in the middle, and the players' money and places beside it."></a>
+                <a href="assets/arhkaka-spies-ar.jpg?v=1" data-cursor="Open" hidden><img src="assets/arhkaka-spies-ar.jpg?v=1" width="960" height="600" loading="lazy" decoding="async" alt="Spymasters in Arabic, right to left: the two teams, the game log and the clue for the blue team."></a>
+                <figcaption class="demo-foot"><span class="shot-cap">The home page: make a room or join one, then pick from 13 games.</span> Screens from the app, 29 December 2026, with sample players.</figcaption>
+              </figure>
             </div>
           </div>
         </article>
@@ -327,9 +356,9 @@
   <section class="skills" aria-labelledby="skills-title">
     <h2 id="skills-title" class="split">What I work with</h2>
     <dl class="skill-grid">
-      <div><dt>Languages</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify perf">Python</button></li><li><button type="button" class="skill" data-note="in my university projects">Java</button></li><li><button type="button" class="skill" data-used="recrify hiringtracker cleancut top">JavaScript</button></li><li><button type="button" class="skill" data-used="itcenter">TypeScript</button></li><li><button type="button" class="skill" data-used="recrify perf">SQL</button></li></ul></dd></div>
-      <div><dt>Backend</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify">FastAPI</button></li><li><button type="button" class="skill" data-used="bootcamp">Flask</button></li><li><button type="button" class="skill" data-used="recrify cleancut">Node.js</button></li><li><button type="button" class="skill" data-used="cleancut">Express</button></li><li><button type="button" class="skill" data-used="recrify hiringtracker cleancut">REST APIs</button></li><li><button type="button" class="skill" data-used="recrify">WebSockets</button></li></ul></dd></div>
-      <div><dt>Frontend</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify">React</button></li><li><button type="button" class="skill" data-used="itcenter">Next.js</button></li><li><button type="button" class="skill" data-used="itcenter">Tailwind CSS</button></li><li><button type="button" class="skill" data-used="top">HTML and CSS</button></li></ul></dd></div>
+      <div><dt>Languages</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify perf">Python</button></li><li><button type="button" class="skill" data-note="in my university projects">Java</button></li><li><button type="button" class="skill" data-used="recrify hiringtracker cleancut top">JavaScript</button></li><li><button type="button" class="skill" data-used="arhkaka itcenter">TypeScript</button></li><li><button type="button" class="skill" data-used="recrify perf">SQL</button></li></ul></dd></div>
+      <div><dt>Backend</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify">FastAPI</button></li><li><button type="button" class="skill" data-used="bootcamp">Flask</button></li><li><button type="button" class="skill" data-used="recrify cleancut">Node.js</button></li><li><button type="button" class="skill" data-used="cleancut">Express</button></li><li><button type="button" class="skill" data-used="recrify hiringtracker cleancut">REST APIs</button></li><li><button type="button" class="skill" data-used="recrify arhkaka">WebSockets</button></li></ul></dd></div>
+      <div><dt>Frontend</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify arhkaka">React</button></li><li><button type="button" class="skill" data-used="itcenter">Next.js</button></li><li><button type="button" class="skill" data-used="itcenter">Tailwind CSS</button></li><li><button type="button" class="skill" data-used="top">HTML and CSS</button></li></ul></dd></div>
       <div><dt>Data and AI</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify">PostgreSQL</button></li><li><button type="button" class="skill" data-used="perf">SQLite</button></li><li><button type="button" class="skill" data-used="recrify cleancut">Hugging Face APIs</button></li><li><button type="button" class="skill" data-used="cleancut">Whisper</button></li><li><button type="button" class="skill" data-used="recrify">Tesseract OCR</button></li></ul></dd></div>
     </dl>
     <p class="skill-used" aria-live="polite">Point at a skill to see where I used it.</p>

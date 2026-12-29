@@ -18,7 +18,7 @@ js/demos.js     the project demos
 js/game.js      the "Fix my bugs" game
 js/main.js      cursor, scroll effects, counters, contact interactions
 js/interact.js  quiet interactions: tips, skills, headings, shortcuts
-assets/         CV, Recrify and Hiring Tracker screenshots
+assets/         CV, Recrify, Arhkaka and Hiring Tracker screenshots
 ```
 
 ## How the interactive parts work
@@ -27,6 +27,7 @@ assets/         CV, Recrify and Hiring Tracker screenshots
 | --- | --- | --- |
 | Particle name | `hero.js` | Draws "YASEEN" on a hidden canvas, samples its pixels into target points, then each frame springs every particle toward its target and pushes it away from the pointer. Pauses when the hero is off screen. |
 | Recrify ranking demo | `demos.js` | Recomputes `resume × w + interview × (1 − w)` for each row, re-sorts the list, and animates rows to their new places with the FLIP technique and the Web Animations API. A second tab rebuilds the HR report table (same columns and summary sentence as the real report) and can download it as CSV through a `Blob`. A "Job search (Apify)" tab shows an example input and one job that Recrify's Apify Actor returns (from a test run). |
+| Arhkaka demo | `demos.js` | Four screenshots of the party-games app (home, a room, Sudan Estates, a game in Arabic) from `assets/`, switched with the same buttons as Hiring Tracker. |
 | Hiring Tracker demo | `demos.js` | Four screenshots of the live app (home page, search results, a job's details, a cover letter in Arabic) from `assets/`, switched with buttons. |
 | CleanCut demo | `demos.js` | A spoken clip (`assets/cleancut-demo.mp3`, made with the Kokoro text-to-speech model) with word timestamps. A `requestAnimationFrame` loop follows the clip, reveals words, and turns a Web Audio oscillator on over flagged words. Those words are cut out of the file itself. |
 | Performance Tester demo | `demos.js` | "Run a test" plays a simulated load test (1, 5, 10 and 20 users) and draws average and 95th-percentile times on a canvas chart. "Real report" shows the summary of a real run from the tool's `Test results` folder. |
