@@ -193,6 +193,8 @@ section { position: relative; }
   .js .work.is-horizontal .work-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-top: 70px; }
   .js .work.is-horizontal .work-track { flex-direction: row; gap: 0; padding: 10px 0 30px; width: max-content; will-change: transform; }
   .js .work.is-horizontal .panel { width: 100vw; padding: 0 var(--gutter); }
+  /* Keep tall demo cards inside the pinned screen on shorter laptop screens */
+  .js .work.is-horizontal .shot img { max-height: max(220px, calc(100svh - 470px)); object-fit: contain; }
 }
 
 /* ---------- demo cards (shared) ---------- */
