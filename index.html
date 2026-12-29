@@ -245,7 +245,7 @@
                 <button type="button" class="seg-btn" data-shot="1" aria-pressed="false" data-cap="Every request over time: the site hit the 10-second timeout, the failure checks answered fast.">Response time</button>
                 <button type="button" class="seg-btn" data-shot="2" aria-pressed="false" data-cap="Share of requests that passed, by test.">Success rate</button>
                 <button type="button" class="seg-btn" data-shot="3" aria-pressed="false" data-cap="The PDF report the tool saved: summary and graphs pages.">PDF report</button>
-                <button type="button" class="seg-btn" data-shot="4" aria-pressed="false" data-cap="The results table from the same run.">Table</button>
+                <button type="button" class="seg-btn" data-shot="4" aria-pressed="false" data-cap="The results: the site never answered within the 10-second timeout, and all 15 broken endpoints were caught.">Table</button>
               </div>
               <figure class="shot shot-light">
                 <a href="assets/perf-graphs-large.jpg?v=1" data-cursor="Open"><img src="assets/perf-graphs.jpg?v=1" width="960" height="600" loading="lazy" decoding="async" alt="Nine graphs from the real test run: response time over time, success rate by test type, error types, CPU and RAM use, response time spread, requests per minute, HTTP status codes and a summary table."></a>
@@ -266,9 +266,8 @@
                     </tbody>
                   </table>
                 </div>
-                <figcaption class="demo-foot"><span class="shot-cap">All nine graphs the tool drew for this run.</span> From the tool&#x27;s real report, 26 May 2025.</figcaption>
+                <figcaption class="demo-foot"><span class="shot-cap">All nine graphs the tool drew for this run.</span> Real run against www.neu.edu.tr, 26 May 2025, 506 requests. <a href="https://github.com/yaseen369/Web-Applications-test/tree/main/Test%20results" target="_blank" rel="noopener noreferrer">Raw files</a></figcaption>
               </figure>
-              <p class="demo-foot">Real run against www.neu.edu.tr on 26 May 2025, 506 requests. The site never answered within the tool's 10-second timeout, and the tool caught and reported that. Its failure-injection check flagged all 15 broken endpoints. <a href="https://github.com/yaseen369/Web-Applications-test/tree/main/Test%20results" target="_blank" rel="noopener noreferrer">See the raw files</a></p>
             </div>
           </div>
         </article>
