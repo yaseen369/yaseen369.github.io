@@ -93,50 +93,16 @@
           <div class="panel-info">
             <p class="panel-kicker">Graduation project, 2026</p>
             <h3>Recrify</h3>
-            <p>An AI hiring tool in Arabic and English. Applicants upload a resume and take a short interview, typed or spoken, over <button type="button" class="term" data-tip="A connection that stays open, so the server can send each interview question the moment it is ready.">WebSockets</button>; an <button type="button" class="term" data-tip="A large language model, the kind of AI behind chat assistants. Recrify sends it the resume and the job and gets back a score with the evidence for each requirement.">LLM</button> scores each resume against <button type="button" class="term" data-tip="A requirement the candidate must have. If the CV doesn't show it, the resume score can't go above 35. Other requirements can count double or triple.">must-have</button> and weighted requirements and ranks everyone by a <button type="button" class="term" data-tip="Resume score × weight + interview score × (1 − weight). Try the slider to see it change the ranking.">weighted final score</button>. Teams move candidates across a <button type="button" class="term" data-tip="Candidates move through New, Shortlisted, Interview, Offer and Hired, by drag and drop, and applicants get an email at each step. Colleagues join the same workspace by invite.">hiring board</button>, bulk-upload CVs (<button type="button" class="term" data-tip="Optical character recognition: Tesseract reads the text in a photo or scanned PDF, in English and Arabic, on Recrify's own server.">OCR</button> reads scans) and let the AI write job posts. Its job search also runs as a paid <button type="button" class="term" data-tip="A cloud program that runs on the Apify platform. People run it from the Apify Store and pay for each result.">Apify Actor</button> covering about 190 company career pages on nine <button type="button" class="term" data-tip="Applicant tracking systems: Greenhouse, Lever, Ashby, Workable, Recruitee, Personio, Teamtailor, BambooHR and Breezy HR. Each publishes a public list of a company's open jobs.">hiring systems</button>.</p>
+            <p>An AI hiring tool in Arabic and English. Applicants upload a resume and take a short interview, typed or spoken, over <button type="button" class="term" data-tip="A connection that stays open, so the server can send each interview question the moment it is ready.">WebSockets</button>; an <button type="button" class="term" data-tip="A large language model, the kind of AI behind chat assistants. Recrify sends it the resume and the job and gets back a score with the evidence for each requirement.">LLM</button> scores each resume against <button type="button" class="term" data-tip="A requirement the candidate must have. If the CV doesn't show it, the resume score can't go above 35. Other requirements can count double or triple.">must-have</button> and weighted requirements and ranks everyone by a <button type="button" class="term" data-tip="Resume score × weight + interview score × (1 − weight).">weighted final score</button>. Teams move candidates across a <button type="button" class="term" data-tip="Candidates move through New, Shortlisted, Interview, Offer and Hired, by drag and drop, and applicants get an email at each step. Colleagues join the same workspace by invite.">hiring board</button>, bulk-upload CVs (<button type="button" class="term" data-tip="Optical character recognition: Tesseract reads the text in a photo or scanned PDF, in English and Arabic, on Recrify's own server.">OCR</button> reads scans) and let the AI write job posts. Its job search also runs as a paid <button type="button" class="term" data-tip="A cloud program that runs on the Apify platform. People run it from the Apify Store and pay for each result.">Apify Actor</button> covering about 190 company career pages on nine <button type="button" class="term" data-tip="Applicant tracking systems: Greenhouse, Lever, Ashby, Workable, Recruitee, Personio, Teamtailor, BambooHR and Breezy HR. Each publishes a public list of a company's open jobs.">hiring systems</button>.</p>
             <ul class="tags"><li tabindex="0" data-tip="UI library. Recrify&#x27;s candidate portal and HR dashboard are built with it.">React</li><li tabindex="0" data-tip="Python web framework. Runs Recrify&#x27;s API and its interview sessions.">FastAPI</li><li tabindex="0" data-tip="JavaScript on the server. Runs the Apify Actor that collects jobs.">Node.js</li><li tabindex="0" data-tip="Supabase Postgres. Stores company accounts, roles, applications and decisions.">PostgreSQL</li><li tabindex="0" data-tip="Llama 3.3 on Cloudflare Workers AI. Scores each resume and every interview answer, with reasons, and a Deepgram voice reads the questions.">LLMs</li><li tabindex="0" data-tip="Recrify&#x27;s job search as a paid Actor on the Apify platform, with pay-per-result charging, built with the Apify SDK and tested on sample data from each site.">Apify</li><li tabindex="0" data-tip="Right-to-left layout, Arabic resumes and interviews, side by side with English.">Arabic and English</li></ul>
             <p class="panel-links"><a class="panel-link" href="https://recrify.pages.dev" data-cursor="Open" target="_blank" rel="noopener noreferrer">Open the live app</a> <a class="panel-link" href="https://github.com/yaseen369/Recrify" data-cursor="Code" target="_blank" rel="noopener noreferrer">App code</a> <a class="panel-link" href="https://github.com/yaseen369/apify-job-search" data-cursor="Code" target="_blank" rel="noopener noreferrer">Actor code</a></p>
           </div>
-          <div class="demo demo-rank" aria-labelledby="rank-title">
-            <div class="demo-bar"><span id="rank-title">Try it: change the weights, watch the HR report update</span><span class="demo-note">Sample data</span></div>
-            <div class="tabs" role="tablist" aria-label="Recrify views">
-              <button type="button" role="tab" class="tab is-on" aria-selected="true" aria-controls="report-view" id="report-tab">HR report</button>
-              <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="rank-view" id="rank-tab" tabindex="-1">Ranking</button>
-              <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="app-view" id="app-tab" tabindex="-1">The real app</button>
-              <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="actor-view" id="actor-tab" tabindex="-1">Job search (Apify)</button>
-            </div>
-            <label class="rank-slider">
-              <span class="rank-weights"><span>Resume <b class="w-resume">60%</b></span><span>Interview <b class="w-interview">40%</b></span></span>
-              <input type="range" min="0" max="100" step="5" value="60" aria-label="Resume weight in percent">
-            </label>
-            <div class="tab-panel report" role="tabpanel" id="report-view" aria-labelledby="report-tab">
-              <div class="report-doc">
-                <p class="report-title">Ranked Applicants Report</p>
-                <p class="report-meta">Job: Backend Developer · <span class="report-count">4</span> applicants · Weights: resume <span class="r-w">60%</span>, interview <span class="r-wi">40%</span></p>
-                <div class="report-scroll">
-                  <table>
-                    <thead><tr><th scope="col">Rank</th><th scope="col">Candidate</th><th scope="col">Email</th><th scope="col">Final</th><th scope="col">Resume</th><th scope="col">Interview</th></tr></thead>
-                    <tbody></tbody>
-                  </table>
-                </div>
-                <p class="report-conclusion"></p>
-                <p class="report-foot">Generated automatically by Recrify.</p>
-              </div>
-              <button type="button" class="chip-btn report-download">Download as CSV</button>
-            </div>
-            <div class="tab-panel" role="tabpanel" id="rank-view" aria-labelledby="rank-tab" hidden>
-              <ol class="rank-list">
-                <li data-resume="89" data-interview="38" data-email="amira.h@example.com"><span class="rank-pos">1</span><span class="rank-name">Amira H.</span><span class="rank-meter"><span></span></span><span class="rank-score">69</span><span class="rank-sub">Resume 89, interview 38</span></li>
-                <li data-resume="74" data-interview="72" data-email="omar.k@example.com"><span class="rank-pos">2</span><span class="rank-name">Omar K.</span><span class="rank-meter"><span></span></span><span class="rank-score">73</span><span class="rank-sub">Resume 74, interview 72</span></li>
-                <li data-resume="58" data-interview="94" data-email="lina.s@example.com"><span class="rank-pos">3</span><span class="rank-name">Lina S.</span><span class="rank-meter"><span></span></span><span class="rank-score">72</span><span class="rank-sub">Resume 58, interview 94</span></li>
-                <li data-resume="66" data-interview="55" data-email="yusuf.a@example.com"><span class="rank-pos">4</span><span class="rank-name">Yusuf A.</span><span class="rank-meter"><span></span></span><span class="rank-score">62</span><span class="rank-sub">Resume 66, interview 55</span></li>
-              </ol>
-              <p class="demo-foot">Final score = resume × weight + interview × (1 − weight), the same formula Recrify uses.</p>
-            </div>
-            <div class="tab-panel shots" role="tabpanel" id="app-view" aria-labelledby="app-tab" hidden>
+          <div class="demo demo-jobs" aria-labelledby="recrify-title">
+            <div class="demo-bar"><span id="recrify-title">The real app: main page, candidates, a score explained, Arabic</span><span class="demo-note">Screenshots</span></div>
+            <div class="shots">
               <div class="seg shot-seg" role="group" aria-label="Screen">
                 <button type="button" class="seg-btn is-on" data-shot="0" aria-pressed="true" data-cap="The main page: one path for job seekers, one for companies.">Home</button>
-                <button type="button" class="seg-btn" data-shot="1" aria-pressed="false" data-cap="Candidates for one role, ranked by final score, with decisions.">Ranking</button>
+                <button type="button" class="seg-btn" data-shot="1" aria-pressed="false" data-cap="Candidates for one role, ranked by final score, with decisions.">Candidates</button>
                 <button type="button" class="seg-btn" data-shot="2" aria-pressed="false" data-cap="Why a candidate scored 96: the formula, and the evidence for each requirement.">Score</button>
                 <button type="button" class="seg-btn" data-shot="3" aria-pressed="false" data-cap="The same screen in Arabic, right to left.">Arabic</button>
               </div>
@@ -147,40 +113,6 @@
                 <a href="assets/recrify-arabic.jpg?v=2" data-cursor="Open" hidden><img src="assets/recrify-arabic.jpg?v=2" width="960" height="600" loading="lazy" decoding="async" alt="The same candidate panel in Arabic, laid out right to left, for a sales role with a final score of 97 and Arabic requirements and evidence."></a>
                 <figcaption class="demo-foot"><span class="shot-cap">The main page: one path for job seekers, one for companies.</span> From the live app, 24 December 2026, with the demo's sample candidates.</figcaption>
               </figure>
-            </div>
-            <div class="tab-panel actor-panel" role="tabpanel" id="actor-view" aria-labelledby="actor-tab" hidden>
-              <p class="actor-sub">What a recruiter asks for</p>
-              <pre class="json-view json-short" tabindex="0">{
-  &quot;keywords&quot;: [&quot;python developer&quot;, &quot;محاسب&quot;],
-  &quot;location&quot;: &quot;Dubai&quot;,
-  &quot;postedWithinDays&quot;: 14,
-  &quot;seniority&quot;: [&quot;mid&quot;, &quot;senior&quot;],
-  &quot;minSalary&quot;: 200000,
-  &quot;salaryCurrency&quot;: &quot;AED&quot;,
-  &quot;onlyNewJobs&quot;: true,
-  &quot;companies&quot;: [&quot;https://jobs.lever.co/noon&quot;],
-  &quot;maxResults&quot;: 200
-}</pre>
-              <p class="actor-sub">One job it returns</p>
-              <pre class="json-view json-short" tabindex="0">{
-  &quot;title&quot;: &quot;Senior Backend Engineer (Python)&quot;,
-  &quot;company&quot;: &quot;Careem&quot;,
-  &quot;city&quot;: &quot;Dubai&quot;,
-  &quot;countryCode&quot;: &quot;AE&quot;,
-  &quot;workplaceType&quot;: &quot;onsite&quot;,
-  &quot;seniority&quot;: &quot;senior&quot;,
-  &quot;salary&quot;: {
-    &quot;min&quot;: 30000, &quot;max&quot;: 40000,
-    &quot;currency&quot;: &quot;AED&quot;, &quot;period&quot;: &quot;month&quot;,
-    &quot;yearlyMax&quot;: 480000
-  },
-  &quot;visaSponsorship&quot;: &quot;yes&quot;,
-  &quot;skills&quot;: [&quot;Python&quot;, &quot;Kubernetes&quot;],
-  &quot;applyUrl&quot;: &quot;https://boards.greenhouse.io/careem/jobs/…&quot;,
-  &quot;sourceName&quot;: &quot;Greenhouse&quot;,
-  &quot;alsoListedOn&quot;: []
-}</pre>
-              <p class="demo-foot">From a test run on sample data, shortened. Each job also has its description, posting date, job type and its page on the site it came from.</p>
             </div>
           </div>
         </article>
@@ -254,15 +186,32 @@
           </div>
           <div class="demo demo-censor" aria-labelledby="censor-title">
             <div class="demo-bar"><span id="censor-title">Try it: play the clip and listen for the flagged words</span><span class="demo-note">Computer voice</span></div>
-            <canvas class="wave" aria-hidden="true"></canvas>
-            <p class="transcript" aria-live="off"></p>
-            <div class="censor-controls">
-              <button class="chip-btn censor-play" type="button" aria-pressed="false">Play</button>
-              <div class="seg" role="group" aria-label="Censor mode">
-                <button type="button" class="seg-btn is-on" data-mode="beep" aria-pressed="true">Beep</button>
-                <button type="button" class="seg-btn" data-mode="mute" aria-pressed="false">Mute</button>
+            <div class="tabs" role="tablist" aria-label="CleanCut views">
+              <button type="button" role="tab" class="tab is-on" aria-selected="true" aria-controls="cc-try" id="cc-try-tab">Try it</button>
+              <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="cc-app" id="cc-app-tab" tabindex="-1">The real app</button>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="cc-try" aria-labelledby="cc-try-tab">
+              <canvas class="wave" aria-hidden="true"></canvas>
+              <p class="transcript" aria-live="off"></p>
+              <div class="censor-controls">
+                <button class="chip-btn censor-play" type="button" aria-pressed="false">Play</button>
+                <div class="seg" role="group" aria-label="Censor mode">
+                  <button type="button" class="seg-btn is-on" data-mode="beep" aria-pressed="true">Beep</button>
+                  <button type="button" class="seg-btn" data-mode="mute" aria-pressed="false">Mute</button>
+                </div>
+                <button class="chip-btn censor-sound" type="button" aria-pressed="true">Sound on</button>
               </div>
-              <button class="chip-btn censor-sound" type="button" aria-pressed="true">Sound on</button>
+            </div>
+            <div class="tab-panel shots" role="tabpanel" id="cc-app" aria-labelledby="cc-app-tab" hidden>
+              <div class="seg shot-seg" role="group" aria-label="Screen">
+                <button type="button" class="seg-btn is-on" data-shot="0" aria-pressed="true" data-cap="A video checked: three swear words found and covered in the transcript and on the timeline.">Results</button>
+                <button type="button" class="seg-btn" data-shot="1" aria-pressed="false" data-cap="The start page: choose a video, and it stays on your device.">Start page</button>
+              </div>
+              <figure class="shot">
+                <a href="assets/cleancut-result.jpg?v=1" data-cursor="Open"><img src="assets/cleancut-result.jpg?v=1" width="960" height="600" loading="lazy" decoding="async" alt="CleanCut after checking a short stand-up video: the video player on the left with three black marks on its timeline, and the transcript on the right with the heading 3 words censored and the swear words covered."></a>
+                <a href="assets/cleancut-home.jpg?v=1" data-cursor="Open" hidden><img src="assets/cleancut-home.jpg?v=1" width="960" height="600" loading="lazy" decoding="async" alt="CleanCut start page in yellow: the headline What the, a black box, was that?, and a Choose a video button."></a>
+                <figcaption class="demo-foot"><span class="shot-cap">A video checked: three swear words found and covered in the transcript and on the timeline.</span> From the live app, 29 December 2026, with a test video in a computer voice.</figcaption>
+              </figure>
             </div>
           </div>
         </article>
@@ -277,7 +226,7 @@
             <a class="panel-link" href="https://github.com/yaseen369/Web-Applications-test" data-cursor="Code" target="_blank" rel="noopener noreferrer">View code on GitHub</a>
           </div>
           <div class="demo demo-perf" aria-labelledby="perf-title">
-            <div class="demo-bar"><span id="perf-title">Try it: run a load test, or open a real report</span></div>
+            <div class="demo-bar"><span id="perf-title">Try it: run a load test, or open a real test report</span></div>
             <div class="tabs" role="tablist" aria-label="Performance Tester views">
               <button type="button" role="tab" class="tab is-on" aria-selected="true" aria-controls="perf-run" id="perf-run-tab">Run a test</button>
               <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="perf-real" id="perf-real-tab" tabindex="-1">Real report</button>
@@ -290,7 +239,20 @@
                 <span class="demo-note">Simulated target, same steps as the real tool</span>
               </div>
             </div>
-            <div class="tab-panel" role="tabpanel" id="perf-real" aria-labelledby="perf-real-tab" hidden>
+            <div class="tab-panel shots" role="tabpanel" id="perf-real" aria-labelledby="perf-real-tab" hidden>
+              <div class="seg shot-seg" role="group" aria-label="Report view">
+                <button type="button" class="seg-btn is-on" data-shot="0" aria-pressed="true" data-cap="All nine graphs the tool drew for this run.">All graphs</button>
+                <button type="button" class="seg-btn" data-shot="1" aria-pressed="false" data-cap="Every request over time: the site hit the 10-second timeout, the failure checks answered fast.">Response time</button>
+                <button type="button" class="seg-btn" data-shot="2" aria-pressed="false" data-cap="Share of requests that passed, by test.">Success rate</button>
+                <button type="button" class="seg-btn" data-shot="3" aria-pressed="false" data-cap="The PDF report the tool saved: summary and graphs pages.">PDF report</button>
+              </div>
+              <figure class="shot shot-light">
+                <a href="assets/perf-graphs-large.jpg?v=1" data-cursor="Open"><img src="assets/perf-graphs.jpg?v=1" width="960" height="600" loading="lazy" decoding="async" alt="Nine graphs from the real test run: response time over time, success rate by test type, error types, CPU and RAM use, response time spread, requests per minute, HTTP status codes and a summary table."></a>
+                <a href="assets/perf-response.jpg?v=1" data-cursor="Open" hidden><img src="assets/perf-response.jpg?v=1" width="960" height="600" loading="lazy" decoding="async" alt="Response time over time for every request: load and stability tests sit at the 10-second timeout, rate limit and failure injection tests near 5 seconds or less."></a>
+                <a href="assets/perf-success.jpg?v=1" data-cursor="Open" hidden><img src="assets/perf-success.jpg?v=1" width="960" height="600" loading="lazy" decoding="async" alt="Success rate by test type: 0% for every load, rate limit and stability test, and 100% for failure injection."></a>
+                <a href="assets/perf-pdf.jpg?v=1" data-cursor="Open" hidden><img src="assets/perf-pdf.jpg?v=1" width="960" height="600" loading="lazy" decoding="async" alt="Two pages of the PDF report the tool saved: the executive summary with tested URLs, totals and key insights, and the page of performance graphs."></a>
+                <figcaption class="demo-foot"><span class="shot-cap">All nine graphs the tool drew for this run.</span> From the tool&#x27;s real report, 26 May 2025.</figcaption>
+              </figure>
               <div class="report-scroll">
                 <table class="perf-table">
                   <thead><tr><th scope="col">Test</th><th scope="col">Requests</th><th scope="col">Passed</th><th scope="col">Avg</th><th scope="col">P95</th></tr></thead>
@@ -337,12 +299,6 @@
         <p class="tl-where">Hakeem Engineering Company Ltd., Khartoum</p>
         <p>Developed and tested features for the company's project tracking software, built reports and dashboards, and handled requirements analysis and IT support.</p>
       </article>
-      <article class="tl-item" id="bootcamp">
-        <p class="tl-date">Jul 2025</p>
-        <h3>AI Summer Sprint Bootcamp, LLM Engineering</h3>
-        <p class="tl-where">Google Developer Group Campus, Near East University</p>
-        <p>Built StudyBuddy, an AI study assistant, with team Pathfinders.</p>
-      </article>
       <article class="tl-item">
         <p class="tl-date">2022 to 2026</p>
         <h3>B.Sc. Software Engineering</h3>
@@ -357,7 +313,7 @@
     <h2 id="skills-title" class="split">What I work with</h2>
     <dl class="skill-grid">
       <div><dt>Languages</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify perf">Python</button></li><li><button type="button" class="skill" data-note="in my university projects">Java</button></li><li><button type="button" class="skill" data-used="recrify hiringtracker cleancut top">JavaScript</button></li><li><button type="button" class="skill" data-used="arhkaka itcenter">TypeScript</button></li><li><button type="button" class="skill" data-used="recrify perf">SQL</button></li></ul></dd></div>
-      <div><dt>Backend</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify">FastAPI</button></li><li><button type="button" class="skill" data-used="bootcamp">Flask</button></li><li><button type="button" class="skill" data-used="recrify cleancut">Node.js</button></li><li><button type="button" class="skill" data-used="cleancut">Express</button></li><li><button type="button" class="skill" data-used="recrify hiringtracker cleancut">REST APIs</button></li><li><button type="button" class="skill" data-used="recrify arhkaka">WebSockets</button></li></ul></dd></div>
+      <div><dt>Backend</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify">FastAPI</button></li><li><button type="button" class="skill" data-note="in StudyBuddy, an AI study assistant I built with a team">Flask</button></li><li><button type="button" class="skill" data-used="recrify cleancut">Node.js</button></li><li><button type="button" class="skill" data-used="cleancut">Express</button></li><li><button type="button" class="skill" data-used="recrify hiringtracker cleancut">REST APIs</button></li><li><button type="button" class="skill" data-used="recrify arhkaka">WebSockets</button></li></ul></dd></div>
       <div><dt>Frontend</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify arhkaka">React</button></li><li><button type="button" class="skill" data-used="itcenter">Next.js</button></li><li><button type="button" class="skill" data-used="itcenter">Tailwind CSS</button></li><li><button type="button" class="skill" data-used="top">HTML and CSS</button></li></ul></dd></div>
       <div><dt>Data and AI</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify">PostgreSQL</button></li><li><button type="button" class="skill" data-used="perf">SQLite</button></li><li><button type="button" class="skill" data-used="recrify cleancut">Hugging Face APIs</button></li><li><button type="button" class="skill" data-used="cleancut">Whisper</button></li><li><button type="button" class="skill" data-used="recrify">Tesseract OCR</button></li></ul></dd></div>
     </dl>

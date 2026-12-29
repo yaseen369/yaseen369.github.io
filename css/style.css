@@ -237,6 +237,7 @@ section { position: relative; }
 .shot { margin: 0; }
 .shot a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid #2A3A5C; background: var(--night-2); }
 .shot a[hidden] { display: none; }
+.shot-light a { background: #fff; }
 .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
 .shot figcaption { margin-top: 10px; }
 .shot-cap { color: var(--paper); font-weight: 700; }

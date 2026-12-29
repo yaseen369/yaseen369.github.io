@@ -1,7 +1,7 @@
 /* ==========================================================
    Live project demos
    - Tabs shared by the demo cards
-   - Recrify: re-rank candidates (FLIP animation) and build the HR report
+   - Recrify, CleanCut and the Performance Tester: real screenshots, one at a time
    - Hiring Tracker: screenshots of the real app, one at a time
    - CleanCut: a spoken clip with flagged words, beep or mute
    - Performance Tester: a simulated load test, plus a real report
@@ -131,7 +131,7 @@ document.querySelectorAll('.tabs').forEach((list) => {
   const transcriptEl = root.querySelector('.transcript');
   const playBtn = root.querySelector('.censor-play');
   const soundBtn = root.querySelector('.censor-sound');
-  const modeBtns = root.querySelectorAll('.seg-btn');
+  const modeBtns = root.querySelectorAll('.censor-controls .seg-btn');
 
   // A spoken clip (computer voice). Word times are in seconds, found by CleanCut's own speech model.
   // Flagged words are never shown as text, and they are cut out of the sound file itself.
@@ -278,6 +278,13 @@ document.querySelectorAll('.tabs').forEach((list) => {
     if (document.hidden && playing) setPlaying(false);
   });
 
+  // With tabs: stop the clip on the real-app tab, and redraw the wave when it shows again.
+  const tabList = root.querySelector('.tabs');
+  if (tabList) tabList.addEventListener('tabchange', (e) => {
+    if (e.detail === 'cc-try-tab') size();
+    else if (playing) setPlaying(false);
+  });
+
   window.addEventListener('resize', size);
   size();
 })();
@@ -420,7 +427,7 @@ document.querySelectorAll('.tabs').forEach((list) => {
 })();
 
 
-/* ---------- Hiring Tracker: real screenshots, one at a time ---------- */
+/* ---------- Real screenshots, one at a time (Recrify, Hiring Tracker, CleanCut, Performance Tester) ---------- */
 document.querySelectorAll('.shots').forEach((root) => {
   const btns = [...root.querySelectorAll('.shot-seg .seg-btn')];
   const shots = [...root.querySelectorAll('.shot > a')];
@@ -439,12 +446,6 @@ document.querySelectorAll('.shots').forEach((root) => {
   }));
 });
 
-/* Recrify: the weight slider only applies to the report and ranking, so hide it on the real-app and job search tabs. */
-(() => {
-  const tabs = document.querySelector('.demo-rank .tabs');
-  const slider = document.querySelector('.demo-rank .rank-slider');
-  if (tabs && slider) tabs.addEventListener('tabchange', (e) => { slider.hidden = e.detail === 'app-tab' || e.detail === 'actor-tab'; });
-})();
 
 /* ---------- Screenshot viewer with a Back button ----------
    A screenshot opens over the page instead of as a bare image, so there is always a way back:
