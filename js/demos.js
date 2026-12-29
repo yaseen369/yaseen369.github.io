@@ -430,7 +430,7 @@ document.querySelectorAll('.tabs').forEach((list) => {
 /* ---------- Real screenshots, one at a time (Recrify, Hiring Tracker, CleanCut, Performance Tester) ---------- */
 document.querySelectorAll('.shots').forEach((root) => {
   const btns = [...root.querySelectorAll('.shot-seg .seg-btn')];
-  const shots = [...root.querySelectorAll('.shot > a')];
+  const shots = [...root.querySelectorAll('.shot > a, .shot > .shot-item')];
   const cap = root.querySelector('.shot-cap');
   const CAPS = [
     'The home page: one button to start, in English or Arabic.',
