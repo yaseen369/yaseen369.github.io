@@ -87,7 +87,7 @@ main, .contact { position: relative; z-index: 2; }
 
 /* ---------- hero ---------- */
 .world { position: relative; min-height: 100vh; min-height: 100svh; }
-.hero { display: grid; align-items: center; padding: 110px var(--gutter) 80px calc(var(--gutter) + 40px); }
+.hero { display: grid; align-items: center; padding: 110px var(--gutter) 80px calc(var(--gutter) + 76px); }
 .hero-in { max-width: 1240px; }
 .hero-name { margin-top: 22px; font-weight: 900; font-stretch: 125%; font-size: clamp(3rem, 10.5vw, 10.5rem); line-height: .86; letter-spacing: -0.04em; }
 .hl { display: block; }
@@ -111,14 +111,14 @@ main, .contact { position: relative; z-index: 2; }
 @keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 
 /* ---------- route intro ---------- */
-.route-intro { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 18vh var(--gutter) 10vh calc(var(--gutter) + 40px); scroll-margin-top: 80px; }
+.route-intro { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 18vh var(--gutter) 10vh calc(var(--gutter) + 76px); scroll-margin-top: 80px; }
 .intro-text { font-size: clamp(1.4rem, 3vw, 2.4rem); line-height: 1.22; font-weight: 600; font-stretch: 108%; letter-spacing: -0.02em; }
 .intro-text .w { opacity: .18; transition: opacity .4s; }
 .intro-text .w.is-on { opacity: 1; }
 .intro-tools { margin-top: 26px; }
 
 /* ---------- stops ---------- */
-.stop { padding: 14vh var(--gutter) 10vh calc(var(--gutter) + 40px); scroll-margin-top: 0; }
+.stop { padding: 14vh var(--gutter) 10vh calc(var(--gutter) + 76px); scroll-margin-top: 0; }
 .stop-in { max-width: 1280px; margin: 0 auto; }
 .stop-name { margin: 18px 0 0; font-weight: 900; font-stretch: 125%; font-size: clamp(2.8rem, 8vw, 8rem); line-height: .9; letter-spacing: -0.045em; overflow-wrap: anywhere; }
 .stop-name .ch { display: inline-block; transform: translateY(105%); opacity: 0; transition: transform .9s var(--ease), opacity .5s; transition-delay: calc(var(--i) * 28ms); }
@@ -151,7 +151,7 @@ main, .contact { position: relative; z-index: 2; }
 .stop-demo { position: sticky; top: 90px; }
 
 /* ---------- other sections ---------- */
-.sec-in { max-width: 1180px; margin: 0 auto; padding: 16vh var(--gutter) 14vh calc(var(--gutter) + 40px); }
+.sec-in { max-width: 1180px; margin: 0 auto; padding: 16vh var(--gutter) 14vh calc(var(--gutter) + 76px); }
 .sec-h { margin-top: 18px; max-width: 18ch; font-weight: 900; font-stretch: 122%; font-size: clamp(2.2rem, 5.4vw, 5rem); line-height: .95; letter-spacing: -0.04em; }
 .sec-sub { margin-top: 14px; color: var(--muted); max-width: 56ch; }
 .svc-list { margin-top: 44px; border-top: 1px solid var(--line-2); }
