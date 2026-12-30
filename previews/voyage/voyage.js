@@ -7,6 +7,7 @@
    - every project starts open; visitors can hide them
    ========================================================== */
 (function () {
+  const SELF = document.currentScript && document.currentScript.src || '';
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const smooth = reduceMotion ? 'auto' : 'smooth';
   const $ = (s, el = document) => el.querySelector(s);
@@ -548,6 +549,7 @@
 
   let fadeFrom = null, fadeT = 1, curName = null;
   function frame(now) {
+    if (use3d) return;   // the 3D worlds have taken over
     if (document.hidden) { raf = requestAnimationFrame(frame); return; }
     scene.t = now / 1000;
     scene.mx = lerp(scene.mx, scene.tmx, 0.05);
@@ -580,7 +582,29 @@
     if (fadeT >= 1) fadeFrom = null;
     raf = requestAnimationFrame(frame);
   }
-  let lastW = null, raf;
+  let lastW = null, raf, use3d = false;
+
+  /* ---------- real 3D worlds when the browser can draw them ---------- */
+  // The 2D canvas above stays as the fallback (no WebGL 2, reduced motion, or a load error).
+  window.VOYAGE = {
+    scene, worlds,
+    get current() { return Math.max(current, 0); },
+    get mobile() { return innerWidth < 861; },
+    take() { use3d = true; cancelAnimationFrame(raf); cv.style.display = 'none'; root.classList.add('gl-on'); },
+    give() { if (!use3d) return; use3d = false; cv.style.display = ''; root.classList.remove('gl-on'); raf = requestAnimationFrame(frame); },
+  };
+  (function load3d() {
+    if (reduceMotion || /[?&]flat=1/.test(location.search)) return;
+    let ok = false;
+    try { const t = document.createElement('canvas'); ok = !!(t.getContext('webgl2')); } catch (e) { ok = false; }
+    if (!ok) return;
+    const v = (SELF.match(/[?&]v=([^&]+)/) || [])[1] || '';
+    const s = document.createElement('script');
+    s.type = 'module';
+    s.src = 'voyage3d.js' + (v ? '?v=' + v : '');
+    s.onerror = () => window.VOYAGE.give();
+    document.body.appendChild(s);
+  })();
 
   addEventListener('pointermove', (e) => { scene.tmx = e.clientX / innerWidth - 0.5; scene.tmy = e.clientY / innerHeight - 0.5; }, { passive: true });
   addEventListener('scroll', onScroll, { passive: true });

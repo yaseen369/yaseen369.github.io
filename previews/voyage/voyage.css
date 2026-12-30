@@ -273,3 +273,7 @@ main, .contact { position: relative; z-index: 2; }
   .hero-name .ch, .stop-name .ch, .step { transform: none !important; opacity: 1 !important; transition: none !important; }
   .pass, .pass-wrap.is-board .pass { animation: none; }
 }
+
+/* ---------- the 3D worlds (WebGL); the flat canvas stays as the fallback ---------- */
+.world-gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
+@media (max-width: 860px) { .world-gl { opacity: .42; } }
