@@ -50,7 +50,7 @@ async function start() {
   const triAlpha = new Float32Array(T);
   for (let t = 0; t < T; t++) {
     const r = Math.min(ring[I[t * 3]], ring[I[t * 3 + 1]], ring[I[t * 3 + 2]]);
-    triAlpha[t] = r === 0 ? 0.4 : r === 1 ? 0.85 : 1;
+    triAlpha[t] = r === 0 ? 0.3 : r === 1 ? 0.75 : 1;
   }
 
   // Points start scattered and fly into place.
@@ -121,13 +121,13 @@ async function start() {
     nx /= m; ny /= m; nz /= m;
     if (nz < 0) { nx = -nx; ny = -ny; nz = -nz; }
     const d = nx * L[0] + ny * L[1] + nz * L[2];
-    return Math.max(0, Math.min(0.5, (0.88 - d) * 0.7));
+    return Math.max(0, Math.min(0.32, (0.9 - d) * 0.45));
   }
 
   // Paint one triangle of the photo onto its triangle on screen.
   function drawTri(x0, y0, x1, y1, x2, y2, u0, v0, u1, v1, u2, v2, alpha, shade) {
     // grow the triangle by a hair so no seams show between neighbours
-    const mx = (x0 + x1 + x2) / 3, my = (y0 + y1 + y2) / 3, g = 0.8 * dpr;
+    const mx = (x0 + x1 + x2) / 3, my = (y0 + y1 + y2) / 3, g = 1.1 * dpr;
     const l0 = Math.hypot(x0 - mx, y0 - my) || 1, l1 = Math.hypot(x1 - mx, y1 - my) || 1, l2 = Math.hypot(x2 - mx, y2 - my) || 1;
     const du1 = u1 - u0, dv1 = v1 - v0, du2 = u2 - u0, dv2 = v2 - v0;
     const det = du1 * dv2 - du2 * dv1;
