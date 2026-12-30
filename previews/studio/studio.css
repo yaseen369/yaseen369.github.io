@@ -90,7 +90,8 @@ html.scene-on .hero { position: sticky; top: 0; }
 .face.is-fail .face-canvas, .face.is-fail .face-cap { display: none; }
 .face.is-fail { display: none; }
 
-.hero-foot { position: relative; z-index: 2; text-align: center; }
+.hero-foot { grid-row: 3; position: relative; z-index: 2; text-align: center; }
+.face { grid-row: 2; }
 .hero-name { font-weight: 900; font-size: clamp(3rem, 9.6vw, 11.6rem); line-height: .86; letter-spacing: -0.045em; white-space: nowrap; -webkit-user-select: none; user-select: none; touch-action: pan-y; }
 .hero-name .line { display: inline-block; white-space: nowrap; will-change: transform; }
 .hero-name .amp { color: var(--accent); }

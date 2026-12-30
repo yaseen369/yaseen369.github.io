@@ -9,24 +9,29 @@ const canvas = fig && fig.querySelector('.face-canvas');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-function fail() { if (fig) fig.classList.add('is-fail'); }
+function fail(why) {
+  if (!fig) return;
+  // Add ?debug to the address to see why the model could not load.
+  if (location.search.includes('debug')) { const c = fig.querySelector('.face-cap'); if (c) c.textContent = 'Face failed: ' + (why && (why.message || why)); return; }
+  fig.classList.add('is-fail');
+}
 
 async function start() {
   let THREE;
   try {
     THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
-  } catch (e) { fail(); return; }
+  } catch (e) { fail('three: ' + e); return; }
 
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
-  } catch (e) { fail(); return; }
+  } catch (e) { fail('webgl: ' + e); return; }
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const src = fig.dataset.face;
   let data;
-  try { data = await (await fetch(src, { cache: 'force-cache' })).json(); } catch (e) { fail(); return; }
+  try { data = await (await fetch(src, { cache: 'force-cache' })).json(); } catch (e) { fail('data: ' + e); return; }
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
@@ -186,6 +191,6 @@ async function start() {
 
 if (fig && canvas) {
   // Start when the face is near the screen, so the rest of the page loads first.
-  const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { io.disconnect(); start().catch(fail); } }, { rootMargin: '200px' });
+  const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { io.disconnect(); start().catch((e) => fail('start: ' + (e && e.stack || e))); } }, { rootMargin: '200px' });
   io.observe(fig);
 }
