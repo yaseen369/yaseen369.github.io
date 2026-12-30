@@ -91,6 +91,8 @@ main, .contact { position: relative; z-index: 2; }
 .hero-in { max-width: 1240px; }
 .hero-name { margin-top: 22px; font-weight: 900; font-stretch: 125%; font-size: clamp(3rem, 10.5vw, 10.5rem); line-height: .86; letter-spacing: -0.04em; }
 .hl { display: block; }
+.hero-name .wd, .stop-name .wd { white-space: nowrap; }
+.stop.is-closed { min-height: 0; padding-bottom: 6vh; }
 .hl-2 { color: transparent; -webkit-text-stroke: 1.5px var(--text); }
 .hero-name .ch { display: inline-block; transform: translateY(110%) rotate(8deg); opacity: 0; transition: transform 1s var(--ease), opacity .6s; transition-delay: calc(var(--i) * 35ms + 200ms); }
 .hero-name .wd { display: inline-block; overflow: hidden; padding-bottom: .18em; margin-bottom: -.18em; vertical-align: top; }
@@ -251,9 +253,10 @@ main, .contact { position: relative; z-index: 2; }
   .brand { font-size: .92rem; }
   .sound-t { display: none; }
   .hero { padding-top: 96px; }
-  .hero-name { font-size: 15vw; }
+  .hero-name { font-size: 12.6vw; font-stretch: 108%; }
   .stop { padding-top: 10vh; }
-  .stop-name { font-size: 15vw; }
+  .stop-name { font-size: 11.6vw; font-stretch: 104%; }
+  .contact-h { font-size: 13vw; }
   .stop-body { padding: 14px; border-radius: 18px; }
   .pa div { grid-template-columns: 1fr; gap: 2px; }
   .meta { grid-template-columns: 1fr 1fr; }
