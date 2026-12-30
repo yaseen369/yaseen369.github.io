@@ -403,3 +403,17 @@ html.h-on .svc h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); }
   .js .step:not(.is-in) { opacity: 1; transform: none; }
 }
 .scene-line .nw { white-space: nowrap; }
+
+/* ---------- hero: face at the side, words beside it (wide screens) ---------- */
+@media (min-width: 861px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); column-gap: clamp(20px, 3vw, 56px); }
+  .hero-head { grid-column: 1; grid-row: 1 / 3; flex-direction: column; justify-content: center; align-items: flex-start; gap: 34px; padding-bottom: 6vh; }
+  .hero-say { font-size: clamp(1.4rem, 2.5vw, 2.35rem); max-width: 22ch; line-height: 1.18; }
+  .hero-right { justify-items: start; text-align: left; gap: 26px; }
+  .hero-cta { justify-content: flex-start; }
+  .face { grid-column: 2; grid-row: 1 / 3; margin: -40px 0 -10px; }
+  .face::before { width: min(92%, 78vh); }
+  .face-cap { right: 4px; bottom: 6px; }
+  .hero-foot { grid-column: 1 / -1; grid-row: 3; text-align: left; }
+  .hero-foot .hint { text-align: left; }
+}

@@ -326,7 +326,15 @@
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
   }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  $$('.head h2, .rv').forEach((el) => io.observe(el));
+  $$('.head h2').forEach((el) => io.observe(el));
+  // A block hidden by its own clip is never seen as on screen, and its pictures
+  // would never load. So watch the block's parent, which is not clipped.
+  const rvIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    $$(':scope > .rv', e.target).forEach((el) => el.classList.add('is-in'));
+    rvIO.unobserve(e.target);
+  }), { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+  $$('.rv').forEach((el) => rvIO.observe(el.parentElement));
 
   /* numbers count up */
   const numIO = new IntersectionObserver((entries) => entries.forEach((e) => {
