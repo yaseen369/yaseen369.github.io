@@ -157,7 +157,7 @@ async function start() {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (!W || !H) return;
-    const ry = yaw + (scrollP - 0.35) * 0.9 + drag + (reduceMotion ? 0 : Math.sin(age * 0.6) * 0.06);
+    const ry = yaw + Math.sin(scrollP * Math.PI) * 0.5 + drag + (reduceMotion ? 0 : Math.sin(age * 0.6) * 0.06);
     const rx = pitch * 0.8 + (reduceMotion ? 0 : Math.sin(age * 0.45) * 0.02);
     const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
     const size = Math.min(W * 1.0, H * 0.9) / 2.3;
