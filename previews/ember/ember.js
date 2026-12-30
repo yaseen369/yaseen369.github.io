@@ -42,13 +42,22 @@
     const text = glow.firstChild.textContent;
     glow.firstChild.remove();
     const frag = document.createDocumentFragment();
-    [...text].forEach((c) => {
-      const s = document.createElement('span');
-      s.className = 'ch' + (c === ' ' ? ' sp' : '');
-      s.textContent = c === ' ' ? '\u00a0' : c;
-      frag.appendChild(s);
+    text.split(' ').forEach((word, wi, all) => {
+      const w = document.createElement('span');
+      w.className = 'word';
+      [...word].forEach((c) => {
+        const s = document.createElement('span');
+        s.className = 'ch';
+        s.textContent = c;
+        w.appendChild(s);
+      });
+      if (wi === all.length - 1) w.dataset.last = '1';
+      frag.appendChild(w);
+      if (wi < all.length - 1) frag.appendChild(document.createTextNode(' '));
     });
     glow.insertBefore(frag, dot);
+    // Keep the full stop on the same line as the last word.
+    $('.word[data-last]', glow).appendChild(dot);
     dot.classList.add('ch');
     const chars = $$('.ch', glow);
     if (reduceMotion) chars.forEach((c) => c.classList.add('is-lit'));
