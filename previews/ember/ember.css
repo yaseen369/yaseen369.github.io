@@ -74,7 +74,7 @@ body { background: var(--bg); }
 .hero:hover .heat { opacity: 1; }
 .hero-in { align-self: center; padding: 120px var(--gutter) 40px; display: grid; justify-items: center; text-align: center; }
 .hero-kicker { color: var(--muted); margin-bottom: 26px; }
-.hero-kicker span:nth-child(2) { color: var(--accent-2); }
+.hero-kicker .k2 { color: var(--accent-2); }
 .hero-name { font-family: var(--font-display); font-weight: 600; font-stretch: 112%; font-size: clamp(2.6rem, 8.2vw, 8rem); line-height: .98; letter-spacing: -0.015em; color: #FFF6EE; }
 .glow { display: inline-block; text-shadow: 0 0 6px rgba(255, 190, 140, .7), 0 0 26px rgba(255, 122, 61, .55), 0 0 70px rgba(255, 100, 40, .35); }
 .glow .ch { display: inline-block; opacity: .12; text-shadow: none; transition: opacity .1s; }
@@ -309,7 +309,8 @@ html.modal-open { overflow: hidden; }
   .rail { left: 6px; }
   .hero-in { padding: 100px 22px 30px; }
   .hero-kicker { font-size: .62rem; letter-spacing: .12em; }
-  .hero-kicker span:nth-child(3) { display: none; }
+  .hero-kicker .k3 { display: none; }
+  .hero-name { font-size: 13.5vw; line-height: 1; }
   .hero-quote { display: none; }
   .arc { height: 470px; }
   .arc-card { --w: 250px; }
