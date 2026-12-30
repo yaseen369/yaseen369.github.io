@@ -386,7 +386,7 @@
         const h = (0.08 + amp * 0.5) * H * (0.6 + scene.p * 0.4);
         // every so often a word is bleeped: that bar turns yellow and flat
         const bleep = Math.floor((u * 10 + t * 0.35)) % 7 === 0;
-        ctx.fillStyle = bleep ? rgba(w.ac, al * 0.9) : rgba(w.fg, al * 0.18);
+        ctx.fillStyle = bleep ? rgba(w.ac, al * 0.5) : rgba(w.fg, al * 0.13);
         const hh = bleep ? H * 0.06 : h;
         ctx.fillRect(i * bw + bw * 0.2, cy - hh / 2, bw * 0.6, hh);
       }
@@ -473,7 +473,7 @@
       [Y, A].forEach((path, pi) => {
         const pp = clamp(prog * 2 - pi * 0.7, 0, 1);
         const seg = path.length - 1;
-        ctx.strokeStyle = rgba(w.ac, al * 0.55); ctx.lineWidth = Math.max(2, s * 0.012); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.strokeStyle = rgba(w.ac, al * 0.4); ctx.lineWidth = Math.max(2, s * 0.012); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
         ctx.setLineDash([2, 10]);
         ctx.beginPath();
         let end = null;
