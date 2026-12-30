@@ -42,6 +42,7 @@ async function start() {
   for (let i = 0; i < N; i++) order[i] = i;
 
   let W = 0, H = 0, dpr = 1;
+  let visible = true, raf = 0, last = 0;
   function resize() {
     dpr = Math.min(devicePixelRatio || 1, 2);
     W = canvas.clientWidth; H = canvas.clientHeight;
@@ -65,7 +66,6 @@ async function start() {
   let yaw = 0, pitch = 0, tYaw = 0, tPitch = 0, scrollP = 0, drag = 0, dragV = 0, dragging = null;
   let mx = -1e9, my = -1e9; // pointer over the canvas, for the ripple
   const t0 = performance.now();
-  let visible = true, raf = 0, last = 0;
   if (finePointer && !reduceMotion) addEventListener('pointermove', (e) => {
     const r = canvas.getBoundingClientRect();
     const x = (e.clientX - (r.left + r.width / 2)) / innerWidth, y = (e.clientY - (r.top + r.height / 2)) / innerHeight;
