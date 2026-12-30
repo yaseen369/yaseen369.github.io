@@ -31,7 +31,7 @@ body { font-size: 16.5px; }
   -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 85%); mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 85%); }
 .coords { position: fixed; left: 16px; bottom: 16px; z-index: 40; font: 500 .7rem var(--font-mono); color: var(--dim); letter-spacing: .06em; pointer-events: none; }
 .coords b { color: var(--accent-2); font-weight: 500; }
-@media (hover: none) { .coords { display: none; } }
+@media (hover: none), (max-width: 860px) { .coords { display: none; } }
 .mono-label { font: 500 .8rem var(--font-mono); color: var(--accent); margin-bottom: 14px; }
 
 /* ---------- buttons ---------- */

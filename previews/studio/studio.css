@@ -313,7 +313,7 @@ section { position: relative; }
   .logo em { display: none; }
   .hero { padding-top: 100px; }
   .hero-name .line-2 { padding-left: 0; }
-  .hero-name { font-size: clamp(3rem, 17vw, 6rem); }
+  .hero-name { font-size: clamp(2.6rem, 12.5vw, 6rem); }
   .svc-grid { grid-template-columns: 1fr; }
   .s-hero { grid-template-columns: 1fr; }
   .s-art { aspect-ratio: 16 / 7; }
