@@ -99,7 +99,7 @@
       vx: burst ? (Math.random() - 0.5) * 2.4 : (Math.random() - 0.5) * 0.3,
       vy: burst ? -Math.random() * 2.2 - 0.4 : -Math.random() * 0.7 - 0.25,
       r: Math.random() * 1.6 + 0.4,
-      life: 1, decay: burst ? 0.012 + Math.random() * 0.02 : 0.0015 + Math.random() * 0.003,
+      life: burst ? 1 : 0.4 + Math.random() * 0.6, decay: burst ? 0.012 + Math.random() * 0.02 : 0,
       hue: 18 + Math.random() * 22, tw: Math.random() * Math.PI * 2,
     });
     function size() {
@@ -116,7 +116,8 @@
       ctx.clearRect(0, 0, W, H);
       ctx.globalCompositeOperation = 'lighter';
       for (const s of sparks) {
-        const a = clamp(s.life, 0, 1) * (0.55 + 0.45 * Math.sin(s.tw));
+        // Ambient sparks fade out near the top; bursts fade as they burn.
+        const a = clamp(s.life, 0, 1) * clamp(s.y / (H * 0.35), 0, 1) * (0.55 + 0.45 * Math.sin(s.tw));
         ctx.fillStyle = `hsla(${s.hue}, 100%, ${60 + s.r * 8}%, ${a})`;
         ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
         if (s.r > 1.3) {
