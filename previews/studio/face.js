@@ -131,8 +131,8 @@ async function start() {
         const front = Math.max(0, Math.min(1, (Z[i] + 0.7) / 1.4)); // nearer is brighter
         const dark = DARK[i];
         let a, r;
-        if (pass === 0) { a = (0.1 + front * 0.18) * FADE[i]; r = 0.9; }
-        else { if (dark < 0.18) continue; a = Math.min(1, (dark - 0.1) * 1.25) * (0.35 + front * 0.65) * FADE[i]; r = 0.7 + dark * 1.5; }
+        if (pass === 0) { a = (0.14 + front * 0.3) * FADE[i]; r = 0.9; }
+        else { if (dark < 0.4) continue; a = Math.min(1, (dark - 0.3) * 1.4) * (0.45 + front * 0.55) * FADE[i]; r = 0.8 + dark * 1.2; }
         if (a < 0.02) continue;
         ctx.globalAlpha = a;
         const rr = r * dpr * (0.85 + front * 0.3);
