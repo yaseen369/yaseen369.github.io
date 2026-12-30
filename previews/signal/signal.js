@@ -122,9 +122,9 @@
   }
 
   /* ---------- the terminal ---------- */
-  const out = $('.term-out');
-  const form = $('.term-form');
-  const input = $('.term-input');
+  const out = $('.shell-out');
+  const form = $('.shell-form');
+  const input = $('.shell-input');
   const PROJECTS = $$('.sheet').map((s) => ({ id: s.id, name: s.querySelector('h3').dataset.text || s.querySelector('h3').textContent, slug: s.querySelector('.path b').textContent, short: s.querySelector('.kicker').textContent.trim() }));
   const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function print(html, cls) {
@@ -174,7 +174,7 @@
     if (e.key === 'ArrowUp' && history.length) { e.preventDefault(); hIndex = Math.max(0, hIndex - 1); input.value = history[hIndex]; }
     else if (e.key === 'ArrowDown' && history.length) { e.preventDefault(); hIndex = Math.min(history.length, hIndex + 1); input.value = history[hIndex] || ''; }
   });
-  $$('.term-chips button').forEach((b) => b.addEventListener('click', () => run(b.dataset.cmd)));
+  $$('.shell-chips button').forEach((b) => b.addEventListener('click', () => run(b.dataset.cmd)));
   // The terminal greets you by typing.
   (async function greet() {
     const lines = [['Hi, I\'m Yaseen. This terminal works.', ''], ['Type a command or tap one below. Try <span class="t-hi">hire</span>.', 't-dim']];

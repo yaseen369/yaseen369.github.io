@@ -34,7 +34,7 @@
     <div class="hero-grid">
       <div class="hero-copy">
         <p class="online"><span class="led" aria-hidden="true"></span>Online · Cairo, Egypt · <time class="clock">--:--</time> local time</p>
-        <h1 id="hero-name" class="hero-name"><span class="scramble" data-auto>Yaseen</span> <span class="scramble" data-auto>Abdelrhman</span></h1>
+        <h1 id="hero-name" class="hero-name" aria-label="Yaseen Abdelrhman"><span class="scramble" data-auto aria-hidden="true">Yaseen</span> <span class="scramble" data-auto aria-hidden="true">Abdelrhman</span></h1>
         <p class="hero-role">Software engineer. I design and build <b>websites</b>, <b>web apps</b> and <b>AI features</b>, in Arabic and English.</p>
         <p class="hero-lede">I build backend and AI-powered web apps, from LLM resume screening to speech-to-text video tools.</p>
         <div class="hero-cta">
@@ -43,14 +43,14 @@
           <a class="btn btn-ghost" href="https://github.com/yaseen369" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
-      <div class="term" aria-labelledby="term-title">
-        <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="path" id="term-title">Talk to my terminal</span><span class="win-meta">zsh</span></div>
-        <div class="term-out" aria-live="polite"></div>
-        <form class="term-form" autocomplete="off">
-          <label class="term-prompt" for="term-in">~$</label>
-          <input class="term-input" id="term-in" type="text" spellcheck="false" autocapitalize="off" aria-label="Type a command, for example help" placeholder="type help, or tap a command">
+      <div class="shell" role="region" aria-labelledby="shell-title">
+        <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="path" id="shell-title">Talk to my terminal</span><span class="win-meta">zsh</span></div>
+        <div class="shell-out" aria-live="polite"></div>
+        <form class="shell-form" autocomplete="off">
+          <label class="shell-prompt" for="shell-in">~$</label>
+          <input class="shell-input" id="shell-in" type="text" spellcheck="false" autocapitalize="off" aria-label="Type a command, for example help" placeholder="type help, or tap a command">
         </form>
-        <div class="term-chips" role="group" aria-label="Commands">
+        <div class="shell-chips" role="group" aria-label="Commands">
           <button type="button" data-cmd="whoami">whoami</button>
           <button type="button" data-cmd="projects">projects</button>
           <button type="button" data-cmd="hire">hire</button>

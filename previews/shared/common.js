@@ -160,7 +160,7 @@
   }
   document.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
-    if (e.target.closest('input, textarea, select, [contenteditable], .term-input')) return;
+    if (e.target.closest('input, textarea, select, [contenteditable], .shell-input')) return;
     if (document.documentElement.classList.contains('modal-open')) return;
     const k = e.key.toLowerCase();
     if (e.key === 'Escape') { togglePanel(false); hideTip(); return; }
