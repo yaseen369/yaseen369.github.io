@@ -164,8 +164,11 @@
     if (open === (btn.getAttribute('aria-expanded') === 'true')) return;
     btn.setAttribute('aria-expanded', String(open));
     row.classList.toggle('is-open', open);
+    const t = $('.row-tog-t', row);
+    if (t) t.textContent = open ? 'Hide details' : 'Show details';
     if (open) {
       panel.hidden = false;
+      $$('.rv', panel).forEach((el) => el.classList.add('is-in'));
       if (!instant && !reduceMotion) panel.animate([{ height: '0px', opacity: 0 }, { height: panel.scrollHeight + 'px', opacity: 1 }], { duration: 650, easing: 'cubic-bezier(.22,1,.36,1)' });
     } else if (instant || reduceMotion) {
       panel.hidden = true;
@@ -173,21 +176,37 @@
       const a = panel.animate([{ height: panel.offsetHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' });
       a.onfinish = () => { if (btn.getAttribute('aria-expanded') === 'false') panel.hidden = true; };
     }
+    syncAll();
   }
+  // Every project starts open. Visitors can hide one, or all of them at once.
   function toggle(row, forceOpen) {
     const open = forceOpen ?? !row.classList.contains('is-open');
-    // One project at a time, so the page stays short. Close the others at once so this one doesn't jump.
-    rows.forEach((r) => { if (r !== row) setOpen(r, false, true); });
-    setOpen(row, open);
+    const wasOpen = row.classList.contains('is-open');
     peek.classList.remove('is-on');
     rowsEl.classList.remove('is-hover');
-    if (open) requestAnimationFrame(() => row.scrollIntoView({ behavior: smooth, block: 'start' }));
+    // When a long project closes, keep its title in view instead of leaving the visitor further down the page.
+    const before = row.getBoundingClientRect().top;
+    setOpen(row, open);
+    if (wasOpen && !open && before < 0) requestAnimationFrame(() => row.scrollIntoView({ behavior: 'auto', block: 'start' }));
   }
+  const allTog = $('.all-tog');
+  function syncAll() {
+    if (!allTog) return;
+    const anyOpen = rows.some((r) => r.classList.contains('is-open'));
+    allTog.textContent = anyOpen ? 'Hide all details' : 'Show all details';
+    allTog.setAttribute('aria-pressed', String(!anyOpen));
+  }
+  if (allTog) allTog.addEventListener('click', () => {
+    const open = !rows.some((r) => r.classList.contains('is-open'));
+    rows.forEach((r) => setOpen(r, open, true));
+    if (!open) $('#work').scrollIntoView({ behavior: 'auto', block: 'start' });
+  });
   document.addEventListener('portfolio:go', (e) => {
     const row = rows.find((r) => r.id === e.detail);
     if (!row) return;
     e.preventDefault();
-    toggle(row, true);
+    setOpen(row, true, true);
+    requestAnimationFrame(() => row.scrollIntoView({ behavior: smooth, block: 'start' }));
   });
 
   /* ---------- playground: design a site ---------- */
@@ -277,4 +296,165 @@
       contact.addEventListener('pointerleave', () => chars.forEach((c) => c.classList.remove('is-it')));
     }
   }
+
+  /* ==========================================================
+     Scroll effects
+     ========================================================== */
+  const html = document.documentElement;
+  const vh = () => innerHeight;
+
+  /* section titles rise word by word */
+  $$('.head h2').forEach((h) => {
+    let i = 0;
+    const walk = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(part); return; }
+          const w = document.createElement('span'); w.className = 'wd';
+          const inner = document.createElement('span'); inner.textContent = part; inner.style.setProperty('--i', i++);
+          w.append(inner); frag.append(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+    walk(h);
+  });
+  // Screens, demos and other blocks open like a curtain when they come in.
+  $$('.case-demo, .site-wrap, .row-thumb').forEach((el) => el.classList.add('rv'));
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  $$('.head h2, .rv').forEach((el) => io.observe(el));
+
+  /* numbers count up */
+  const numIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    numIO.unobserve(e.target);
+    const dd = e.target, end = parseInt(dd.textContent, 10);
+    if (reduceMotion || !end) return;
+    const t0 = performance.now();
+    const tick = (t) => { const k = clamp((t - t0) / 1400, 0, 1); dd.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+    dd.textContent = '0';
+    requestAnimationFrame(tick);
+  }), { threshold: 0.6 });
+  $$('.nums dd').forEach((d) => numIO.observe(d));
+
+  /* the hero is a short scene: the name splits, the face turns, a line appears */
+  const scene = $('.hero-scene');
+  const heroHead = $('.hero-head');
+  const lines = $$('.hero-name .line');
+  const hint = $('.hero-foot .hint');
+  const nameEl = $('.hero-name');
+  const faceEl = $('.face');
+  const sceneLine = $('.scene-line');
+  let sceneWords = [];
+  if (sceneLine) {
+    const walk = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(part); return; }
+          const w = document.createElement('span'); w.className = 'sw2'; w.textContent = part; frag.append(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+    walk(sceneLine);
+    sceneWords = $$('.sw2', sceneLine);
+  }
+  const sceneFits = () => !reduceMotion && vh() >= 560;
+  html.classList.toggle('scene-on', sceneFits());
+
+  /* services slide sideways on big screens */
+  const svc = $('.services'), svcGrid = $('.svc-grid');
+  const hFits = () => !reduceMotion && innerWidth >= 1100 && vh() >= 620;
+  function layoutServices() {
+    const on = hFits();
+    html.classList.toggle('h-on', on);
+    if (!on) { svc.style.height = ''; svcGrid.style.removeProperty('--hx'); return; }
+    const extra = Math.max(0, svcGrid.scrollWidth - innerWidth);
+    svc.style.height = (vh() + extra + vh() * 0.25) + 'px';
+    svc.dataset.extra = extra;
+  }
+
+  const bar = $('.progress span');
+  const band = $('.band'), bandIn = $('.band-in');
+  const stepsLine = $('.steps-line span'), steps = $('.steps');
+  const contact = $('.contact');
+  let lastScroll = scrollY, vel = 0, ticking = false;
+
+  function frame() {
+    ticking = false;
+    const y = scrollY, H = vh();
+    // progress bar
+    const max = document.documentElement.scrollHeight - H;
+    bar.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
+
+    // hero scene
+    if (scene && html.classList.contains('scene-on')) {
+      const r = scene.getBoundingClientRect();
+      const p = clamp(-r.top / Math.max(1, r.height - H), 0, 1);
+      heroHead.style.opacity = clamp(1 - p * 3.2, 0, 1);
+      heroHead.style.transform = `translateY(${-p * 90}px)`;
+      const spread = p * 30;
+      if (lines[0]) lines[0].style.transform = `translateX(${-spread}vw)`;
+      if (lines[1]) lines[1].style.transform = `translateX(${spread}vw)`;
+      nameEl.style.opacity = clamp(1 - (p - 0.15) * 2.6, 0, 1);
+      if (hint) hint.style.opacity = clamp(1 - p * 5, 0, 1);
+      const lp = clamp((p - 0.3) / 0.15, 0, 1);
+      sceneLine.style.opacity = lp;
+      sceneLine.style.transform = `translateX(-50%) translateY(${(1 - lp) * 30}px)`;
+      const wp = clamp((p - 0.35) / 0.45, 0, 1);
+      const n = Math.round(wp * sceneWords.length);
+      sceneWords.forEach((w, i) => w.classList.toggle('is-on', i < n));
+      faceEl.style.setProperty('--halo', (1 + p * 0.6).toFixed(3));
+      faceEl.style.transform = `translateY(${-p * 6}vh) scale(${1 + p * 0.12})`;
+      window.dispatchEvent(new CustomEvent('face:scroll', { detail: p }));
+    } else if (scene) {
+      const r = scene.getBoundingClientRect();
+      window.dispatchEvent(new CustomEvent('face:scroll', { detail: clamp(-r.top / Math.max(1, r.height), 0, 1) }));
+    }
+
+    // band leans with scroll speed
+    vel = vel * 0.8 + (y - lastScroll) * 0.2;
+    lastScroll = y;
+    if (!reduceMotion && band) {
+      bandIn.style.setProperty('--skew', clamp(-vel * 0.25, -14, 14).toFixed(2) + 'deg');
+      band.style.setProperty('--bx', (-y * 0.08 % 400).toFixed(1) + 'px');
+    }
+
+    // services sideways
+    if (html.classList.contains('h-on')) {
+      const r = svc.getBoundingClientRect();
+      const span = Math.max(1, r.height - H);
+      const p = clamp(-r.top / span, 0, 1);
+      svcGrid.style.setProperty('--hx', (-p * Number(svc.dataset.extra || 0)).toFixed(1) + 'px');
+    }
+
+    // process line
+    if (stepsLine && steps) {
+      const r = steps.getBoundingClientRect();
+      stepsLine.parentElement.style.setProperty('--p', 0);
+      stepsLine.style.setProperty('--p', clamp((H * 0.85 - r.top) / (r.height + H * 0.3), 0, 1).toFixed(3));
+    }
+
+    // contact grows open
+    if (contact && !reduceMotion) {
+      const r = contact.getBoundingClientRect();
+      const q = clamp((H - r.top) / (H * 0.6), 0, 1);
+      contact.style.setProperty('--cx', ((1 - q) * Math.min(innerWidth * 0.08, 110)).toFixed(1) + 'px');
+    }
+    if (Math.abs(vel) > 0.3) { ticking = true; requestAnimationFrame(frame); }
+  }
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', () => { html.classList.toggle('scene-on', sceneFits()); layoutServices(); onScroll(); });
+  layoutServices();
+  // Fonts change widths, so measure again once they are in.
+  if (document.fonts) document.fonts.ready.then(() => { layoutServices(); onScroll(); });
+  addEventListener('load', () => { layoutServices(); onScroll(); });
+  frame();
 })();

@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23E8452C'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-style='italic' font-size='34' fill='%23F3EEE6' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../shared/base.css?v=202612300957">
-<link rel="stylesheet" href="studio.css?v=202612300957">
+<link rel="stylesheet" href="../shared/base.css?v=202612301542">
+<link rel="stylesheet" href="studio.css?v=202612301542">
 <script>
   (function () {
     var t = null;
@@ -24,6 +24,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span></span></div>
 
 <header class="top">
   <a class="logo" href="#top">Yaseen <em>Abdelrhman</em></a>
@@ -39,19 +40,32 @@
 </header>
 
 <main id="main">
+  <div class="hero-scene">
   <section class="hero" id="top" aria-labelledby="hero-h">
-    <p class="hero-top"><span class="dot" aria-hidden="true"></span>Available for website projects · Cairo, Egypt</p>
-    <h1 class="hero-name" id="hero-h" aria-label="Yaseen Abdelrhman"><span class="line" aria-hidden="true">Yaseen</span><span class="line line-2" aria-hidden="true">Abdelrhman<span class="amp">.</span></span></h1>
-    <p class="hint"><span class="hint-mouse">Grab a letter and throw it</span><span class="hint-touch">Tap a letter</span></p>
-    <div class="hero-row">
-      <p class="hero-say">A software engineer who makes <em>websites</em> and <em>web apps</em> people enjoy using, with AI inside when it helps.</p>
-      <div class="hero-cta">
-        <a class="pill pill-accent" href="#play">Design your site</a>
-        <a class="pill pill-line" href="#work">See my work</a>
+    <div class="hero-head">
+      <div class="hero-left">
+        <p class="hero-top"><span class="dot" aria-hidden="true"></span>Available for website projects · Cairo, Egypt</p>
+        <p class="hero-say">A software engineer who makes <em>websites</em> and <em>web apps</em> people enjoy using, with AI inside when it helps.</p>
+      </div>
+      <div class="hero-right">
+        <div class="hero-cta">
+          <a class="pill pill-accent" href="#play">Design your site</a>
+          <a class="pill pill-line" href="#work">See my work</a>
+        </div>
+        <figure class="hero-quote"><blockquote><p>“The only way to do great work is to love what you do.”</p></blockquote><figcaption>Steve Jobs</figcaption></figure>
       </div>
     </div>
-    <figure class="hero-quote"><blockquote><p>“The only way to do great work is to love what you do.”</p></blockquote><figcaption>Steve Jobs</figcaption></figure>
+    <figure class="face" data-face="face-yaseen.json?v=202612301542" aria-label="A 3D model of my face, made from a photo. Drag it sideways to turn it.">
+      <canvas class="face-canvas"></canvas>
+      <figcaption class="face-cap"><span class="hint-mouse">Drag to turn</span><span class="hint-touch">Swipe sideways to turn</span></figcaption>
+    </figure>
+    <div class="hero-foot">
+      <h1 class="hero-name" id="hero-h" aria-label="Yaseen Abdelrhman"><span class="line" aria-hidden="true">Yaseen</span> <span class="line line-2" aria-hidden="true">Abdelrhman<span class="amp">.</span></span></h1>
+      <p class="hint"><span class="hint-mouse">Grab a letter and throw it</span><span class="hint-touch">Tap a letter</span></p>
+      <p class="scene-line" aria-hidden="true">I build websites people <em>remember</em>, and the apps behind them.</p>
+    </div>
   </section>
+  </div>
 
   <div class="band" aria-hidden="true"><div class="band-in"><span>Websites</span><i aria-hidden="true">✦</i><span>Web apps</span><i aria-hidden="true">✦</i><span>AI features</span><i aria-hidden="true">✦</i><span>Arabic and English</span><i aria-hidden="true">✦</i><span>Fast on every phone</span><i aria-hidden="true">✦</i><span>Websites</span><i aria-hidden="true">✦</i><span>Web apps</span><i aria-hidden="true">✦</i><span>AI features</span><i aria-hidden="true">✦</i><span>Arabic and English</span><i aria-hidden="true">✦</i><span>Fast on every phone</span><i aria-hidden="true">✦</i></div></div>
 
@@ -69,21 +83,22 @@
     <div class="head">
       <p class="k">Selected work</p>
       <h2 id="work-h">Things I built, <em>and you can try</em></h2>
-      <p class="sub">Open a project to read how it was built and play with the real thing.</p>
+      <p class="sub">Every project is open, with how it was built and the real thing to try. Hide any you have seen.</p>
+      <p class="work-tools"><button type="button" class="pill pill-line pill-small all-tog" aria-pressed="false">Hide all details</button></p>
     </div>
     <ol class="rows">
-        <li class="row" id="recrify" data-img="../../assets/recrify-home.jpg">
+        <li class="row is-open" id="recrify" data-img="../../assets/recrify-home.jpg">
           <h3 class="row-h">
-            <button type="button" class="row-btn" aria-expanded="false" aria-controls="recrify-case">
+            <button type="button" class="row-btn" aria-expanded="true" aria-controls="recrify-case">
               <span class="row-n">01</span>
               <span class="row-name">Recrify</span>
               <span class="row-kind">Graduation project · 2026</span>
               <span class="row-cats">AI · Web app</span>
-              <span class="row-plus" aria-hidden="true"></span>
+              <span class="row-tog"><span class="row-tog-t">Hide details</span><span class="row-plus" aria-hidden="true"></span></span>
             </button>
           </h3>
           <img class="row-thumb" src="../../assets/recrify-home.jpg" width="960" height="600" alt="" loading="lazy" decoding="async">
-          <div class="row-case" id="recrify-case" hidden>
+          <div class="row-case" id="recrify-case">
             <div class="case-in">
               <div class="case-info">
                 <p class="case-short">AI hiring in Arabic and English: scores resumes, runs the interview, ranks everyone.</p>
@@ -115,18 +130,18 @@
             </div>
           </div>
         </li>
-        <li class="row" id="arhkaka" data-img="../../assets/arhkaka-home.jpg">
+        <li class="row is-open" id="arhkaka" data-img="../../assets/arhkaka-home.jpg">
           <h3 class="row-h">
-            <button type="button" class="row-btn" aria-expanded="false" aria-controls="arhkaka-case">
+            <button type="button" class="row-btn" aria-expanded="true" aria-controls="arhkaka-case">
               <span class="row-n">02</span>
               <span class="row-name">Arhkaka</span>
               <span class="row-kind">Personal project · 2026</span>
               <span class="row-cats">Real-time · Web app</span>
-              <span class="row-plus" aria-hidden="true"></span>
+              <span class="row-tog"><span class="row-tog-t">Hide details</span><span class="row-plus" aria-hidden="true"></span></span>
             </button>
           </h3>
           <img class="row-thumb" src="../../assets/arhkaka-home.jpg" width="960" height="600" alt="" loading="lazy" decoding="async">
-          <div class="row-case" id="arhkaka-case" hidden>
+          <div class="row-case" id="arhkaka-case">
             <div class="case-in">
               <div class="case-info">
                 <p class="case-short">Party games for friends: one phone makes a room, everyone plays on their own phone.</p>
@@ -158,18 +173,18 @@
             </div>
           </div>
         </li>
-        <li class="row" id="hiringtracker" data-img="../../assets/hiring-tracker-home.jpg">
+        <li class="row is-open" id="hiringtracker" data-img="../../assets/hiring-tracker-home.jpg">
           <h3 class="row-h">
-            <button type="button" class="row-btn" aria-expanded="false" aria-controls="hiringtracker-case">
+            <button type="button" class="row-btn" aria-expanded="true" aria-controls="hiringtracker-case">
               <span class="row-n">03</span>
               <span class="row-name">Hiring Tracker</span>
               <span class="row-kind">Personal project · 2026</span>
               <span class="row-cats">AI · Web app</span>
-              <span class="row-plus" aria-hidden="true"></span>
+              <span class="row-tog"><span class="row-tog-t">Hide details</span><span class="row-plus" aria-hidden="true"></span></span>
             </button>
           </h3>
           <img class="row-thumb" src="../../assets/hiring-tracker-home.jpg" width="960" height="600" alt="" loading="lazy" decoding="async">
-          <div class="row-case" id="hiringtracker-case" hidden>
+          <div class="row-case" id="hiringtracker-case">
             <div class="case-in">
               <div class="case-info">
                 <p class="case-short">One search across nine job sites, every job ranked against your CV, letters written for you.</p>
@@ -201,18 +216,18 @@
             </div>
           </div>
         </li>
-        <li class="row" id="cleancut" data-img="../../assets/cleancut-result.jpg">
+        <li class="row is-open" id="cleancut" data-img="../../assets/cleancut-result.jpg">
           <h3 class="row-h">
-            <button type="button" class="row-btn" aria-expanded="false" aria-controls="cleancut-case">
+            <button type="button" class="row-btn" aria-expanded="true" aria-controls="cleancut-case">
               <span class="row-n">04</span>
               <span class="row-name">CleanCut</span>
               <span class="row-kind">NEU IT Center · 2026</span>
               <span class="row-cats">AI · Tools</span>
-              <span class="row-plus" aria-hidden="true"></span>
+              <span class="row-tog"><span class="row-tog-t">Hide details</span><span class="row-plus" aria-hidden="true"></span></span>
             </button>
           </h3>
           <img class="row-thumb" src="../../assets/cleancut-result.jpg" width="960" height="600" alt="" loading="lazy" decoding="async">
-          <div class="row-case" id="cleancut-case" hidden>
+          <div class="row-case" id="cleancut-case">
             <div class="case-in">
               <div class="case-info">
                 <p class="case-short">Finds swear words in a video and bleeps or mutes them, right in the browser.</p>
@@ -256,18 +271,18 @@
             </div>
           </div>
         </li>
-        <li class="row" id="perf" data-img="../../assets/perf-graphs.jpg">
+        <li class="row is-open" id="perf" data-img="../../assets/perf-graphs.jpg">
           <h3 class="row-h">
-            <button type="button" class="row-btn" aria-expanded="false" aria-controls="perf-case">
+            <button type="button" class="row-btn" aria-expanded="true" aria-controls="perf-case">
               <span class="row-n">05</span>
               <span class="row-name">Web App Performance Tester</span>
               <span class="row-kind">Personal project · 2025</span>
               <span class="row-cats">Tools</span>
-              <span class="row-plus" aria-hidden="true"></span>
+              <span class="row-tog"><span class="row-tog-t">Hide details</span><span class="row-plus" aria-hidden="true"></span></span>
             </button>
           </h3>
           <img class="row-thumb" src="../../assets/perf-graphs.jpg" width="960" height="600" alt="" loading="lazy" decoding="async">
-          <div class="row-case" id="perf-case" hidden>
+          <div class="row-case" id="perf-case">
             <div class="case-in">
               <div class="case-info">
                 <p class="case-short">A Python tool that stress-tests any website, API or bot and writes the report.</p>
@@ -383,6 +398,7 @@
   </section>
 
   <section class="services" id="services" aria-labelledby="svc-h">
+    <div class="svc-pin">
     <div class="head">
       <p class="k">Services</p>
       <h2 id="svc-h">What I can <em>build for you</em></h2>
@@ -413,6 +429,7 @@
         <p class="svc-proof">Seen in Arhkaka</p>
       </div></article>
     </div>
+    </div>
   </section>
 
   <section class="process" aria-labelledby="proc-h">
@@ -420,6 +437,7 @@
       <p class="k">How we'd work</p>
       <h2 id="proc-h">Three steps, <em>no surprises</em></h2>
     </div>
+    <div class="steps-line" aria-hidden="true"><span></span></div>
     <ol class="steps">
       <li class="step">
         <p class="step-n">01</p>
@@ -571,9 +589,10 @@
   <button type="button" class="pv-close" aria-label="Hide this bar">&times;</button>
 </aside>
 
-<script src="../shared/common.js?v=202612300957" defer></script>
-<script src="../shared/demos.js?v=202612300957" defer></script>
-<script src="../shared/game.js?v=202612300957" defer></script>
-<script src="studio.js?v=202612300957" defer></script>
+<script src="../shared/common.js?v=202612301542" defer></script>
+<script src="../shared/demos.js?v=202612301542" defer></script>
+<script src="../shared/game.js?v=202612301542" defer></script>
+<script src="studio.js?v=202612301542" defer></script>
+<script type="module" src="face.js?v=202612301542"></script>
 </body>
 </html>
