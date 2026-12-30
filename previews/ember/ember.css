@@ -61,7 +61,6 @@ body { background: var(--bg); }
 .ix-dash { width: 16px; height: 1px; background: currentColor; transition: width .4s var(--ease), background-color .3s; }
 .index:hover .ix-n, .index:hover .ix-label, .index a:focus-visible .ix-n, .index a:focus-visible .ix-label { opacity: .9; transform: none; }
 .index a.is-on { color: var(--text); }
-.index a.is-on .ix-n, .index a.is-on .ix-label { opacity: 1; transform: none; }
 .index a.is-on .ix-n { color: var(--dim); }
 .index a.is-on .ix-dash { width: 32px; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
 .index a:hover { color: var(--text); }
