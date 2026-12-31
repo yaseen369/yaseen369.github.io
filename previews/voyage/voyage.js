@@ -748,7 +748,7 @@
     const v = (SELF.match(/[?&]v=([^&]+)/) || [])[1] || '';
     const s = document.createElement('script');
     s.type = 'module';
-    s.src = 'voyage3d.js' + (v ? '?v=' + v : '');
+    s.src = (SELF ? new URL('voyage3d.js', SELF).pathname : 'voyage3d.js') + (v ? '?v=' + v : '');
     s.onerror = () => window.VOYAGE.give();
     document.body.appendChild(s);
   })();
@@ -988,6 +988,29 @@
     soundBtn.setAttribute('aria-pressed', String(state));
     $('.sound-t', soundBtn).textContent = state ? 'Sound on' : 'Sound off';
   });
+  /* ---------- a friendly tip that points at the sound button ---------- */
+  const hint = $('.sound-hint');
+  let hintSeen = false;
+  try { hintSeen = localStorage.getItem('voyage-sound-hint') === '1'; } catch (e) { /* storage blocked */ }
+  function hideHint(remember) {
+    if (!hint || hint.hidden) return;
+    hint.classList.remove('is-on');
+    soundBtn && soundBtn.classList.remove('is-calling');
+    setTimeout(() => { hint.hidden = true; }, 500);
+    if (remember) try { localStorage.setItem('voyage-sound-hint', '1'); } catch (e) { /* storage blocked */ }
+  }
+  if (hint && soundBtn && !hintSeen) {
+    const showHint = () => {
+      if (sound.on || $('.pass-wrap:not([hidden])')) return setTimeout(showHint, 800);
+      hint.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => hint.classList.add('is-on')));
+      soundBtn.classList.add('is-calling');
+    };
+    setTimeout(showHint, 1600);
+    $('.sh-x', hint).addEventListener('click', () => hideHint(true));
+    soundBtn.addEventListener('click', () => hideHint(true));
+  }
+
   document.addEventListener('voyage:sfx', (e) => sound.game(e.detail));
   routeLinks.forEach((a, i) => a.addEventListener('pointerenter', () => sound.on && sound.route(i)));
   $$('.skill').forEach((b, i) => b.addEventListener('pointerenter', () => sound.on && sound.skill(i)));

@@ -1,359 +1,509 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-base="" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yaseen Abdelrhman, Software Engineer</title>
-<meta name="description" content="Yaseen Abdelrhman is a software engineer who builds backend and AI-powered web apps. Try live demos of Recrify (with its job search Actor for Apify), Hiring Tracker, CleanCut and a web performance tester.">
-<meta name="color-scheme" content="light dark">
+<meta name="description" content="Yaseen Abdelrhman, software engineer in Cairo, Egypt. Websites, apps, backends and AI, with live demos you can try in the browser.">
 <meta property="og:title" content="Yaseen Abdelrhman, Software Engineer">
-<meta property="og:description" content="Backend and AI-powered web apps, with live demos you can try in the browser.">
-<meta name="theme-color" content="#0F1A33">
+<meta property="og:description" content="You bring the idea. I build the software around it. A 3D trip through my projects, with live demos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yaseen369.github.io/">
+<link rel="canonical" href="https://yaseen369.github.io/">
+<meta name="theme-color" content="#05060B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1A33'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' fill='%233CC9C0' text-anchor='middle'%3EYA%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css?v=20261229e">
-<script>
-  // Pick the theme before the page paints: saved choice first, then the system setting.
-  (function () {
-    var t = null;
-    try { t = localStorage.getItem('theme'); } catch (e) {}
-    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.dataset.theme = t;
-    document.documentElement.classList.add('js');
-  })();
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060B'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%238FA8FF' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="v/base.css?v=202612310317">
+<link rel="stylesheet" href="v/voyage.css?v=202612310317">
+<script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<canvas class="world-canvas" aria-hidden="true"></canvas>
+<div class="warp-flash" aria-hidden="true"></div>
 
-<div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"><span class="cursor-label"></span></span></div>
-
-<div class="read-progress" aria-hidden="true"><span></span></div>
-
-<header class="nav" id="nav">
-  <a class="nav-mark" href="#top" data-cursor="Top">Yaseen<span>.</span></a>
-  <nav aria-label="Main">
-    <ul>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+<header class="top">
+  <a class="brand" href="#top"><span class="brand-ring" aria-hidden="true"></span>Yaseen Abdelrhman</a>
+  <nav class="top-nav" aria-label="Main">
+    <a href="#recrify">Work</a><a href="#services">Services</a><a href="#experience">Logbook</a><a href="#contact">Contact</a>
   </nav>
-  <div class="nav-end">
-    <button type="button" class="theme-toggle" aria-label="Switch to dark mode" data-cursor="Theme">
-      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
-    <a class="nav-cv magnetic" href="assets/Yaseen_Abdelrhman_CV.pdf" download target="_blank" rel="noopener noreferrer">Download CV</a>
+  <div class="top-end">
+    <span class="sound-wrap">
+    <button type="button" class="sound" aria-pressed="false" aria-describedby="sound-hint"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-t">Sound off</span></button>
+    <span class="sound-hint" id="sound-hint" role="note" hidden>
+      <span class="sh-up" aria-hidden="true">&uarr;</span>
+      <span class="sh-t"><b>Turn the sound on</b> for the best trip. Every stop has its own sound.</span>
+      <button type="button" class="sh-x" aria-label="Hide this tip">&times;</button>
+    </span>
+    </span>
+    <a class="pill pill-solid pill-small" href="assets/Yaseen_Abdelrhman_CV.pdf" download>CV</a>
   </div>
 </header>
 
+<nav class="route" aria-label="Stops on this page">
+  <ol><li><a href="#top" data-k="top"><span class="r-n">00</span><span class="r-t">Departure</span></a></li><li><a href="#recrify" data-k="recrify"><span class="r-n">01</span><span class="r-t">Recrify</span></a></li><li><a href="#arhkaka" data-k="arhkaka"><span class="r-n">02</span><span class="r-t">Arhkaka</span></a></li><li><a href="#hiringtracker" data-k="hiringtracker"><span class="r-n">03</span><span class="r-t">Hiring Tracker</span></a></li><li><a href="#cleancut" data-k="cleancut"><span class="r-n">04</span><span class="r-t">CleanCut</span></a></li><li><a href="#perf" data-k="perf"><span class="r-n">05</span><span class="r-t">Web App Performance Tester</span></a></li><li><a href="#play" data-k="play"><span class="r-n">06</span><span class="r-t">Workshop</span></a></li><li><a href="#services" data-k="services"><span class="r-n">07</span><span class="r-t">Services</span></a></li><li><a href="#process" data-k="process"><span class="r-n">08</span><span class="r-t">How we work</span></a></li><li><a href="#experience" data-k="experience"><span class="r-n">09</span><span class="r-t">Logbook</span></a></li><li><a href="#game" data-k="game"><span class="r-n">10</span><span class="r-t">Stopover</span></a></li><li><a href="#contact" data-k="contact"><span class="r-n">11</span><span class="r-t">Arrival</span></a></li></ol>
+</nav>
+
+<div class="hud" aria-hidden="true">
+  <span class="hud-stop">Stop <b class="hud-n">00</b> / 11</span>
+  <span class="hud-name">Departure</span>
+  <span class="hud-km"><b class="hud-dist">0</b> km travelled</span>
+</div>
+
 <main id="main">
-  <!-- HERO: the name is drawn by ~3,000 particles that react to the cursor (js/hero.js) -->
-  <section class="hero" id="top">
-    <canvas class="hero-canvas" aria-hidden="true"></canvas>
-    <div class="hero-content">
-      <h1 class="sr-only">Yaseen Abdelrhman, Software Engineer</h1>
-      <p class="hero-name" aria-hidden="true">Yaseen Abdelrhman, Software Engineer</p>
-      <p class="hero-lede reveal-lines">I build backend and AI-powered web apps, from LLM resume screening to speech-to-text video tools.</p>
-      <div class="hero-actions">
-        <a class="btn btn-light magnetic" href="#work">See my work</a>
-        <a class="btn btn-ghost magnetic" href="https://github.com/yaseen369" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/yaseen-abdelrhman-905aaa253" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  <section class="hero world" id="top" data-scene="tunnel" data-bg="#05060B" data-fg="#EDEFF7" data-ac="#8FA8FF" data-label="Departure" aria-labelledby="hero-h">
+    <div class="hero-in">
+      <p class="label"><span class="label-n">Departure</span> <span class="label-t">Software engineer · Cairo, Egypt</span></p>
+      <h1 class="hero-name" id="hero-h"><span class="hl">Yaseen</span> <span class="hl hl-2">Abdelrhman</span></h1>
+      <p class="hero-say">You bring the idea. I build the software around it, from the screen people tap to the server they never see. <span class="welcome" aria-live="polite"></span></p>
+      <p class="hero-lede">I build backend and AI-powered web apps, from LLM resume screening to speech-to-text video tools.</p>
+      <div class="hero-cta">
+        <a class="pill pill-solid" href="#recrify">Start the trip <span aria-hidden="true">&darr;</span></a>
+        <a class="pill pill-line" href="#contact">Hire me for a project</a>
       </div>
+      <dl class="hero-meta">
+        <div><dt>Based in</dt><dd>Cairo, Egypt</dd></div>
+        <div><dt>Stops</dt><dd>5 live projects</dd></div>
+        <div><dt>Languages</dt><dd>Arabic, English, Turkish</dd></div>
+      </dl>
+      <figure class="hero-quote"><blockquote><p>“The only way to do great work is to love what you do.”</p></blockquote><figcaption>Steve Jobs</figcaption></figure>
     </div>
-    <div class="hero-foot">
-      <p class="hero-hint" aria-hidden="true"><span class="hint-mouse">Move your cursor across my name</span><span class="hint-touch">Drag your finger across my name</span></p>
-      <figure class="quote hero-quote">
-        <blockquote><p>“The only way to do great work is to love what you do.”</p></blockquote>
-        <figcaption>Steve Jobs</figcaption>
-      </figure>
-    </div>
+    <p class="scroll-cue" aria-hidden="true">Scroll to travel</p>
   </section>
 
-  <!-- INTRO: words light up as you scroll -->
-  <section class="intro" aria-label="About me">
-    <p class="scrub-text">I'm a software engineer who graduated from Near East University in 2026 and now lives in Cairo. I like the backend: designing APIs, shaping data, and wiring AI models into products people actually use. Below are five of my projects, each with something you can try or explore.</p>
-  </section>
+  <div class="route-intro" id="work">
+    <p class="intro-text">I'm a software engineer who graduated from Near East University in 2026 and now lives in Cairo. I like the backend: designing APIs, shaping data, and wiring AI models into products people actually use. Below are five of my projects, each with something you can try or explore.</p>
+    <p class="intro-tools"><button type="button" class="pill pill-line pill-small all-tog">Open all projects</button></p>
+  </div>
 
-  <!-- WORK: pinned horizontal scroll on desktop, stacked on mobile -->
-  <section class="work" id="work" aria-labelledby="work-title">
-    <div class="work-pin">
-      <div class="work-head">
-        <h2 id="work-title">Selected work</h2>
-        <div class="work-progress" aria-hidden="true"><span class="work-progress-bar"></span></div>
-        <p class="work-count" aria-hidden="true"><span class="work-count-now">1</span> / 5</p>
+  <section class="stop world" id="recrify" data-scene="papers" data-bg="#120E09" data-fg="#F6EBDD" data-ac="#F2A93B" data-label="Recrify" aria-labelledby="recrify-h">
+    <div class="stop-in">
+      <div class="stop-head">
+        <p class="label"><span class="label-n">Stop 01 / 05</span> <span class="label-t">Graduation project, 2026</span></p>
+        <h2 class="stop-h" id="recrify-h"><button type="button" class="stop-open" aria-expanded="false" aria-controls="recrify-body" aria-label="Open the Recrify project"><span class="stop-name">Recrify</span><span class="open-cue" aria-hidden="true"><span class="cue-dot"></span><span class="cue-t">Press to open the project</span><span class="cue-arrow">&rarr;</span></span></button></h2>
+        <p class="stop-short">AI hiring in Arabic and English: scores resumes, runs the interview, ranks everyone.</p>
       </div>
-      <div class="work-track">
-
-        <!-- RECRIFY -->
-        <article class="panel" id="recrify">
-          <div class="panel-info">
-            <p class="panel-kicker">Graduation project, 2026</p>
-            <h3>Recrify</h3>
-            <p>An AI hiring tool in Arabic and English. Applicants upload a resume and take a short interview, typed or spoken, over <button type="button" class="term" data-tip="A connection that stays open, so the server can send each interview question the moment it is ready.">WebSockets</button>; an <button type="button" class="term" data-tip="A large language model, the kind of AI behind chat assistants. Recrify sends it the resume and the job and gets back a score with the evidence for each requirement.">LLM</button> scores each resume against <button type="button" class="term" data-tip="A requirement the candidate must have. If the CV doesn't show it, the resume score can't go above 35. Other requirements can count double or triple.">must-have</button> and weighted requirements and ranks everyone by a <button type="button" class="term" data-tip="Resume score × weight + interview score × (1 − weight).">weighted final score</button>. Teams move candidates across a <button type="button" class="term" data-tip="Candidates move through New, Shortlisted, Interview, Offer and Hired, by drag and drop, and applicants get an email at each step. Colleagues join the same workspace by invite.">hiring board</button>, bulk-upload CVs (<button type="button" class="term" data-tip="Optical character recognition: Tesseract reads the text in a photo or scanned PDF, in English and Arabic, on Recrify's own server.">OCR</button> reads scans) and let the AI write job posts. Its job search also runs as a paid <button type="button" class="term" data-tip="A cloud program that runs on the Apify platform. People run it from the Apify Store and pay for each result.">Apify Actor</button> covering about 190 company career pages on nine <button type="button" class="term" data-tip="Applicant tracking systems: Greenhouse, Lever, Ashby, Workable, Recruitee, Personio, Teamtailor, BambooHR and Breezy HR. Each publishes a public list of a company's open jobs.">hiring systems</button>.</p>
-            <ul class="tags"><li tabindex="0" data-tip="UI library. Recrify&#x27;s candidate portal and HR dashboard are built with it.">React</li><li tabindex="0" data-tip="Python web framework. Runs Recrify&#x27;s API and its interview sessions.">FastAPI</li><li tabindex="0" data-tip="JavaScript on the server. Runs the Apify Actor that collects jobs.">Node.js</li><li tabindex="0" data-tip="Supabase Postgres. Stores company accounts, roles, applications and decisions.">PostgreSQL</li><li tabindex="0" data-tip="Llama 3.3 on Cloudflare Workers AI. Scores each resume and every interview answer, with reasons, and a Deepgram voice reads the questions.">LLMs</li><li tabindex="0" data-tip="Recrify&#x27;s job search as a paid Actor on the Apify platform, with pay-per-result charging, built with the Apify SDK and tested on sample data from each site.">Apify</li><li tabindex="0" data-tip="Right-to-left layout, Arabic resumes and interviews, side by side with English.">Arabic and English</li></ul>
-            <p class="panel-links"><a class="panel-link" href="https://recrify.pages.dev" data-cursor="Open" target="_blank" rel="noopener noreferrer">Open the live app</a> <a class="panel-link" href="https://github.com/yaseen369/Recrify" data-cursor="Code" target="_blank" rel="noopener noreferrer">App code</a> <a class="panel-link" href="https://github.com/yaseen369/apify-job-search" data-cursor="Code" target="_blank" rel="noopener noreferrer">Actor code</a></p>
-          </div>
-          <div class="demo demo-jobs" aria-labelledby="recrify-title">
-            <div class="demo-bar"><span id="recrify-title">The real app: main page, candidates, a score explained, Arabic</span><span class="demo-note">Screenshots</span></div>
-            <div class="shots">
-              <div class="seg shot-seg" role="group" aria-label="Screen">
-                <button type="button" class="seg-btn is-on" data-shot="0" aria-pressed="true" data-cap="The main page: one path for job seekers, one for companies.">Home</button>
-                <button type="button" class="seg-btn" data-shot="1" aria-pressed="false" data-cap="Candidates for one role, ranked by final score, with decisions.">Candidates</button>
-                <button type="button" class="seg-btn" data-shot="2" aria-pressed="false" data-cap="Why a candidate scored 96: the formula, and the evidence for each requirement.">Score</button>
-                <button type="button" class="seg-btn" data-shot="3" aria-pressed="false" data-cap="The same screen in Arabic, right to left.">Arabic</button>
-              </div>
-              <figure class="shot">
-                <a href="assets/recrify-home.jpg?v=2" data-cursor="Open"><img src="assets/recrify-home.jpg?v=2" width="960" height="600" loading="lazy" decoding="async" alt="Recrify main page in dark ink and saffron: the headline Jobs and hiring, with a Looking for a job? card that has a job search box, and a Hiring? card with Post a job and Try the demo workspace buttons."></a>
-                <a href="assets/recrify-ranking.jpg?v=3" data-cursor="Open" hidden><img src="assets/recrify-ranking.jpg?v=3" width="960" height="600" loading="lazy" decoding="async" alt="Recrify hiring workspace: candidates for a Backend Developer role ranked by final score, from 96 down, with resume and interview scores, Shortlisted tags, and Upload CVs, Excel, CSV and Download shortlist buttons."></a>
-                <a href="assets/recrify-score.jpg?v=2" data-cursor="Open" hidden><img src="assets/recrify-score.jpg?v=2" width="960" height="600" loading="lazy" decoding="async" alt="A candidate panel with a final score of 96 in a ring, resume 98 and interview 92, the calculation resume 98 × 60% + interview 92 × 40% = 96, and Shortlist, Hired and Not moving forward buttons."></a>
-                <a href="assets/recrify-arabic.jpg?v=2" data-cursor="Open" hidden><img src="assets/recrify-arabic.jpg?v=2" width="960" height="600" loading="lazy" decoding="async" alt="The same candidate panel in Arabic, laid out right to left, for a sales role with a final score of 97 and Arabic requirements and evidence."></a>
-                <figcaption class="demo-foot"><span class="shot-cap">The main page: one path for job seekers, one for companies.</span> From the live app, 24 December 2026, with the demo's sample candidates.</figcaption>
-              </figure>
-            </div>
-          </div>
-        </article>
-
-        <!-- ARHKAKA -->
-        <article class="panel" id="arhkaka">
-          <div class="panel-info">
-            <p class="panel-kicker">Personal project, 2026</p>
-            <h3>Arhkaka</h3>
-            <p>A party-games website for friends, in Arabic and English. One phone makes a room, everyone joins with a code or a QR, and 13 games run on each phone, among them Sudan Estates, a board game of Sudanese cities. Every room has <button type="button" class="term" data-tip="WebRTC: each phone talks straight to the others, with a TURN relay for phones on different networks.">voice chat</button>, and players can sign in for friends, invites and leaderboards, or just play as a guest.</p>
-            <ul class="tags"><li tabindex="0" data-tip="The whole front end: rooms, the 13 games and their animations.">React</li><li tabindex="0" data-tip="Shared types between the phones and the room server, so they never disagree.">TypeScript</li><li tabindex="0" data-tip="Each room is a Durable Object on Cloudflare that runs the game and keeps everyone in step.">Cloudflare Workers</li><li tabindex="0" data-tip="Every move reaches the other phones in real time.">WebSockets</li><li tabindex="0" data-tip="Voice chat between phones, straight from one to another.">WebRTC</li><li tabindex="0" data-tip="Accounts (Google or username), friends, stats and leaderboards, with row-level security.">Supabase</li><li tabindex="0" data-tip="Right-to-left layout and Arabic words and questions, side by side with English.">Arabic and English</li></ul>
-            <p class="panel-links"><a class="panel-link" href="https://arhkaka.yaseen369.workers.dev" data-cursor="Open" target="_blank" rel="noopener noreferrer">Open the live app</a> <a class="panel-link" href="https://github.com/yaseen369/arhkaka" data-cursor="Code" target="_blank" rel="noopener noreferrer">View code on GitHub</a></p>
-          </div>
-          <div class="demo demo-jobs" aria-labelledby="arhkaka-title">
-            <div class="demo-bar"><span id="arhkaka-title">The real app: home, a room, Sudan Estates, a game in Arabic</span><span class="demo-note">Screenshots</span></div>
-            <div class="shots">
-              <div class="seg shot-seg" role="group" aria-label="Screen">
-                <button type="button" class="seg-btn is-on" data-shot="0" aria-pressed="true" data-cap="The home page: make a room or join one, then pick from 13 games.">Home</button>
-                <button type="button" class="seg-btn" data-shot="1" aria-pressed="false" data-cap="A room: voice chat at the top, the code to share, the players and the game to pick.">Room</button>
-                <button type="button" class="seg-btn" data-shot="2" aria-pressed="false" data-cap="Sudan Estates: buy Sudanese cities, build and collect rent; the richest player wins.">Sudan Estates</button>
-                <button type="button" class="seg-btn" data-shot="3" aria-pressed="false" data-cap="Every screen also works in Arabic, right to left, here in Spymasters.">In Arabic</button>
-              </div>
-              <figure class="shot">
-                <a href="assets/arhkaka-home.jpg?v=1" data-cursor="Open"><img src="assets/arhkaka-home.jpg?v=1" width="960" height="600" loading="lazy" decoding="async" alt="Arhkaka home page in sand and clay colours: the Arhkaka wordmark, a card to make or join a room, friends online, and 13 game tiles each in its own style."></a>
-                <a href="assets/arhkaka-lobby.jpg?v=1" data-cursor="Open" hidden><img src="assets/arhkaka-lobby.jpg?v=1" width="960" height="600" loading="lazy" decoding="async" alt="An Arhkaka room: the voice chat bar at the top, the room code with share and QR buttons, the players, and the games to pick from."></a>
-                <a href="assets/arhkaka-estates.jpg?v=1" data-cursor="Open" hidden><img src="assets/arhkaka-estates.jpg?v=1" width="960" height="600" loading="lazy" decoding="async" alt="Sudan Estates: a square board of Sudanese cities with players' tokens, a city card for sale in the middle, and the players' money and places beside it."></a>
-                <a href="assets/arhkaka-spies-ar.jpg?v=1" data-cursor="Open" hidden><img src="assets/arhkaka-spies-ar.jpg?v=1" width="960" height="600" loading="lazy" decoding="async" alt="Spymasters in Arabic, right to left: the two teams, the game log and the clue for the blue team."></a>
-                <figcaption class="demo-foot"><span class="shot-cap">The home page: make a room or join one, then pick from 13 games.</span> Screens from the app, 29 December 2026, with sample players.</figcaption>
-              </figure>
-            </div>
-          </div>
-        </article>
-
-        <!-- HIRING TRACKER -->
-        <article class="panel" id="hiringtracker">
-          <div class="panel-info">
-            <p class="panel-kicker">Personal project, 2026</p>
-            <h3>Hiring Tracker</h3>
-            <p>A free, bilingual web app for job seekers. It searches nine open job sites, among them the talabat and Bosch hiring pages for Egypt and the Gulf, and about 190 company <button type="button" class="term" data-tip="Greenhouse, Lever, Ashby and Workable career pages. Each one publishes a public API, so the app can list a company's jobs directly.">career pages</button> at once and ranks every job against your CV. For any job, an <button type="button" class="term" data-tip="Workers AI on Cloudflare, with two backup models if the first one fails or answers badly.">LLM</button> writes a cover letter, stronger CV points and an email in English or Arabic, and a tracker keeps your applications.</p>
-            <ul class="tags"><li tabindex="0" data-tip="Serverless platform. Runs the app&#x27;s API and serves the site for free.">Cloudflare Workers</li><li tabindex="0" data-tip="Language models on Cloudflare. Write the letters and pick job titles from the CV.">Workers AI</li><li tabindex="0" data-tip="The whole app, front end and API, with no framework or build step.">JavaScript</li><li tabindex="0" data-tip="Each job site is asked in its own request, and results are cached so the site stays fast and free.">REST APIs</li><li tabindex="0" data-tip="Runs the tests on every push and puts the new version live when they pass.">GitHub Actions</li><li tabindex="0" data-tip="Right-to-left layout and Arabic answers, side by side with English.">Arabic and English</li></ul>
-            <p class="panel-links"><a class="panel-link" href="https://hiring-tracker.yaseen369.workers.dev" data-cursor="Open" target="_blank" rel="noopener noreferrer">Open the live app</a> <a class="panel-link" href="https://github.com/yaseen369/hiring-tracker" data-cursor="Code" target="_blank" rel="noopener noreferrer">View code on GitHub</a></p>
-          </div>
-          <div class="demo demo-jobs" aria-labelledby="jobs-title">
-            <div class="demo-bar"><span id="jobs-title">The real app: home page, search, job details, a letter in Arabic</span><span class="demo-note">Screenshots</span></div>
-            <div class="shots">
-              <div class="seg shot-seg" role="group" aria-label="Screen">
-                <button type="button" class="seg-btn is-on" data-shot="0" aria-pressed="true">Home</button>
-                <button type="button" class="seg-btn" data-shot="1" aria-pressed="false">Search</button>
-                <button type="button" class="seg-btn" data-shot="2" aria-pressed="false">Job details</button>
-                <button type="button" class="seg-btn" data-shot="3" aria-pressed="false">Arabic letter</button>
-              </div>
-              <figure class="shot">
-                <a href="assets/hiring-tracker-home.jpg?v=3" data-cursor="Open"><img src="assets/hiring-tracker-home.jpg?v=3" width="960" height="600" loading="lazy" decoding="async" alt="Hiring Tracker home page in navy and teal: the headline Find a job and apply with a letter written for it, a Get started button, the numbers 9 job sites, 190+ company career pages and Free, and a sample cover letter card."></a>
-                <a href="assets/hiring-tracker-search.jpg?v=2" data-cursor="Open" hidden><img src="assets/hiring-tracker-search.jpg?v=2" width="960" height="600" loading="lazy" decoding="async" alt="Hiring Tracker search page: a Backend Developer search found 533 jobs from 8 sites, with filters, links to search the same on LinkedIn and other sites, and the best match first."></a>
-                <a href="assets/hiring-tracker-details.jpg?v=3" data-cursor="Open" hidden><img src="assets/hiring-tracker-details.jpg?v=3" width="960" height="600" loading="lazy" decoding="async" alt="Job details for a Python Backend Engineer role at Teampicnic: a 73% match bar, the skills found in the CV, and buttons to apply or write an application."></a>
-                <a href="assets/hiring-tracker-letter-ar.jpg?v=2" data-cursor="Open" hidden><img src="assets/hiring-tracker-letter-ar.jpg?v=2" width="960" height="600" loading="lazy" decoding="async" alt="The results page with an 85% match score and a cover letter written in Arabic, right to left, with tabs for CV points, email, keywords and interview prep."></a>
-                <figcaption class="demo-foot"><span class="shot-cap">The home page: one button to start, in English or Arabic.</span> From the live app, 23 and 24 December 2026, with a sample CV.</figcaption>
-              </figure>
-            </div>
-          </div>
-        </article>
-
-        <!-- CLEANCUT -->
-        <article class="panel" id="cleancut">
-          <div class="panel-info">
-            <p class="panel-kicker">NEU IT Center, July to August 2026</p>
-            <h3>CleanCut</h3>
-            <p>A web app that finds swear words in a video and mutes or bleeps them. A <button type="button" class="term" data-tip="NVIDIA's Parakeet, a small speech-to-text model. The app also searches its output for each swear word directly.">speech model</button> listens to the audio right in the browser, so videos never leave your device. I first built it with Whisper and a Node.js server, then rebuilt it to run without one.</p>
-            <ul class="tags"><li tabindex="0" data-tip="JavaScript on the server. Ran the first version&#x27;s backend.">Node.js</li><li tabindex="0" data-tip="Node.js web framework. Received video uploads in the first version.">Express</li><li tabindex="0" data-tip="OpenAI&#x27;s speech-to-text model. Found the words in the first versions.">Whisper</li><li tabindex="0" data-tip="Audio and video toolkit. Pulled the audio out of videos in the first version.">ffmpeg</li><li tabindex="0" data-tip="The browser&#x27;s sound engine. Mutes or beeps words during preview.">Web Audio API</li></ul>
-            <p class="panel-links"><a class="panel-link" href="https://yaseen369.github.io/CleanCut/" data-cursor="Open" target="_blank" rel="noopener noreferrer">Open the live app</a> <a class="panel-link" href="https://github.com/yaseen369/CleanCut" data-cursor="Code" target="_blank" rel="noopener noreferrer">View code on GitHub</a></p>
-          </div>
-          <div class="demo demo-censor" aria-labelledby="censor-title">
-            <div class="demo-bar"><span id="censor-title">Try it: play the clip, or see the real app</span><span class="demo-note">Computer voice</span></div>
-            <div class="tabs" role="tablist" aria-label="CleanCut views">
-              <button type="button" role="tab" class="tab is-on" aria-selected="true" aria-controls="cc-try" id="cc-try-tab">Try it</button>
-              <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="cc-app" id="cc-app-tab" tabindex="-1">The real app</button>
-            </div>
-            <div class="tab-panel" role="tabpanel" id="cc-try" aria-labelledby="cc-try-tab">
-              <canvas class="wave" aria-hidden="true"></canvas>
-              <p class="transcript" aria-live="off"></p>
-              <div class="censor-controls">
-                <button class="chip-btn censor-play" type="button" aria-pressed="false">Play</button>
-                <div class="seg" role="group" aria-label="Censor mode">
-                  <button type="button" class="seg-btn is-on" data-mode="beep" aria-pressed="true">Beep</button>
-                  <button type="button" class="seg-btn" data-mode="mute" aria-pressed="false">Mute</button>
-                </div>
-                <button class="chip-btn censor-sound" type="button" aria-pressed="true">Sound on</button>
-              </div>
-            </div>
-            <div class="tab-panel shots" role="tabpanel" id="cc-app" aria-labelledby="cc-app-tab" hidden>
-              <div class="seg shot-seg" role="group" aria-label="Screen">
-                <button type="button" class="seg-btn is-on" data-shot="0" aria-pressed="true" data-cap="A video checked: three swear words found and covered in the transcript and on the timeline.">Results</button>
-                <button type="button" class="seg-btn" data-shot="1" aria-pressed="false" data-cap="The start page: choose a video, and it stays on your device.">Start page</button>
-              </div>
-              <figure class="shot">
-                <a href="assets/cleancut-result.jpg?v=1" data-cursor="Open"><img src="assets/cleancut-result.jpg?v=1" width="960" height="600" loading="lazy" decoding="async" alt="CleanCut after checking a short stand-up video: the video player on the left with three black marks on its timeline, and the transcript on the right with the heading 3 words censored and the swear words covered."></a>
-                <a href="assets/cleancut-home.jpg?v=1" data-cursor="Open" hidden><img src="assets/cleancut-home.jpg?v=1" width="960" height="600" loading="lazy" decoding="async" alt="CleanCut start page in yellow: the headline What the, a black box, was that?, and a Choose a video button."></a>
-                <figcaption class="demo-foot"><span class="shot-cap">A video checked: three swear words found and covered in the transcript and on the timeline.</span> From the live app, 29 December 2026, with a test video in a computer voice.</figcaption>
-              </figure>
-            </div>
-          </div>
-        </article>
-
-        <!-- PERFORMANCE TESTER -->
-        <article class="panel" id="perf">
-          <div class="panel-info">
-            <p class="panel-kicker">Personal project, 2025</p>
-            <h3>Web App Performance Tester</h3>
-            <p>A Python tool that stress-tests any website, API or bot. It runs <button type="button" class="term" data-tip="Many simulated users send requests at the same time, to see how response times change as traffic grows.">load tests</button>, injects failures, fires request bursts to find <button type="button" class="term" data-tip="A limit a server puts on how many requests one client can send in a short time.">rate limits</button> and runs long stability checks, then saves everything to SQLite, CSV and a PDF report.</p>
-            <ul class="tags"><li tabindex="0" data-tip="The language the whole tool is written in.">Python</li><li tabindex="0" data-tip="HTTP library. Sends every test request.">requests</li><li tabindex="0" data-tip="Reads CPU and RAM usage while the tests run.">psutil</li><li tabindex="0" data-tip="Groups the results by test type and computes the summary.">pandas</li><li tabindex="0" data-tip="Draws the graphs in the PDF report.">matplotlib</li><li tabindex="0" data-tip="A file-based database. Stores every request the tool sends.">SQLite</li></ul>
-            <a class="panel-link" href="https://github.com/yaseen369/Web-Applications-test" data-cursor="Code" target="_blank" rel="noopener noreferrer">View code on GitHub</a>
-          </div>
-          <div class="demo demo-perf" aria-labelledby="perf-title">
-            <div class="demo-bar"><span id="perf-title">Try it: run a load test, or open a real test report</span></div>
-            <div class="tabs" role="tablist" aria-label="Performance Tester views">
-              <button type="button" role="tab" class="tab is-on" aria-selected="true" aria-controls="perf-run" id="perf-run-tab">Run a test</button>
-              <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="perf-real" id="perf-real-tab" tabindex="-1">Real report</button>
-            </div>
-            <div class="tab-panel" role="tabpanel" id="perf-run" aria-labelledby="perf-run-tab">
-              <div class="perf-chart-wrap"><canvas class="perf-chart" aria-label="Average and 95th percentile response time for 1, 5, 10 and 20 users"></canvas></div>
-              <pre class="perf-log" aria-live="polite"></pre>
-              <div class="perf-controls">
-                <button type="button" class="chip-btn perf-start">Run load test</button>
-                <span class="demo-note">Simulated target, same steps as the real tool</span>
-              </div>
-            </div>
-            <div class="tab-panel shots" role="tabpanel" id="perf-real" aria-labelledby="perf-real-tab" hidden>
-              <div class="seg shot-seg" role="group" aria-label="Report view">
-                <button type="button" class="seg-btn is-on" data-shot="0" aria-pressed="true" data-cap="All nine graphs the tool drew for this run.">Graphs</button>
-                <button type="button" class="seg-btn" data-shot="1" aria-pressed="false" data-cap="Every request over time: the site hit the 10-second timeout, the failure checks answered fast.">Timing</button>
-                <button type="button" class="seg-btn" data-shot="2" aria-pressed="false" data-cap="Share of requests that passed, by test.">Pass rate</button>
-                <button type="button" class="seg-btn" data-shot="3" aria-pressed="false" data-cap="The PDF report the tool saved: summary and graphs pages.">PDF</button>
-                <button type="button" class="seg-btn" data-shot="4" aria-pressed="false" data-cap="The results: the site never answered within the 10-second timeout, and all 15 broken endpoints were caught.">Table</button>
-              </div>
-              <figure class="shot shot-light">
-                <a href="assets/perf-graphs-large.jpg?v=1" data-cursor="Open"><img src="assets/perf-graphs.jpg?v=1" width="960" height="600" loading="lazy" decoding="async" alt="Nine graphs from the real test run: response time over time, success rate by test type, error types, CPU and RAM use, response time spread, requests per minute, HTTP status codes and a summary table."></a>
-                <a href="assets/perf-response.jpg?v=1" data-cursor="Open" hidden><img src="assets/perf-response.jpg?v=1" width="960" height="600" loading="lazy" decoding="async" alt="Response time over time for every request: load and stability tests sit at the 10-second timeout, rate limit and failure injection tests near 5 seconds or less."></a>
-                <a href="assets/perf-success.jpg?v=1" data-cursor="Open" hidden><img src="assets/perf-success.jpg?v=1" width="960" height="600" loading="lazy" decoding="async" alt="Success rate by test type: 0% for every load, rate limit and stability test, and 100% for failure injection."></a>
-                <a href="assets/perf-pdf.jpg?v=1" data-cursor="Open" hidden><img src="assets/perf-pdf.jpg?v=1" width="960" height="600" loading="lazy" decoding="async" alt="Two pages of the PDF report the tool saved: the executive summary with tested URLs, totals and key insights, and the page of performance graphs."></a>
-                <div class="report-scroll shot-item" hidden>
-                  <table class="perf-table">
-                    <thead><tr><th scope="col">Test</th><th scope="col">Requests</th><th scope="col">Passed</th><th scope="col">Avg</th><th scope="col">P95</th></tr></thead>
-                    <tbody>
-                      <tr><td>Load, 1 user</td><td>6</td><td class="bad">0%</td><td>10.01 s</td><td>10.03 s</td></tr>
-                      <tr><td>Load, 5 users</td><td>30</td><td class="bad">0%</td><td>10.00 s</td><td>10.00 s</td></tr>
-                      <tr><td>Load, 10 users</td><td>60</td><td class="bad">0%</td><td>10.00 s</td><td>10.00 s</td></tr>
-                      <tr><td>Load, 20 users</td><td>120</td><td class="bad">0%</td><td>10.00 s</td><td>10.00 s</td></tr>
-                      <tr><td>Failure injection</td><td>15</td><td class="ok">100%</td><td>3.48 s</td><td>5.01 s</td></tr>
-                      <tr><td>Rate limit burst</td><td>250</td><td class="bad">0%</td><td>5.00 s</td><td>5.00 s</td></tr>
-                      <tr><td>Stability, 5 min</td><td>25</td><td class="bad">0%</td><td>10.00 s</td><td>10.01 s</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-                <figcaption class="demo-foot"><span class="shot-cap">All nine graphs the tool drew for this run.</span> Real run against www.neu.edu.tr, 26 May 2025, 506 requests. <a href="https://github.com/yaseen369/Web-Applications-test/tree/main/Test%20results" target="_blank" rel="noopener noreferrer">Raw files</a></figcaption>
-              </figure>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- NUMBERS -->
-  <section class="numbers" aria-label="At a glance">
-    <div class="num"><span class="odo" data-value="5">5</span><p>projects you can try or explore above</p></div>
-    <div class="num"><span class="odo" data-value="3">3</span><p>languages spoken: Arabic, Turkish, English</p></div>
-  </section>
-
-  <!-- EXPERIENCE: the line fills as you scroll -->
-  <section class="experience" id="experience" aria-labelledby="exp-title">
-    <h2 id="exp-title" class="split">Experience</h2>
-    <div class="timeline">
-      <span class="timeline-line" aria-hidden="true"><span class="timeline-fill"></span></span>
-      <article class="tl-item" id="itcenter">
-        <p class="tl-date">2026</p>
-        <h3>Software Development Trainee</h3>
-        <p class="tl-where">Near East University IT Center, Nicosia</p>
-        <p>Built CleanCut, a web app that mutes or bleeps swear words in videos. <button type="button" class="jump" data-go="cleancut">Try CleanCut</button></p>
-      </article>
-      <article class="tl-item">
-        <p class="tl-date">Jun to Aug 2025</p>
-        <h3>Software Engineering Intern</h3>
-        <p class="tl-where">Hakeem Engineering Company Ltd., Khartoum</p>
-        <p>Developed and tested features for the company's project tracking software, built reports and dashboards, and handled requirements analysis and IT support.</p>
-      </article>
-      <article class="tl-item">
-        <p class="tl-date">2022 to 2026</p>
-        <h3>B.Sc. Software Engineering</h3>
-        <p class="tl-where">Near East University, Nicosia</p>
-        <p>Graduation project: Recrify, supervised by Prof. Dr. Fadi Al-Turjman. <button type="button" class="jump" data-go="recrify">Try Recrify</button></p>
-      </article>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section class="skills" aria-labelledby="skills-title">
-    <h2 id="skills-title" class="split">What I work with</h2>
-    <dl class="skill-grid">
-      <div><dt>Languages</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify perf">Python</button></li><li><button type="button" class="skill" data-note="in my university projects">Java</button></li><li><button type="button" class="skill" data-used="recrify hiringtracker cleancut top">JavaScript</button></li><li><button type="button" class="skill" data-used="arhkaka itcenter">TypeScript</button></li><li><button type="button" class="skill" data-used="recrify perf">SQL</button></li></ul></dd></div>
-      <div><dt>Backend</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify">FastAPI</button></li><li><button type="button" class="skill" data-note="in StudyBuddy, an AI study assistant I built with a team">Flask</button></li><li><button type="button" class="skill" data-used="recrify cleancut">Node.js</button></li><li><button type="button" class="skill" data-used="cleancut">Express</button></li><li><button type="button" class="skill" data-used="recrify hiringtracker cleancut">REST APIs</button></li><li><button type="button" class="skill" data-used="recrify arhkaka">WebSockets</button></li></ul></dd></div>
-      <div><dt>Frontend</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify arhkaka">React</button></li><li><button type="button" class="skill" data-used="itcenter">Next.js</button></li><li><button type="button" class="skill" data-used="itcenter">Tailwind CSS</button></li><li><button type="button" class="skill" data-used="top">HTML and CSS</button></li></ul></dd></div>
-      <div><dt>Data and AI</dt><dd><ul class="skill-chips"><li><button type="button" class="skill" data-used="recrify">PostgreSQL</button></li><li><button type="button" class="skill" data-used="perf">SQLite</button></li><li><button type="button" class="skill" data-used="recrify cleancut">Hugging Face APIs</button></li><li><button type="button" class="skill" data-used="cleancut">Whisper</button></li><li><button type="button" class="skill" data-used="recrify">Tesseract OCR</button></li></ul></dd></div>
-    </dl>
-    <p class="skill-used" aria-live="polite">Point at a skill to see where I used it.</p>
-  </section>
-
-  <!-- GAME: 30-second bug squashing (js/game.js) -->
-  <section class="game-section" id="game" aria-labelledby="game-title">
-    <div class="game-intro">
-      <h2 id="game-title" class="split">Before you go, fix my bugs</h2>
-      <p>You have 15 seconds. Squash the bugs crawling through my code, leave the green features alone, and grab the coffee if you see it.</p>
-    </div>
-    <div class="game">
-      <div class="game-hud" aria-live="off">
-        <span>Score <b class="hud-score">0</b></span>
-        <span class="hud-combo"></span>
-        <span>Time <b class="hud-time">15.0</b></span>
-      </div>
-      <div class="game-board">
-        <canvas class="game-canvas" tabindex="-1" aria-label="Game board. Click or tap bugs to squash them."></canvas>
-        <div class="game-overlay game-start">
-          <p class="overlay-kicker">15 seconds</p>
-          <p class="overlay-title">Fix my bugs</p>
-          <ul class="legend">
-            <li><span class="legend-bug" aria-hidden="true"></span>Bugs: click or tap them, +1 each</li>
-            <li><span class="legend-feature" aria-hidden="true"></span>Features: don't touch, −3 each</li>
-            <li><span class="legend-coffee" aria-hidden="true"></span>Coffee: slows every bug down</li>
-          </ul>
-          <button type="button" class="btn btn-light game-play magnetic">Start the game</button>
-          <p class="start-best"></p>
+      <div class="stop-body" id="recrify-body" hidden>
+        <div class="stop-info">
+          <p class="stop-desc">An AI hiring tool in Arabic and English. Applicants upload a resume and take a short interview, typed or spoken, over <button class="term" data-tip="A connection that stays open, so the server can send each interview question the moment it is ready." type="button">WebSockets</button>; an <button class="term" data-tip="A large language model, the kind of AI behind chat assistants. Recrify sends it the resume and the job and gets back a score with the evidence for each requirement." type="button">LLM</button> scores each resume against <button class="term" data-tip="A requirement the candidate must have. If the CV doesn't show it, the resume score can't go above 35. Other requirements can count double or triple." type="button">must-have</button> and weighted requirements and ranks everyone by a <button class="term" data-tip="Resume score × weight + interview score × (1 − weight)." type="button">weighted final score</button>. Teams move candidates across a <button class="term" data-tip="Candidates move through New, Shortlisted, Interview, Offer and Hired, by drag and drop, and applicants get an email at each step. Colleagues join the same workspace by invite." type="button">hiring board</button>, bulk-upload CVs (<button class="term" data-tip="Optical character recognition: Tesseract reads the text in a photo or scanned PDF, in English and Arabic, on Recrify's own server." type="button">OCR</button> reads scans) and let the AI write job posts. Its job search also runs as a paid <button class="term" data-tip="A cloud program that runs on the Apify platform. People run it from the Apify Store and pay for each result." type="button">Apify Actor</button> covering about 190 company career pages on nine <button class="term" data-tip="Applicant tracking systems: Greenhouse, Lever, Ashby, Workable, Recruitee, Personio, Teamtailor, BambooHR and Breezy HR. Each publishes a public list of a company's open jobs." type="button">hiring systems</button>.</p>
+          <dl class="pa"><div><dt>Problem</dt><dd>Screening applicants by hand is slow, and it is hard to compare people fairly across a CV and an interview.</dd></div><div><dt>Approach</dt><dd>An LLM scores every resume against must-have and weighted requirements, a typed or spoken interview runs over WebSockets, and one weighted final score ranks everyone.</dd></div><div><dt>Result</dt><dd>A live app with a hiring board, bulk CV upload with OCR and AI job posts. Its job search also runs as a paid Apify Actor over about 190 company career pages.</dd></div></dl>
+          <dl class="meta">
+            <div><dt>Year</dt><dd>2026</dd></div>
+            <div><dt>Type</dt><dd>AI · Web app</dd></div>
+            <div><dt>Stack</dt><dd>React, FastAPI, Node.js, PostgreSQL, LLMs, Apify</dd></div>
+          </dl>
+          <p class="stop-links"><a class="pill pill-line" href="https://recrify.pages.dev" target="_blank" rel="noopener noreferrer">Open the live app <span aria-hidden="true">&nearr;</span></a> <a class="pill pill-line" href="https://github.com/yaseen369/Recrify" target="_blank" rel="noopener noreferrer">App code <span aria-hidden="true">&nearr;</span></a> <a class="pill pill-line" href="https://github.com/yaseen369/apify-job-search" target="_blank" rel="noopener noreferrer">Actor code <span aria-hidden="true">&nearr;</span></a></p>
+          <p class="like"><a href="#contact">Want one like this? Let's talk <span aria-hidden="true">&rarr;</span></a></p>
+          <p class="stop-close-row"><button type="button" class="stop-close">Close the project <span aria-hidden="true">&uarr;</span></button></p>
         </div>
-        <div class="game-overlay game-end" hidden>
-          <p class="overlay-kicker">Time's up</p>
-          <p class="overlay-title end-rank"></p>
-          <p class="end-stats"></p>
-          <p class="end-best"></p>
-          <div class="end-actions">
-            <button type="button" class="btn btn-light game-again">Play again</button>
-            <button type="button" class="btn btn-ghost game-share">Challenge a friend</button>
-            <a class="btn btn-ghost" href="#contact">Hire someone who fixes real ones</a>
+        <div class="stop-demo">
+          <div aria-labelledby="recrify-title" class="demo demo-jobs">
+<div class="demo-bar"><span id="recrify-title">The real app: main page, candidates, a score explained, Arabic</span><span class="demo-note">Screenshots</span></div>
+<div class="shots">
+<div aria-label="Screen" class="seg shot-seg" role="group">
+<button aria-pressed="true" class="seg-btn is-on" data-cap="The main page: one path for job seekers, one for companies." data-shot="0" type="button">Home</button>
+<button aria-pressed="false" class="seg-btn" data-cap="Candidates for one role, ranked by final score, with decisions." data-shot="1" type="button">Candidates</button>
+<button aria-pressed="false" class="seg-btn" data-cap="Why a candidate scored 96: the formula, and the evidence for each requirement." data-shot="2" type="button">Score</button>
+<button aria-pressed="false" class="seg-btn" data-cap="The same screen in Arabic, right to left." data-shot="3" type="button">Arabic</button>
+</div>
+<figure class="shot">
+<a data-cursor="Open" href="assets/recrify-home.jpg?v=2"><img alt="Recrify main page in dark ink and saffron: the headline Jobs and hiring, with a Looking for a job? card that has a job search box, and a Hiring? card with Post a job and Try the demo workspace buttons." decoding="async" height="600" loading="lazy" src="assets/recrify-home.jpg?v=2" width="960"/></a>
+<a data-cursor="Open" hidden="" href="assets/recrify-ranking.jpg?v=3"><img alt="Recrify hiring workspace: candidates for a Backend Developer role ranked by final score, from 96 down, with resume and interview scores, Shortlisted tags, and Upload CVs, Excel, CSV and Download shortlist buttons." decoding="async" height="600" loading="lazy" src="assets/recrify-ranking.jpg?v=3" width="960"/></a>
+<a data-cursor="Open" hidden="" href="assets/recrify-score.jpg?v=2"><img alt="A candidate panel with a final score of 96 in a ring, resume 98 and interview 92, the calculation resume 98 × 60% + interview 92 × 40% = 96, and Shortlist, Hired and Not moving forward buttons." decoding="async" height="600" loading="lazy" src="assets/recrify-score.jpg?v=2" width="960"/></a>
+<a data-cursor="Open" hidden="" href="assets/recrify-arabic.jpg?v=2"><img alt="The same candidate panel in Arabic, laid out right to left, for a sales role with a final score of 97 and Arabic requirements and evidence." decoding="async" height="600" loading="lazy" src="assets/recrify-arabic.jpg?v=2" width="960"/></a>
+<figcaption class="demo-foot"><span class="shot-cap">The main page: one path for job seekers, one for companies.</span> From the live app, 24 December 2026, with the demo's sample candidates.</figcaption>
+</figure>
+</div>
+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="stop world" id="arhkaka" data-scene="dice" data-bg="#1A110C" data-fg="#F7E6D8" data-ac="#E5794C" data-label="Arhkaka" aria-labelledby="arhkaka-h">
+    <div class="stop-in">
+      <div class="stop-head">
+        <p class="label"><span class="label-n">Stop 02 / 05</span> <span class="label-t">Personal project, 2026</span></p>
+        <h2 class="stop-h" id="arhkaka-h"><button type="button" class="stop-open" aria-expanded="false" aria-controls="arhkaka-body" aria-label="Open the Arhkaka project"><span class="stop-name">Arhkaka</span><span class="open-cue" aria-hidden="true"><span class="cue-dot"></span><span class="cue-t">Press to open the project</span><span class="cue-arrow">&rarr;</span></span></button></h2>
+        <p class="stop-short">Party games for friends: one phone makes a room, everyone plays on their own phone.</p>
+      </div>
+      <div class="stop-body" id="arhkaka-body" hidden>
+        <div class="stop-info">
+          <p class="stop-desc">A party-games website for friends, in Arabic and English. One phone makes a room, everyone joins with a code or a QR, and 13 games run on each phone, among them Sudan Estates, a board game of Sudanese cities. Every room has <button class="term" data-tip="WebRTC: each phone talks straight to the others, with a TURN relay for phones on different networks." type="button">voice chat</button>, and players can sign in for friends, invites and leaderboards, or just play as a guest.</p>
+          <dl class="pa"><div><dt>Problem</dt><dd>Party games for a group usually need one shared screen, or an app that everyone has to install first.</dd></div><div><dt>Approach</dt><dd>One phone makes a room and the others join with a code or a QR. Each room runs on Cloudflare and keeps every phone in step over WebSockets, with voice chat over WebRTC.</dd></div><div><dt>Result</dt><dd>13 games in Arabic and English, among them Sudan Estates, with accounts, friends and leaderboards, or quick guest play.</dd></div></dl>
+          <dl class="meta">
+            <div><dt>Year</dt><dd>2026</dd></div>
+            <div><dt>Type</dt><dd>Real-time · Web app</dd></div>
+            <div><dt>Stack</dt><dd>React, TypeScript, Cloudflare Workers, WebSockets, WebRTC, Supabase</dd></div>
+          </dl>
+          <p class="stop-links"><a class="pill pill-line" href="https://arhkaka.yaseen369.workers.dev" target="_blank" rel="noopener noreferrer">Open the live app <span aria-hidden="true">&nearr;</span></a> <a class="pill pill-line" href="https://github.com/yaseen369/arhkaka" target="_blank" rel="noopener noreferrer">View code on GitHub <span aria-hidden="true">&nearr;</span></a></p>
+          <p class="like"><a href="#contact">Want one like this? Let's talk <span aria-hidden="true">&rarr;</span></a></p>
+          <p class="stop-close-row"><button type="button" class="stop-close">Close the project <span aria-hidden="true">&uarr;</span></button></p>
+        </div>
+        <div class="stop-demo">
+          <div aria-labelledby="arhkaka-title" class="demo demo-jobs">
+<div class="demo-bar"><span id="arhkaka-title">The real app: home, a room, Sudan Estates, a game in Arabic</span><span class="demo-note">Screenshots</span></div>
+<div class="shots">
+<div aria-label="Screen" class="seg shot-seg" role="group">
+<button aria-pressed="true" class="seg-btn is-on" data-cap="The home page: make a room or join one, then pick from 13 games." data-shot="0" type="button">Home</button>
+<button aria-pressed="false" class="seg-btn" data-cap="A room: voice chat at the top, the code to share, the players and the game to pick." data-shot="1" type="button">Room</button>
+<button aria-pressed="false" class="seg-btn" data-cap="Sudan Estates: buy Sudanese cities, build and collect rent; the richest player wins." data-shot="2" type="button">Sudan Estates</button>
+<button aria-pressed="false" class="seg-btn" data-cap="Every screen also works in Arabic, right to left, here in Spymasters." data-shot="3" type="button">In Arabic</button>
+</div>
+<figure class="shot">
+<a data-cursor="Open" href="assets/arhkaka-home.jpg?v=1"><img alt="Arhkaka home page in sand and clay colours: the Arhkaka wordmark, a card to make or join a room, friends online, and 13 game tiles each in its own style." decoding="async" height="600" loading="lazy" src="assets/arhkaka-home.jpg?v=1" width="960"/></a>
+<a data-cursor="Open" hidden="" href="assets/arhkaka-lobby.jpg?v=1"><img alt="An Arhkaka room: the voice chat bar at the top, the room code with share and QR buttons, the players, and the games to pick from." decoding="async" height="600" loading="lazy" src="assets/arhkaka-lobby.jpg?v=1" width="960"/></a>
+<a data-cursor="Open" hidden="" href="assets/arhkaka-estates.jpg?v=1"><img alt="Sudan Estates: a square board of Sudanese cities with players' tokens, a city card for sale in the middle, and the players' money and places beside it." decoding="async" height="600" loading="lazy" src="assets/arhkaka-estates.jpg?v=1" width="960"/></a>
+<a data-cursor="Open" hidden="" href="assets/arhkaka-spies-ar.jpg?v=1"><img alt="Spymasters in Arabic, right to left: the two teams, the game log and the clue for the blue team." decoding="async" height="600" loading="lazy" src="assets/arhkaka-spies-ar.jpg?v=1" width="960"/></a>
+<figcaption class="demo-foot"><span class="shot-cap">The home page: make a room or join one, then pick from 13 games.</span> Screens from the app, 29 December 2026, with sample players.</figcaption>
+</figure>
+</div>
+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="stop world" id="hiringtracker" data-scene="globe" data-bg="#071422" data-fg="#E3F1F6" data-ac="#2EC4B6" data-label="Hiring Tracker" aria-labelledby="hiringtracker-h">
+    <div class="stop-in">
+      <div class="stop-head">
+        <p class="label"><span class="label-n">Stop 03 / 05</span> <span class="label-t">Personal project, 2026</span></p>
+        <h2 class="stop-h" id="hiringtracker-h"><button type="button" class="stop-open" aria-expanded="false" aria-controls="hiringtracker-body" aria-label="Open the Hiring Tracker project"><span class="stop-name">Hiring Tracker</span><span class="open-cue" aria-hidden="true"><span class="cue-dot"></span><span class="cue-t">Press to open the project</span><span class="cue-arrow">&rarr;</span></span></button></h2>
+        <p class="stop-short">One search across nine job sites, every job ranked against your CV, letters written for you.</p>
+      </div>
+      <div class="stop-body" id="hiringtracker-body" hidden>
+        <div class="stop-info">
+          <p class="stop-desc">A free, bilingual web app for job seekers. It searches nine open job sites, among them the talabat and Bosch hiring pages for Egypt and the Gulf, and about 190 company <button class="term" data-tip="Greenhouse, Lever, Ashby and Workable career pages. Each one publishes a public API, so the app can list a company's jobs directly." type="button">career pages</button> at once and ranks every job against your CV. For any job, an <button class="term" data-tip="Workers AI on Cloudflare, with two backup models if the first one fails or answers badly." type="button">LLM</button> writes a cover letter, stronger CV points and an email in English or Arabic, and a tracker keeps your applications.</p>
+          <dl class="pa"><div><dt>Problem</dt><dd>Job seekers search many job sites one by one and write every cover letter from scratch.</dd></div><div><dt>Approach</dt><dd>One search covers nine open job sites and about 190 company career pages, ranks each job against the CV, and an LLM with two backups writes the letter, CV points and email.</dd></div><div><dt>Result</dt><dd>A free bilingual web app on Cloudflare Workers, tested and put live by GitHub Actions on every push.</dd></div></dl>
+          <dl class="meta">
+            <div><dt>Year</dt><dd>2026</dd></div>
+            <div><dt>Type</dt><dd>AI · Web app</dd></div>
+            <div><dt>Stack</dt><dd>Cloudflare Workers, Workers AI, JavaScript, REST APIs, GitHub Actions, Arabic and English</dd></div>
+          </dl>
+          <p class="stop-links"><a class="pill pill-line" href="https://hiring-tracker.yaseen369.workers.dev" target="_blank" rel="noopener noreferrer">Open the live app <span aria-hidden="true">&nearr;</span></a> <a class="pill pill-line" href="https://github.com/yaseen369/hiring-tracker" target="_blank" rel="noopener noreferrer">View code on GitHub <span aria-hidden="true">&nearr;</span></a></p>
+          <p class="like"><a href="#contact">Want one like this? Let's talk <span aria-hidden="true">&rarr;</span></a></p>
+          <p class="stop-close-row"><button type="button" class="stop-close">Close the project <span aria-hidden="true">&uarr;</span></button></p>
+        </div>
+        <div class="stop-demo">
+          <div aria-labelledby="jobs-title" class="demo demo-jobs">
+<div class="demo-bar"><span id="jobs-title">The real app: home page, search, job details, a letter in Arabic</span><span class="demo-note">Screenshots</span></div>
+<div class="shots">
+<div aria-label="Screen" class="seg shot-seg" role="group">
+<button aria-pressed="true" class="seg-btn is-on" data-shot="0" type="button">Home</button>
+<button aria-pressed="false" class="seg-btn" data-shot="1" type="button">Search</button>
+<button aria-pressed="false" class="seg-btn" data-shot="2" type="button">Job details</button>
+<button aria-pressed="false" class="seg-btn" data-shot="3" type="button">Arabic letter</button>
+</div>
+<figure class="shot">
+<a data-cursor="Open" href="assets/hiring-tracker-home.jpg?v=3"><img alt="Hiring Tracker home page in navy and teal: the headline Find a job and apply with a letter written for it, a Get started button, the numbers 9 job sites, 190+ company career pages and Free, and a sample cover letter card." decoding="async" height="600" loading="lazy" src="assets/hiring-tracker-home.jpg?v=3" width="960"/></a>
+<a data-cursor="Open" hidden="" href="assets/hiring-tracker-search.jpg?v=2"><img alt="Hiring Tracker search page: a Backend Developer search found 533 jobs from 8 sites, with filters, links to search the same on LinkedIn and other sites, and the best match first." decoding="async" height="600" loading="lazy" src="assets/hiring-tracker-search.jpg?v=2" width="960"/></a>
+<a data-cursor="Open" hidden="" href="assets/hiring-tracker-details.jpg?v=3"><img alt="Job details for a Python Backend Engineer role at Teampicnic: a 73% match bar, the skills found in the CV, and buttons to apply or write an application." decoding="async" height="600" loading="lazy" src="assets/hiring-tracker-details.jpg?v=3" width="960"/></a>
+<a data-cursor="Open" hidden="" href="assets/hiring-tracker-letter-ar.jpg?v=2"><img alt="The results page with an 85% match score and a cover letter written in Arabic, right to left, with tabs for CV points, email, keywords and interview prep." decoding="async" height="600" loading="lazy" src="assets/hiring-tracker-letter-ar.jpg?v=2" width="960"/></a>
+<figcaption class="demo-foot"><span class="shot-cap">The home page: one button to start, in English or Arabic.</span> From the live app, 23 and 24 December 2026, with a sample CV.</figcaption>
+</figure>
+</div>
+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="stop world" id="cleancut" data-scene="wave" data-bg="#0B0B08" data-fg="#F5F2DD" data-ac="#FFD23F" data-label="CleanCut" aria-labelledby="cleancut-h">
+    <div class="stop-in">
+      <div class="stop-head">
+        <p class="label"><span class="label-n">Stop 04 / 05</span> <span class="label-t">NEU IT Center, 2026</span></p>
+        <h2 class="stop-h" id="cleancut-h"><button type="button" class="stop-open" aria-expanded="false" aria-controls="cleancut-body" aria-label="Open the CleanCut project"><span class="stop-name">CleanCut</span><span class="open-cue" aria-hidden="true"><span class="cue-dot"></span><span class="cue-t">Press to open the project</span><span class="cue-arrow">&rarr;</span></span></button></h2>
+        <p class="stop-short">Finds swear words in a video and bleeps or mutes them, right in the browser.</p>
+      </div>
+      <div class="stop-body" id="cleancut-body" hidden>
+        <div class="stop-info">
+          <p class="stop-desc">A web app that finds swear words in a video and mutes or bleeps them. A <button class="term" data-tip="NVIDIA's Parakeet, a small speech-to-text model. The app also searches its output for each swear word directly." type="button">speech model</button> listens to the audio right in the browser, so videos never leave your device. I first built it with Whisper and a Node.js server, then rebuilt it to run without one.</p>
+          <dl class="pa"><div><dt>Problem</dt><dd>Swear words in a video have to be found and bleeped by hand, second by second.</dd></div><div><dt>Approach</dt><dd>A speech model turns the audio into text inside the browser, and the app searches it for every swear word. I first built it with Whisper and a Node.js server, then rebuilt it to run without one.</dd></div><div><dt>Result</dt><dd>Videos never leave the device. Each word is bleeped or muted and marked on the timeline.</dd></div></dl>
+          <dl class="meta">
+            <div><dt>Year</dt><dd>2026</dd></div>
+            <div><dt>Type</dt><dd>AI · Tools</dd></div>
+            <div><dt>Stack</dt><dd>Node.js, Express, Whisper, ffmpeg, Web Audio API</dd></div>
+          </dl>
+          <p class="stop-links"><a class="pill pill-line" href="https://yaseen369.github.io/CleanCut/" target="_blank" rel="noopener noreferrer">Open the live app <span aria-hidden="true">&nearr;</span></a> <a class="pill pill-line" href="https://github.com/yaseen369/CleanCut" target="_blank" rel="noopener noreferrer">View code on GitHub <span aria-hidden="true">&nearr;</span></a></p>
+          <p class="like"><a href="#contact">Want one like this? Let's talk <span aria-hidden="true">&rarr;</span></a></p>
+          <p class="stop-close-row"><button type="button" class="stop-close">Close the project <span aria-hidden="true">&uarr;</span></button></p>
+        </div>
+        <div class="stop-demo">
+          <div aria-labelledby="censor-title" class="demo demo-censor">
+<div class="demo-bar"><span id="censor-title">Try it: play the clip, or see the real app</span><span class="demo-note">Computer voice</span></div>
+<div aria-label="CleanCut views" class="tabs" role="tablist">
+<button aria-controls="cc-try" aria-selected="true" class="tab is-on" id="cc-try-tab" role="tab" type="button">Try it</button>
+<button aria-controls="cc-app" aria-selected="false" class="tab" id="cc-app-tab" role="tab" tabindex="-1" type="button">The real app</button>
+</div>
+<div aria-labelledby="cc-try-tab" class="tab-panel" id="cc-try" role="tabpanel">
+<canvas aria-hidden="true" class="wave"></canvas>
+<p aria-live="off" class="transcript"></p>
+<div class="censor-controls">
+<button aria-pressed="false" class="chip-btn censor-play" type="button">Play</button>
+<div aria-label="Censor mode" class="seg" role="group">
+<button aria-pressed="true" class="seg-btn is-on" data-mode="beep" type="button">Beep</button>
+<button aria-pressed="false" class="seg-btn" data-mode="mute" type="button">Mute</button>
+</div>
+<button aria-pressed="true" class="chip-btn censor-sound" type="button">Sound on</button>
+</div>
+</div>
+<div aria-labelledby="cc-app-tab" class="tab-panel shots" hidden="" id="cc-app" role="tabpanel">
+<div aria-label="Screen" class="seg shot-seg" role="group">
+<button aria-pressed="true" class="seg-btn is-on" data-cap="A video checked: three swear words found and covered in the transcript and on the timeline." data-shot="0" type="button">Results</button>
+<button aria-pressed="false" class="seg-btn" data-cap="The start page: choose a video, and it stays on your device." data-shot="1" type="button">Start page</button>
+</div>
+<figure class="shot">
+<a data-cursor="Open" href="assets/cleancut-result.jpg?v=1"><img alt="CleanCut after checking a short stand-up video: the video player on the left with three black marks on its timeline, and the transcript on the right with the heading 3 words censored and the swear words covered." decoding="async" height="600" loading="lazy" src="assets/cleancut-result.jpg?v=1" width="960"/></a>
+<a data-cursor="Open" hidden="" href="assets/cleancut-home.jpg?v=1"><img alt="CleanCut start page in yellow: the headline What the, a black box, was that?, and a Choose a video button." decoding="async" height="600" loading="lazy" src="assets/cleancut-home.jpg?v=1" width="960"/></a>
+<figcaption class="demo-foot"><span class="shot-cap">A video checked: three swear words found and covered in the transcript and on the timeline.</span> From the live app, 29 December 2026, with a test video in a computer voice.</figcaption>
+</figure>
+</div>
+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="stop world" id="perf" data-scene="graph" data-bg="#06130D" data-fg="#E2F5E9" data-ac="#7CF29A" data-label="Web App Performance Tester" aria-labelledby="perf-h">
+    <div class="stop-in">
+      <div class="stop-head">
+        <p class="label"><span class="label-n">Stop 05 / 05</span> <span class="label-t">Personal project, 2025</span></p>
+        <h2 class="stop-h" id="perf-h"><button type="button" class="stop-open" aria-expanded="false" aria-controls="perf-body" aria-label="Open the Web App Performance Tester project"><span class="stop-name">Web App Performance Tester</span><span class="open-cue" aria-hidden="true"><span class="cue-dot"></span><span class="cue-t">Press to open the project</span><span class="cue-arrow">&rarr;</span></span></button></h2>
+        <p class="stop-short">A Python tool that stress-tests any website, API or bot and writes the report.</p>
+      </div>
+      <div class="stop-body" id="perf-body" hidden>
+        <div class="stop-info">
+          <p class="stop-desc">A Python tool that stress-tests any website, API or bot. It runs <button class="term" data-tip="Many simulated users send requests at the same time, to see how response times change as traffic grows." type="button">load tests</button>, injects failures, fires request bursts to find <button class="term" data-tip="A limit a server puts on how many requests one client can send in a short time." type="button">rate limits</button> and runs long stability checks, then saves everything to SQLite, CSV and a PDF report.</p>
+          <dl class="pa"><div><dt>Problem</dt><dd>A site can look fine to one visitor and fall over under real traffic, and you only find out when it happens.</dd></div><div><dt>Approach</dt><dd>Load tests, injected failures, request bursts to find rate limits and long stability checks, with every request saved to SQLite.</dd></div><div><dt>Result</dt><dd>A CSV and PDF report. A real run of 506 requests found the site timing out at 10 seconds and caught all 15 broken endpoints.</dd></div></dl>
+          <dl class="meta">
+            <div><dt>Year</dt><dd>2025</dd></div>
+            <div><dt>Type</dt><dd>Tools</dd></div>
+            <div><dt>Stack</dt><dd>Python, requests, psutil, pandas, matplotlib, SQLite</dd></div>
+          </dl>
+          <p class="stop-links"><a class="pill pill-line" href="https://github.com/yaseen369/Web-Applications-test" target="_blank" rel="noopener noreferrer">View code on GitHub <span aria-hidden="true">&nearr;</span></a></p>
+          <p class="like"><a href="#contact">Want one like this? Let's talk <span aria-hidden="true">&rarr;</span></a></p>
+          <p class="stop-close-row"><button type="button" class="stop-close">Close the project <span aria-hidden="true">&uarr;</span></button></p>
+        </div>
+        <div class="stop-demo">
+          <div aria-labelledby="perf-title" class="demo demo-perf">
+<div class="demo-bar"><span id="perf-title">Try it: run a load test, or open a real test report</span></div>
+<div aria-label="Performance Tester views" class="tabs" role="tablist">
+<button aria-controls="perf-run" aria-selected="true" class="tab is-on" id="perf-run-tab" role="tab" type="button">Run a test</button>
+<button aria-controls="perf-real" aria-selected="false" class="tab" id="perf-real-tab" role="tab" tabindex="-1" type="button">Real report</button>
+</div>
+<div aria-labelledby="perf-run-tab" class="tab-panel" id="perf-run" role="tabpanel">
+<div class="perf-chart-wrap"><canvas aria-label="Average and 95th percentile response time for 1, 5, 10 and 20 users" class="perf-chart"></canvas></div>
+<pre aria-live="polite" class="perf-log"></pre>
+<div class="perf-controls">
+<button class="chip-btn perf-start" type="button">Run load test</button>
+<span class="demo-note">Simulated target, same steps as the real tool</span>
+</div>
+</div>
+<div aria-labelledby="perf-real-tab" class="tab-panel shots" hidden="" id="perf-real" role="tabpanel">
+<div aria-label="Report view" class="seg shot-seg" role="group">
+<button aria-pressed="true" class="seg-btn is-on" data-cap="All nine graphs the tool drew for this run." data-shot="0" type="button">Graphs</button>
+<button aria-pressed="false" class="seg-btn" data-cap="Every request over time: the site hit the 10-second timeout, the failure checks answered fast." data-shot="1" type="button">Timing</button>
+<button aria-pressed="false" class="seg-btn" data-cap="Share of requests that passed, by test." data-shot="2" type="button">Pass rate</button>
+<button aria-pressed="false" class="seg-btn" data-cap="The PDF report the tool saved: summary and graphs pages." data-shot="3" type="button">PDF</button>
+<button aria-pressed="false" class="seg-btn" data-cap="The results: the site never answered within the 10-second timeout, and all 15 broken endpoints were caught." data-shot="4" type="button">Table</button>
+</div>
+<figure class="shot shot-light">
+<a data-cursor="Open" href="assets/perf-graphs-large.jpg?v=1"><img alt="Nine graphs from the real test run: response time over time, success rate by test type, error types, CPU and RAM use, response time spread, requests per minute, HTTP status codes and a summary table." decoding="async" height="600" loading="lazy" src="assets/perf-graphs.jpg?v=1" width="960"/></a>
+<a data-cursor="Open" hidden="" href="assets/perf-response.jpg?v=1"><img alt="Response time over time for every request: load and stability tests sit at the 10-second timeout, rate limit and failure injection tests near 5 seconds or less." decoding="async" height="600" loading="lazy" src="assets/perf-response.jpg?v=1" width="960"/></a>
+<a data-cursor="Open" hidden="" href="assets/perf-success.jpg?v=1"><img alt="Success rate by test type: 0% for every load, rate limit and stability test, and 100% for failure injection." decoding="async" height="600" loading="lazy" src="assets/perf-success.jpg?v=1" width="960"/></a>
+<a data-cursor="Open" hidden="" href="assets/perf-pdf.jpg?v=1"><img alt="Two pages of the PDF report the tool saved: the executive summary with tested URLs, totals and key insights, and the page of performance graphs." decoding="async" height="600" loading="lazy" src="assets/perf-pdf.jpg?v=1" width="960"/></a>
+<div class="report-scroll shot-item" hidden="">
+<table class="perf-table">
+<thead><tr><th scope="col">Test</th><th scope="col">Requests</th><th scope="col">Passed</th><th scope="col">Avg</th><th scope="col">P95</th></tr></thead>
+<tbody>
+<tr><td>Load, 1 user</td><td>6</td><td class="bad">0%</td><td>10.01 s</td><td>10.03 s</td></tr>
+<tr><td>Load, 5 users</td><td>30</td><td class="bad">0%</td><td>10.00 s</td><td>10.00 s</td></tr>
+<tr><td>Load, 10 users</td><td>60</td><td class="bad">0%</td><td>10.00 s</td><td>10.00 s</td></tr>
+<tr><td>Load, 20 users</td><td>120</td><td class="bad">0%</td><td>10.00 s</td><td>10.00 s</td></tr>
+<tr><td>Failure injection</td><td>15</td><td class="ok">100%</td><td>3.48 s</td><td>5.01 s</td></tr>
+<tr><td>Rate limit burst</td><td>250</td><td class="bad">0%</td><td>5.00 s</td><td>5.00 s</td></tr>
+<tr><td>Stability, 5 min</td><td>25</td><td class="bad">0%</td><td>10.00 s</td><td>10.01 s</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="demo-foot"><span class="shot-cap">All nine graphs the tool drew for this run.</span> Real run against www.neu.edu.tr, 26 May 2025, 506 requests. <a href="https://github.com/yaseen369/Web-Applications-test/tree/main/Test%20results" rel="noopener noreferrer" target="_blank">Raw files</a></figcaption>
+</figure>
+</div>
+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="play world" id="play" data-scene="grid" data-bg="#0E0F12" data-fg="#F1EEE8" data-ac="#E8452C" data-label="Workshop" aria-labelledby="play-h">
+    <div class="sec-in">
+      <p class="label"><span class="label-n">Workshop</span> <span class="label-t">Design a website in ten seconds</span></p>
+      <h2 id="play-h" class="sec-h">Design your website before we even talk.</h2>
+      <p class="sec-sub">Type your business name and change anything. Every click restyles the sample page, and the 3D workshop behind it, the way I'd build yours, only by hand and to your taste.</p>
+    <div class="play-grid">
+      <div class="controls">
+        <label class="ctl"><span>Your business name</span><input class="biz" type="text" value="Nile Bakery" maxlength="28" autocomplete="off"></label>
+        <label class="ctl"><span>What you do, in one line</span><input class="tag" type="text" value="Fresh bread every morning in Maadi" maxlength="60" autocomplete="off"></label>
+        <div class="ctl"><span id="mood-l">Mood</span><div class="chips" role="group" aria-labelledby="mood-l" data-k="mood">
+          <button type="button" class="chip is-on" data-v="fresh" aria-pressed="true">Fresh</button><button type="button" class="chip" data-v="warm" aria-pressed="false">Warm</button><button type="button" class="chip" data-v="luxe" aria-pressed="false">Luxe</button><button type="button" class="chip" data-v="play" aria-pressed="false">Playful</button>
+        </div></div>
+        <div class="ctl"><span id="col-l">Colour</span><div class="swatches" role="group" aria-labelledby="col-l"><button type="button" class="sw is-on" data-c="#E8452C" style="--c:#E8452C" aria-label="Vermilion" aria-pressed="true"></button><button type="button" class="sw" data-c="#1F6F54" style="--c:#1F6F54" aria-label="Green" aria-pressed="false"></button><button type="button" class="sw" data-c="#2B50D9" style="--c:#2B50D9" aria-label="Blue" aria-pressed="false"></button><button type="button" class="sw" data-c="#8A3FFC" style="--c:#8A3FFC" aria-label="Violet" aria-pressed="false"></button><button type="button" class="sw" data-c="#D99A16" style="--c:#D99A16" aria-label="Gold" aria-pressed="false"></button><button type="button" class="sw" data-c="#111111" style="--c:#111111" aria-label="Black" aria-pressed="false"></button></div></div>
+        <div class="ctl"><span id="font-l">Type</span><div class="chips" role="group" aria-labelledby="font-l" data-k="font">
+          <button type="button" class="chip is-on" data-v="modern" aria-pressed="true">Modern</button><button type="button" class="chip" data-v="classic" aria-pressed="false">Classic</button><button type="button" class="chip" data-v="friendly" aria-pressed="false">Friendly</button>
+        </div></div>
+        <div class="ctl"><span id="lay-l">Layout</span><div class="chips" role="group" aria-labelledby="lay-l" data-k="layout">
+          <button type="button" class="chip is-on" data-v="split" aria-pressed="true">Split</button><button type="button" class="chip" data-v="center" aria-pressed="false">Centred</button>
+        </div></div>
+        <label class="ctl"><span>Corners</span><input class="radius" type="range" min="0" max="28" value="14"></label>
+        <div class="ctl-row">
+          <button type="button" class="pill pill-line shuffle">Shuffle</button>
+          <button type="button" class="pill pill-line rtl" aria-pressed="false">العربية</button>
+        </div>
+      </div>
+      <div class="site-wrap">
+        <div class="site" data-mood="fresh" data-font="modern" data-layout="split" style="--a:#E8452C;--r:14px" aria-label="Sample website preview">
+          <div class="site-bar"><i></i><i></i><i></i><span class="site-url">nilebakery.com</span></div>
+          <div class="site-page">
+            <nav class="s-nav"><b class="s-logo">Nile Bakery</b><span class="s-links"><span data-en="Menu" data-ar="المنيو">Menu</span><span data-en="Visit" data-ar="زورونا">Visit</span><span data-en="Order" data-ar="اطلب">Order</span></span></nav>
+            <div class="s-hero">
+              <div class="s-copy">
+                <p class="s-eyebrow" data-en="Open today until 10 pm" data-ar="مفتوح اليوم حتى ١٠ مساءً">Open today until 10 pm</p>
+                <p class="s-h">Nile Bakery</p>
+                <p class="s-p">Fresh bread every morning in Maadi</p>
+                <span class="s-btn" data-en="Order now" data-ar="اطلب الآن">Order now</span>
+              </div>
+              <div class="s-art" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+            </div>
+            <div class="s-cards">
+              <div class="s-card"><b data-en="Today's menu" data-ar="منيو اليوم">Today's menu</b><span data-en="Updated every morning" data-ar="يتجدد كل صباح">Updated every morning</span></div>
+              <div class="s-card"><b data-en="Delivery" data-ar="توصيل">Delivery</b><span data-en="To your door in Cairo" data-ar="لباب بيتك في القاهرة">To your door in Cairo</span></div>
+              <div class="s-card"><b data-en="Reviews" data-ar="آراء العملاء">Reviews</b><span data-en="See what people say" data-ar="شوف رأي الناس">See what people say</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="play-cta">Like it? <a href="#contact">Let's make the real one together &rarr;</a></p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="services world" id="services" data-scene="grid" data-bg="#120B22" data-fg="#EEE8FB" data-ac="#B595FF" data-label="Services" aria-labelledby="svc-h">
+    <div class="sec-in">
+      <p class="label"><span class="label-n">Services</span> <span class="label-t">What I can build for you</span></p>
+      <h2 id="svc-h" class="sec-h">Any software you need, from the first sketch to launch day.</h2>
+      <ol class="svc-list">
+      <li class="svc">
+        <span class="svc-n">01</span>
+        <div><h3>Websites that people remember</h3><p>Company sites, landing pages and portfolios with motion like this one, fast on every phone, in Arabic and English.</p><p class="svc-proof">Seen in This site</p></div>
+      </li>
+      <li class="svc">
+        <span class="svc-n">02</span>
+        <div><h3>Web and mobile apps</h3><p>Apps people sign in to and use every day: accounts, dashboards, admin panels and booking or ordering flows, on the web and on phones.</p><p class="svc-proof">Seen in Recrify, Hiring Tracker, Arhkaka</p></div>
+      </li>
+      <li class="svc">
+        <span class="svc-n">03</span>
+        <div><h3>Backend, APIs and databases</h3><p>The part nobody sees: REST and WebSocket APIs, PostgreSQL and SQLite, sign-in, background jobs and the cloud setup that keeps it all running.</p><p class="svc-proof">Seen in Recrify, Arhkaka</p></div>
+      </li>
+      <li class="svc">
+        <span class="svc-n">04</span>
+        <div><h3>AI and automation</h3><p>LLMs, speech and OCR built into your product, plus scrapers, bots and scripts that do the repeated work for you, in Arabic and English.</p><p class="svc-proof">Seen in Recrify, Hiring Tracker, CleanCut</p></div>
+      </li>
+      <li class="svc">
+        <span class="svc-n">05</span>
+        <div><h3>Real-time apps and games</h3><p>Rooms, live updates and voice between phones, for games, events, chat or anything people do together.</p><p class="svc-proof">Seen in Arhkaka</p></div>
+      </li>
+      <li class="svc">
+        <span class="svc-n">06</span>
+        <div><h3>Testing, tools and IT support</h3><p>Load and stability tests, internal tools, reports and dashboards, and the IT support that keeps a team working.</p><p class="svc-proof">Seen in Web App Performance Tester, Hakeem Engineering</p></div>
+      </li>
+      </ol>
+      <p class="sec-cta"><a class="pill pill-solid" href="#contact">Start a project with me</a></p>
+    </div>
+  </section>
+
+  <section class="process world" id="process" data-scene="rings" data-bg="#0B1022" data-fg="#E6ECFA" data-ac="#6EA8FF" data-label="How we work" aria-labelledby="proc-h">
+    <div class="sec-in">
+      <p class="label"><span class="label-n">How we work</span> <span class="label-t">Three steps, then it's live</span></p>
+      <h2 id="proc-h" class="sec-h">From your first message to software that is live.</h2>
+      <ol class="steps">
+      <li class="step">
+        <span class="step-n">01</span>
+        <div><h3>Listen</h3><p>You tell me what you need: a website, an app, an API, an AI feature or a tool. I sketch it, ask questions, and we agree on what I will build.</p></div>
+      </li>
+      <li class="step">
+        <span class="step-n">02</span>
+        <div><h3>Build</h3><p>You get a working preview early and watch it grow. You tell me what to change, and I change it.</p></div>
+      </li>
+      <li class="step">
+        <span class="step-n">03</span>
+        <div><h3>Launch</h3><p>It goes live where you need it, tested and fast, and you get the code and everything you need to run it.</p></div>
+      </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="logbook world" id="experience" data-scene="stars" data-bg="#08080D" data-fg="#EDEDF2" data-ac="#F5F5F7" data-label="Logbook" aria-labelledby="exp-h">
+    <div class="sec-in">
+      <p class="label"><span class="label-n">Logbook</span> <span class="label-t">Experience and stack</span></p>
+      <h2 id="exp-h" class="sec-h">Where I learned it, and what I work with.</h2>
+      <div class="xp-list">
+      <article class="xp-item" id="itcenter">
+        <p class="xp-date">2026</p>
+        <div class="xp-body">
+          <h3>Software Development Trainee</h3>
+          <p class="xp-where">Near East University IT Center, Nicosia</p>
+          <p>Built CleanCut, a web app that mutes or bleeps swear words in videos. <button class="jump" data-go="cleancut" type="button">Try CleanCut</button></p>
+        </div>
+      </article>
+      <article class="xp-item">
+        <p class="xp-date">Jun to Aug 2025</p>
+        <div class="xp-body">
+          <h3>Software Engineering Intern</h3>
+          <p class="xp-where">Hakeem Engineering Company Ltd., Khartoum</p>
+          <p>Developed and tested features for the company's project tracking software, built reports and dashboards, and handled requirements analysis and IT support.</p>
+        </div>
+      </article>
+      <article class="xp-item">
+        <p class="xp-date">2022 to 2026</p>
+        <div class="xp-body">
+          <h3>B.Sc. Software Engineering</h3>
+          <p class="xp-where">Near East University, Nicosia</p>
+          <p>Graduation project: Recrify, supervised by Prof. Dr. Fadi Al-Turjman. <button class="jump" data-go="recrify" type="button">Try Recrify</button></p>
+        </div>
+      </article>
+      </div>
+      <div class="stack-grid">
+        <dl class="skill-grid"><div class="skill-group"><dt>Languages</dt><dd><ul class="skill-chips"><li><button class="skill" data-used="recrify perf" type="button">Python</button></li><li><button class="skill" data-note="in my university projects" type="button">Java</button></li><li><button class="skill" data-used="recrify hiringtracker cleancut top" type="button">JavaScript</button></li><li><button class="skill" data-used="arhkaka itcenter" type="button">TypeScript</button></li><li><button class="skill" data-used="recrify perf" type="button">SQL</button></li></ul></dd></div><div class="skill-group"><dt>Backend</dt><dd><ul class="skill-chips"><li><button class="skill" data-used="recrify" type="button">FastAPI</button></li><li><button class="skill" data-note="in StudyBuddy, an AI study assistant I built with a team" type="button">Flask</button></li><li><button class="skill" data-used="recrify cleancut" type="button">Node.js</button></li><li><button class="skill" data-used="cleancut" type="button">Express</button></li><li><button class="skill" data-used="recrify hiringtracker cleancut" type="button">REST APIs</button></li><li><button class="skill" data-used="recrify arhkaka" type="button">WebSockets</button></li></ul></dd></div><div class="skill-group"><dt>Frontend</dt><dd><ul class="skill-chips"><li><button class="skill" data-used="recrify arhkaka" type="button">React</button></li><li><button class="skill" data-used="itcenter" type="button">Next.js</button></li><li><button class="skill" data-used="itcenter" type="button">Tailwind CSS</button></li><li><button class="skill" data-used="top" type="button">HTML and CSS</button></li></ul></dd></div><div class="skill-group"><dt>Data and AI</dt><dd><ul class="skill-chips"><li><button class="skill" data-used="recrify" type="button">PostgreSQL</button></li><li><button class="skill" data-used="perf" type="button">SQLite</button></li><li><button class="skill" data-used="recrify cleancut" type="button">Hugging Face APIs</button></li><li><button class="skill" data-used="cleancut" type="button">Whisper</button></li><li><button class="skill" data-used="recrify" type="button">Tesseract OCR</button></li></ul></dd></div></dl>
+        <div class="stack-side">
+          <ul class="used-names"><li data-id="recrify"><button type="button" data-go="recrify">Recrify</button></li><li data-id="arhkaka"><button type="button" data-go="arhkaka">Arhkaka</button></li><li data-id="hiringtracker"><button type="button" data-go="hiringtracker">Hiring Tracker</button></li><li data-id="cleancut"><button type="button" data-go="cleancut">CleanCut</button></li><li data-id="perf"><button type="button" data-go="perf">Web App Performance Tester</button></li></ul>
+          <p class="skill-used" aria-live="polite">Point at a skill to see where I used it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="game-section world" id="game" data-scene="tunnel" data-bg="#14070A" data-fg="#F8E5E8" data-ac="#FF5D73" data-label="Stopover" aria-labelledby="game-title">
+    <div class="sec-in">
+      <p class="label"><span class="label-n">Stopover</span> <span class="label-t">A short break</span></p>
+      <h2 id="game-title" class="sec-h">Ship it before Friday.</h2>
+      <p class="sec-sub">One button. Fill the bar to 100% and your code goes live. It takes about 20 seconds. How hard can it be?</p>
+      <div class="ship" data-state="idle">
+        <div class="ship-top">
+          <span class="ship-env">production</span>
+          <span class="ship-time" aria-live="off">0:20</span>
+          <span class="ship-best"></span>
+        </div>
+        <div class="ship-board">
+          <div class="ship-bar" role="progressbar" aria-label="Deploy progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="ship-fill"></span><b class="ship-pct">0%</b></div>
+          <p class="ship-log" aria-live="polite">Press Deploy as fast as you can.</p>
+          <button type="button" class="ship-btn">Deploy</button>
+          <div class="ship-pop" hidden>
+            <p class="ship-pop-t">An update is ready. Restart now?</p>
+            <div class="ship-pop-b"><button type="button" class="ship-a">Restart now</button><button type="button" class="ship-b">Later</button></div>
+          </div>
+          <div class="ship-end" hidden>
+            <p class="ship-end-k"></p>
+            <p class="ship-end-h"></p>
+            <p class="ship-end-t"></p>
+            <button type="button" class="pill pill-solid ship-again">Try again</button>
           </div>
         </div>
       </div>
@@ -361,25 +511,54 @@
   </section>
 </main>
 
-<!-- CONTACT: letters thicken near the cursor (variable font) -->
-<section class="contact" id="contact" aria-labelledby="contact-title">
-  <h2 id="contact-title" class="flex-type">Let's build something</h2>
-  <p class="contact-lede">I'm looking for a software engineering role, backend or AI-focused. Email is the fastest way to reach me.</p>
-  <ul class="contact-links">
-    <li><a class="btn btn-ghost magnetic" href="https://github.com/yaseen369" target="_blank" rel="noopener noreferrer">GitHub<span class="link-sub">github.com/yaseen369</span></a></li>
-    <li><a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/yaseen-abdelrhman-905aaa253" target="_blank" rel="noopener noreferrer">LinkedIn<span class="link-sub">Yaseen Abdelrhman</span></a></li>
-    <li><a class="btn btn-ghost magnetic" href="mailto:yassin.freelance.eng@gmail.com">Email<span class="link-sub">yassin.freelance.eng@gmail.com</span></a></li>
-    <li><a class="btn btn-ghost magnetic" href="https://wa.me/905488665458" target="_blank" rel="noopener noreferrer">WhatsApp<span class="link-sub">+90 548 866 5458</span></a></li>
-  </ul>
-  <figure class="quote quote-end">
-    <blockquote><p>“The best way to predict the future is to invent it.”</p></blockquote>
-    <figcaption>Alan Kay</figcaption>
-  </figure>
-  <footer class="foot">
-    <p>© 2026 Yaseen Abdelrhman</p>
-    <p class="kbd-hint">Press <kbd>?</kbd> for keyboard shortcuts</p>
-  </footer>
+<section class="contact world" id="contact" data-scene="arrive" data-bg="#0A0A0C" data-fg="#F2F0EA" data-ac="#FF8A3D" data-label="Arrival" aria-labelledby="contact-title">
+  <div class="sec-in">
+    <p class="label"><span class="label-n">Arrival</span> <span class="label-t">End of the route</span></p>
+    <h2 id="contact-title" class="contact-h">Let's build something</h2>
+    <p class="contact-lede">I'm looking for a software engineering role, backend or AI-focused. Email is the fastest way to reach me.</p>
+    <ul class="contact-links">
+      <li><a class="btn btn-ghost magnetic" href="https://github.com/yaseen369" rel="noopener noreferrer" target="_blank" data-ic="github"><span class="c-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6M18 10.2c0 4-6 3.2-11 6.6"/></svg></span>GitHub<span class="link-sub">github.com/yaseen369</span></a></li>
+    <li><a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/yaseen-abdelrhman-905aaa253" rel="noopener noreferrer" target="_blank" data-ic="linkedin"><span class="c-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.2A1.2 1.2 0 0 1 10.2 4h3.6A1.2 1.2 0 0 1 15 5.2V7M3 12.5h18M10.5 12.5v1.8h3v-1.8"/></svg></span>LinkedIn<span class="link-sub">Yaseen Abdelrhman</span></a></li>
+    <li><a class="btn btn-ghost magnetic" href="mailto:yassin.freelance.eng@gmail.com" data-ic="email"><span class="c-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>Email<span class="link-sub">yassin.freelance.eng@gmail.com</span></a></li>
+    <li><a class="btn btn-ghost magnetic" href="https://wa.me/905488665458" rel="noopener noreferrer" target="_blank" data-ic="whatsapp"><span class="c-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8.2 19z"/><path d="M9.2 8.4c.3-.6.9-.6 1.2 0l.7 1.5c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.5.7c.6.3.6.9 0 1.2-1.4.9-3.3.3-5-1.4s-2.4-3.8-1.7-5.3z"/></svg></span>WhatsApp<span class="link-sub">+90 548 866 5458</span></a></li>
+    </ul>
+    <figure class="quote-end">
+      <blockquote><p>“The best way to predict the future is to invent it.”</p></blockquote>
+      <figcaption>Alan Kay</figcaption>
+    </figure>
+    <footer class="foot">
+      <p>© 2026 Yaseen Abdelrhman</p>
+      <p class="kbd-hint">Press <kbd>?</kbd> for keyboard shortcuts</p>
+    </footer>
+  </div>
 </section>
+
+<div class="pass-wrap" hidden>
+  <div class="pass" role="dialog" aria-modal="true" aria-labelledby="pass-title" aria-describedby="pass-note">
+    <div class="pass-main">
+      <p class="pass-k">Boarding pass</p>
+      <p class="pass-title" id="pass-title">A short trip through my work</p>
+      <label class="pass-field"><span>Passenger name (optional)</span><input class="pass-name" type="text" maxlength="24" autocomplete="off" placeholder="Your name"></label>
+      <dl class="pass-grid">
+        <div><dt>From</dt><dd>Wherever you are</dd></div>
+        <div><dt>To</dt><dd>Yaseen's work</dd></div>
+        <div><dt>Flight</dt><dd>YA 2026</dd></div>
+        <div><dt>Gate</dt><dd>05</dd></div>
+        <div><dt>Seat</dt><dd class="pass-seat">12A</dd></div>
+        <div><dt>Date</dt><dd class="pass-date"></dd></div>
+      </dl>
+      <div class="pass-actions">
+        <button type="button" class="pill pill-solid pass-board">Board <span aria-hidden="true">&rarr;</span></button>
+        <button type="button" class="pass-skip">Skip the intro</button>
+      </div>
+      <p class="pass-note" id="pass-note">Your name stays in this browser and is not sent anywhere.</p>
+    </div>
+    <div class="pass-stub" aria-hidden="true">
+      <span class="pass-code"></span>
+      <span class="pass-stub-t">YA 2026 · 12A</span>
+    </div>
+  </div>
+</div>
 
 <div class="shortcuts" role="dialog" aria-modal="false" aria-labelledby="sc-title" hidden>
   <p id="sc-title" class="sc-title">Keyboard shortcuts</p>
@@ -389,20 +568,19 @@
     <div><dt><kbd>G</kbd></dt><dd>The game</dd></div>
     <div><dt><kbd>C</kbd></dt><dd>Copy my email</dd></div>
     <div><dt><kbd>T</kbd></dt><dd>Back to top</dd></div>
-    <div><dt><kbd>D</kbd></dt><dd>Dark or light mode</dd></div>
     <div><dt><kbd>?</kbd></dt><dd>Show or hide this</dd></div>
   </dl>
 </div>
 <div class="viewer" role="dialog" aria-modal="true" aria-label="Screenshot" hidden>
-  <div class="viewer-bar"><button type="button" class="viewer-back" data-cursor="Back"><span aria-hidden="true">&larr;</span> Back</button></div>
+  <div class="viewer-bar"><button type="button" class="viewer-back"><span aria-hidden="true">&larr;</span> Back</button></div>
   <figure class="viewer-fig"><img alt=""><figcaption></figcaption></figure>
 </div>
 <div class="tip" role="tooltip" id="tip" hidden></div>
 
-<script src="js/hero.js" defer></script>
-<script src="js/demos.js?v=20261229" defer></script>
-<script src="js/game.js" defer></script>
-<script src="js/main.js" defer></script>
-<script src="js/interact.js" defer></script>
+
+<script src="v/common.js?v=202612310317" defer></script>
+<script src="v/demos.js?v=202612310317" defer></script>
+<script src="v/ship.js?v=202612310317" defer></script>
+<script src="v/voyage.js?v=202612310317" defer></script>
 </body>
 </html>

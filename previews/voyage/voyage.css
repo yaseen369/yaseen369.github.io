@@ -431,3 +431,24 @@ main, .contact { position: relative; z-index: 2; }
 .is-flying-home .home-veil { opacity: 1; }
 .is-flying-home main, .is-flying-home .contact { opacity: 0; filter: blur(8px); transform: scale(.97); transition: opacity .5s, filter .5s, transform .6s var(--ease); }
 main, .contact { transition: opacity .9s, filter .9s, transform 1s var(--ease); }
+
+/* ---------- a friendly pointer to the sound button ---------- */
+.sound-wrap { position: relative; display: inline-flex; }
+.sound-hint { position: absolute; right: 0; top: calc(100% + 14px); width: 250px; display: flex; gap: 10px; align-items: flex-start; padding: 14px 14px 14px 16px; border-radius: 18px; background: var(--accent); color: var(--accent-ink); font: 500 .92rem/1.35 var(--font-body); box-shadow: 0 20px 50px -20px color-mix(in srgb, var(--accent) 80%, #000); opacity: 0; transform: translateY(-8px) scale(.96); transform-origin: top right; transition: opacity .5s var(--ease), transform .6s var(--ease); pointer-events: none; }
+.sound-hint b { font-weight: 800; }
+.sound-hint.is-on { opacity: 1; transform: none; pointer-events: auto; animation: sh-bob 2.6s ease-in-out 1s infinite; }
+.sound-hint[hidden] { display: none; }
+.sound-hint::before { content: ""; position: absolute; right: 34px; top: -7px; width: 14px; height: 14px; background: inherit; transform: rotate(45deg); border-radius: 3px; }
+.sh-arrow { pointer-events: none; position: absolute; right: 54px; top: -46px; width: 44px; height: 44px; fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transform: scaleX(-1); }
+.sh-t { flex: 1; }
+.sh-x { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 1.1rem; line-height: 1; color: inherit; background: color-mix(in srgb, var(--accent-ink) 14%, transparent); }
+.sh-x:hover { background: color-mix(in srgb, var(--accent-ink) 26%, transparent); }
+.sound.is-calling { animation: sound-call 1.6s ease-in-out infinite; }
+@keyframes sh-bob { 50% { transform: translateY(5px); } }
+@keyframes sound-call { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); } 60% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 0%, transparent); } }
+@media (max-width: 560px) { .sound-hint { width: min(240px, calc(100vw - 40px)); right: -48px; font-size: .86rem; } .sound-hint::before { right: 82px; } .sh-arrow { right: 100px; } }
+@media (prefers-reduced-motion: reduce) { .sound-hint.is-on, .sound.is-calling { animation: none; } }
+.sound-hint::before { right: 46px; width: 16px; height: 16px; top: -8px; }
+.sh-up { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; background: var(--accent-ink); color: var(--accent); animation: sh-up 1.2s ease-in-out infinite; }
+@keyframes sh-up { 50% { transform: translateY(-4px); } }
+@media (max-width: 560px) { .sound-hint::before { right: 60px; } }
