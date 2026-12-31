@@ -339,7 +339,9 @@
   const top = $('.top');
   let tops = [];
   function measure() {
-    tops = worlds.map((w) => { const r = w.getBoundingClientRect(); return { top: r.top + scrollY, h: r.height }; });
+    // layout positions, so a flipped page (rotated layers) still measures right
+    const docTop = (el) => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; };
+    tops = worlds.map((w) => ({ top: docTop(w), h: w.offsetHeight }));
   }
   let current = -1;
   function setWorld(i, instant) {
@@ -404,6 +406,8 @@
 
   /* ---------- the canvas behind everything ---------- */
   const cv = $('.world-canvas');
+  // in Arabic the text is on the right, so the drawings move to the left
+  const side = (f) => (document.documentElement.dir === 'rtl' ? 1 - f : f);
   const ctx = cv.getContext('2d');
   let W = 0, H = 0, DPR = 1;
   const scene = { p: 0, name: 'tunnel', prev: null, fade: 1, t: 0, warp: 0, mx: 0, my: 0, tmx: 0, tmy: 0 };
@@ -490,7 +494,7 @@
     },
     globe(w, al) {
       const R = Math.min(W, H) * 0.42;
-      const cx = W * (W < 860 ? 0.5 : 0.72) + scene.mx * 30, cy = H * 0.52 + scene.my * 20;
+      const cx = W * (W < 860 ? 0.5 : side(0.72)) + scene.mx * 30, cy = H * 0.52 + scene.my * 20;
       const rot = scene.t * 0.12 + scene.p * 2;
       // a dotted globe, for the countries the job search covers
       ctx.fillStyle = rgba(w.fg, al * 0.5);
@@ -579,7 +583,7 @@
     },
     rings(w, al) {
       // three orbits for the three steps; a planet moves along each
-      const cx = W * (W < 860 ? 0.5 : 0.75) + scene.mx * 30, cy = H * 0.5 + scene.my * 20;
+      const cx = W * (W < 860 ? 0.5 : side(0.75)) + scene.mx * 30, cy = H * 0.5 + scene.my * 20;
       const base = Math.min(W, H) * 0.14;
       for (let i = 0; i < 3; i++) {
         const R = base * (i + 1.2);
@@ -615,7 +619,7 @@
     arrive(w, al) {
       // the route draws the letters Y and A, then the trip is over
       const s = Math.min(W, H) * (W < 700 ? 0.5 : 0.62);
-      const ox = W * (W < 860 ? 0.5 : 0.7) - s / 2, oy = H * 0.5 - s * 0.38;
+      const ox = W * (W < 860 ? 0.5 : side(0.7)) - s / 2, oy = H * 0.5 - s * 0.38;
       const Y = [[0, 0], [0.22, 0.38], [0.44, 0], [0.22, 0.38], [0.22, 0.76]];
       const A = [[0.56, 0.76], [0.78, 0], [1, 0.76], [0.89, 0.38], [0.67, 0.38]];
       const prog = clamp(scene.p * 1.5 + 0.15, 0, 1);

@@ -209,7 +209,8 @@
   const cookie = $('.cookie');
   if (cookie && !ss.get('voyage-cookie')) {
     const show = () => {
-      if ($('.pass-wrap:not([hidden])') || root.classList.contains('quick-on')) return setTimeout(show, 1500);
+      // one pop-up at a time: wait for the boarding pass, the quick view and the sound tip
+      if ($('.pass-wrap:not([hidden])') || root.classList.contains('quick-on') || $('.sound-hint.is-on')) return setTimeout(show, 1500);
       cookie.hidden = false;
       requestAnimationFrame(() => cookie.classList.add('is-on'));
       // ignored for 20 seconds? it eats the cookie itself and leaves
@@ -286,30 +287,79 @@
     badge.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeBadge(); });
   }
 
-  /* ================= secret code: ↑ ↑ ↓ ↓ ← → ← → B A ================= */
-  const CODE = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
-  let pos = 0;
+  /* ================= secret codes: ↑ ↑ ↓ ↓ flips the site, ↓ ↓ ↑ ↑ flips it back =================
+     Every layer of the page (the 3D world, the header, pop-ups, the page itself) turns 180° around
+     the centre of the screen, so the whole view turns as one picture. */
+  const FLIP = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown'];
+  const BACK = ['arrowdown', 'arrowdown', 'arrowup', 'arrowup'];
+  let keys = [];
+  let flipped = false, raf = 0;
+  const hint = document.createElement('div');
+  hint.className = 'flip-hint'; hint.setAttribute('role', 'status'); hint.hidden = true;
+  hint.innerHTML = '<p class="fh-t"><b>Whoa, upside down!</b> To flip it back, press</p>'
+    + '<p class="fh-keys" aria-label="down, down, up, up"><kbd>↓</kbd><kbd>↓</kbd><kbd>↑</kbd><kbd>↑</kbd></p>'
+    + '<button type="button" class="fh-btn">Or just press here</button>';
+  document.body.appendChild(hint);
+  const layers = () => [...document.body.children].filter((el) => !el.matches('script, .flip-hint, .skip'));
+  function place() {
+    raf = 0;
+    if (!flipped) return;
+    const cx = innerWidth / 2, cy = innerHeight / 2;
+    for (const el of layers()) {
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none') continue;
+      let x, y;
+      if (cs.position === 'fixed') { x = el.offsetLeft; y = el.offsetTop; }
+      else { x = el.offsetLeft - scrollX; y = el.offsetTop - scrollY; }
+      el.style.transformOrigin = `${cx - x}px ${cy - y}px`;
+    }
+  }
+  const queue = () => { if (!raf) raf = requestAnimationFrame(place); };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  new MutationObserver(() => { if (flipped) queue(); }).observe(document.body, { childList: true });
   function flip(on) {
+    if (on === flipped) return;
+    flipped = on;
+    if (on) place();
     root.classList.toggle('is-flipped', on);
     ui(on ? 'boing' : 'open');
     if (on) {
-      const t = toast('<b>Upside down!</b> Enter the code again, or press Escape, to flip back.', 5000, 'is-flip-note');
-      t.addEventListener('click', () => flip(false));
+      hint.hidden = false;
+      if (window.VOYAGE_I18N) VOYAGE_I18N.apply(hint);
+      requestAnimationFrame(() => hint.classList.add('is-on'));
+    } else {
+      hint.classList.remove('is-on');
+      setTimeout(() => { if (!flipped) hint.hidden = true; }, 400);
+      setTimeout(() => { if (!flipped) layers().forEach((el) => { el.style.transformOrigin = ''; }); }, reduceMotion ? 0 : 1100);
     }
   }
+  $('.fh-btn', hint).addEventListener('click', () => flip(false));
+  const same = (a, b) => a.length === b.length && a.every((k, i) => k === b[i]);
   addEventListener('keydown', (e) => {
-    if (e.target.closest && e.target.closest('input, textarea, [contenteditable]')) return;
-    if (e.key === 'Escape' && root.classList.contains('is-flipped')) { flip(false); return; }
+    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (e.key === 'Escape' && flipped) { flip(false); return; }
+    if (e.repeat || e.altKey || e.ctrlKey || e.metaKey) { keys = []; return; }
     const k = (e.key || '').toLowerCase();
-    pos = k === CODE[pos] ? pos + 1 : (k === CODE[0] ? 1 : 0);
-    if (pos === CODE.length) { pos = 0; flip(!root.classList.contains('is-flipped')); }
+    if (!k.startsWith('arrow')) { keys = []; return; }
+    const now = performance.now();
+    keys.push([k, now]);
+    keys = keys.slice(-5);
+    const four = keys.slice(-4);
+    if (four.length < 4 || now - four[0][1] > 1500) return;
+    // ordinary scrolling with the arrows: the code only counts after a short pause
+    if (keys.length === 5 && four[0][1] - keys[0][1] < 500) return;
+    const seq4 = four;
+    const seq = seq4.map((x) => x[0]);
+    if (!flipped && same(seq, FLIP)) { keys = []; flip(true); }
+    else if (flipped && same(seq, BACK)) { keys = []; flip(false); }
   });
 
   /* ================= a note for curious developers ================= */
   try {
     console.log('%cHi, developer 👋', 'font: 700 16px sans-serif; color: #8FA8FF');
-    console.log('Reading the code? I\u2019m looking for a software engineering role: yassin.freelance.eng@gmail.com\nPsst: try \u2191 \u2191 \u2193 \u2193 \u2190 \u2192 \u2190 \u2192 B A on the page.');
+    console.log('Reading the code? I\u2019m looking for a software engineering role: yassin.freelance.eng@gmail.com\nPsst: press \u2191 \u2191 \u2193 \u2193 on the page.');
   } catch (e) { /* no console */ }
 
-  if (/[?&]debug=1/.test(location.search)) window.__extras = { setLang, openQuick, closeQuick, flip, get found() { return found.size; } };
+  if (/[?&]debug=1/.test(location.search)) window.__extras = { setLang, openQuick, closeQuick, flip, get flipped() { return flipped; }, get found() { return found.size; } };
 })();

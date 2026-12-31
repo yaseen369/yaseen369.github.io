@@ -691,7 +691,9 @@ function start() {
     if (composer) { composer.setSize(W_, H_); composer.setPixelRatio(renderer.getPixelRatio()); }
     camera.aspect = W_ / H_;
     // On wide screens the world sits to the right of the text.
-    if (W_ >= 861) camera.setViewOffset(W_, H_, -W_ * 0.2, 0, W_, H_);
+    // In Arabic the text sits on the right, so the world moves to the left.
+    const rtl = document.documentElement.dir === 'rtl';
+    if (W_ >= 861) camera.setViewOffset(W_, H_, (rtl ? 1 : -1) * W_ * 0.2, 0, W_, H_);
     else camera.setViewOffset(W_, H_, 0, -H_ * 0.12, W_, H_);   // phones: a little lower, under the title
     camera.updateProjectionMatrix();
   }

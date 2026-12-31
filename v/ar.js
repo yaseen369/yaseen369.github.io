@@ -307,6 +307,9 @@ window.VOYAGE_AR = {
 "You'd pass my code review.": "كنت ستنجح في مراجعتي للكود.",
 "All 3 bugs found. Most reviewers stop at 2.": "وجدت الأخطاء الثلاثة كلها. معظم المراجعين يتوقفون عند اثنين.",
 "Thanks": "شكرًا",
+"Whoa, upside down! To flip it back, press": "<b>واو، رأسًا على عقب!</b> لإعادتها، اضغط",
+"Or just press here": "أو اضغط هنا فقط",
+"down, down, up, up": "أسفل، أسفل، أعلى، أعلى",
 "Upside down! Enter the code again, or press Escape, to flip back.": "<b>رأسًا على عقب!</b> أدخل الرمز مرة أخرى، أو اضغط Escape، للعودة.",
 "Hiring Tracker": "Hiring Tracker"
 };
