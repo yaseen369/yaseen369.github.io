@@ -455,7 +455,7 @@ main, .contact { transition: opacity .9s, filter .9s, transform 1s var(--ease); 
 
 /* ---------- the sound tip, now with two choices ---------- */
 .sound-hint { flex-direction: column; align-items: stretch; gap: 12px; width: 280px; padding: 16px 16px 14px; }
-.sh-body { display: flex; gap: 10px; align-items: flex-start; padding-right: 28px; }
+.sh-body { display: flex; gap: 10px; align-items: flex-start; }
 .sh-x { position: absolute; right: 10px; top: 10px; }
 .sh-acts { display: flex; gap: 8px; flex-wrap: wrap; }
 .sh-acts button { min-height: 38px; padding: 0 14px; border-radius: 999px; font: 700 .86rem var(--font-body); transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), background-color .25s, opacity .3s; }

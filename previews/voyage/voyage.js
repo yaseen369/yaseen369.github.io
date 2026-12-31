@@ -992,7 +992,7 @@
   /* ---------- the sound tip: two choices, and a Skip that fights back ----------
      Skip: 1) you can't skip, 2) trust me, 3) press it 100 times, 4) at 100: kidding.
      Sound on: a fake 12 GB download that stalls at 99%, then praise.
-     The small x and Escape always close it, so nobody is ever stuck. */
+     The tip never blocks the page: the site works while it is open. */
   const hint = $('.sound-hint');
   let hintSeen = false;
   try { hintSeen = localStorage.getItem('voyage-sound-hint') === '1'; } catch (e) { /* storage blocked */ }
@@ -1097,9 +1097,6 @@
         setTimeout(hideHint, 2600);
       }, 3200);
     });
-    $('.sh-x', hint).addEventListener('click', hideHint);
-    hint.addEventListener('keydown', (e) => { if (e.key === 'Escape') { hideHint(); soundBtn.focus({ preventScroll: true }); } });
-    addEventListener('keydown', (e) => { if (e.key === 'Escape' && hint.classList.contains('is-on')) hideHint(); });
     // turning sound on with the main button: no tricks, just a thank-you
     soundBtn.addEventListener('click', () => {
       if (busy || !sound.on) return;
