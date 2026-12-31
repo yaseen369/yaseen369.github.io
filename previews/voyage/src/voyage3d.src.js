@@ -692,11 +692,18 @@ function start() {
     camera.aspect = W_ / H_;
     // On wide screens the world sits to the right of the text.
     // In Arabic the text sits on the right, so the world moves to the left.
-    const rtl = document.documentElement.dir === 'rtl';
-    if (W_ >= 861) camera.setViewOffset(W_, H_, (rtl ? 1 : -1) * W_ * 0.2, 0, W_, H_);
+    // the side changes glide (see frame), so a language switch slides the world across
+    offTarget = W_ >= 861 ? (document.documentElement.dir === 'rtl' ? 1 : -1) * W_ * 0.2 : 0;
+    if (offNow === null || W_ < 861) offNow = offTarget;
+    applyOffset();
+  }
+  let offNow = null, offTarget = 0;
+  function applyOffset() {
+    if (W_ >= 861) camera.setViewOffset(W_, H_, offNow, 0, W_, H_);
     else camera.setViewOffset(W_, H_, 0, -H_ * 0.12, W_, H_);   // phones: a little lower, under the title
     camera.updateProjectionMatrix();
   }
+  new MutationObserver(() => { if (W_) resize(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['dir'] });
   let composer = null, bloom = null;
   if (!mobile) {
     composer = new EffectComposer(renderer);
@@ -712,6 +719,7 @@ function start() {
   let frames = 0, slow = 0;
   function frame(now) {
     requestAnimationFrame(frame);
+    if (offNow !== null && Math.abs(offTarget - offNow) > 0.5) { offNow += (offTarget - offNow) * 0.06; applyOffset(); }
     if (document.hidden) { last = now; return; }
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     const t = now / 1000;

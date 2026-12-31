@@ -952,6 +952,7 @@
         if (kind === 'open') tone({ f: note(76), dur: 0.15, vol: 0.05, type: 'triangle' });
         else if (kind === 'close') tone({ f: note(64), dur: 0.15, vol: 0.05, type: 'triangle' });
         else if (kind === 'boing') { tone({ f: 180, to: 520, dur: 0.18, vol: 0.08, type: 'sine', wet: 0.1 }); tone({ f: 520, to: 160, t: 0.16, dur: 0.3, vol: 0.06, type: 'triangle', wet: 0.2 }); }
+        else if (kind === 'lang') { api.whoosh(true); chord([62, 69, 74, 78], { t: 0.45, dur: 1.2, vol: 0.045, spread: 0.06, wet: 0.7, type: 'triangle' }); }
         else if (kind === 'tick') tone({ f: 2400, dur: 0.03, vol: 0.03, type: 'square', cut: 4000, wet: 0 });
         else tone({ f: note(84), dur: 0.08, vol: 0.04, type: 'sine', wet: 0.1 });
         count('ui:' + kind);

@@ -138,12 +138,47 @@
     dispatchEvent(new Event('resize'));
   }
   window.VOYAGE_I18N = { apply: (el) => { if (lang === 'ar') { busy = true; translate(el); busy = false; } }, get lang() { return lang; } };
-  if (langBtn) langBtn.addEventListener('click', () => {
+  // Switching language: a panel sweeps across the screen in the direction the new language reads,
+  // the words change behind it, the page keeps its place, and the 3D world glides to its new side.
+  const docTop = (el) => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; };
+  function keepPlace(fn) {
+    const mid = scrollY + innerHeight / 2;
+    const worlds = $$('.world');
+    const w = worlds.find((el) => { const t = docTop(el); return mid >= t && mid < t + el.offsetHeight; }) || worlds[0];
+    const ratio = w ? (mid - docTop(w)) / Math.max(w.offsetHeight, 1) : 0;
+    fn();
+    if (w) window.scrollTo({ top: Math.max(0, docTop(w) + ratio * w.offsetHeight - innerHeight / 2), behavior: 'instant' });
+  }
+  let switching = false;
+  function switchLang() {
+    if (switching) return;
     const to = lang === 'ar' ? 'en' : 'ar';
-    if (!reduceMotion) { root.classList.add('is-switching'); setTimeout(() => root.classList.remove('is-switching'), 700); }
-    setTimeout(() => setLang(to, true), reduceMotion ? 0 : 260);
-    ui('open');
-  });
+    if (reduceMotion) { keepPlace(() => setLang(to, true)); return; }
+    switching = true;
+    const wipe = document.createElement('div');
+    wipe.className = 'lang-wipe ' + (to === 'ar' ? 'to-ar' : 'to-en');
+    wipe.setAttribute('aria-hidden', 'true');
+    wipe.innerHTML = `<div class="lw-in"><span class="lw-ring"></span><span class="lw-k">${to === 'ar' ? 'Switching to' : 'التبديل إلى'}</span><span class="lw-w" lang="${to}">${to === 'ar' ? 'العربية' : 'English'}</span></div>`;
+    document.body.appendChild(wipe);
+    ui('lang');
+    // wait for the panel to cover the screen (its own transition end), so slow devices never see the swap
+    const once = (pseudo, ms, fn) => {
+      let done = false;
+      const go = () => { if (done) return; done = true; wipe.removeEventListener('transitionend', on); fn(); };
+      const on = (e) => { if (e.pseudoElement === pseudo && e.propertyName === 'transform') go(); };
+      wipe.addEventListener('transitionend', on);
+      setTimeout(go, ms);
+    };
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      wipe.classList.add('is-in');
+      once('::after', 1400, () => setTimeout(() => {
+        keepPlace(() => setLang(to, true));
+        wipe.classList.add('is-out');
+        once('::before', 1400, () => { wipe.remove(); switching = false; });
+      }, 220));
+    }));
+  }
+  if (langBtn) langBtn.addEventListener('click', switchLang);
   let startLang = 'en';
   try { startLang = localStorage.getItem('voyage-lang') || 'en'; } catch (e) { /* storage blocked */ }
   const qp = new URLSearchParams(location.search).get('lang');

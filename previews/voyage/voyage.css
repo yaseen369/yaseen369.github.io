@@ -513,8 +513,6 @@ html[lang="ar"] .lang-btn { font: 700 .74rem/1 var(--font-mono); }
 @media (max-width: 560px) { .lang-btn { width: 36px; height: 36px; } }
 
 /* language switch: a quick fade so the swap feels like a page turn */
-html.is-switching main, html.is-switching .contact, html.is-switching .top { animation: lang-swap .7s var(--ease); }
-@keyframes lang-swap { 0% { opacity: 1; filter: none; } 35% { opacity: 0; filter: blur(6px); } 100% { opacity: 1; filter: none; } }
 
 /* Arabic */
 html[lang="ar"] { --font-body: "IBM Plex Sans Arabic", "Archivo", "Segoe UI", system-ui, sans-serif; --font-display: "IBM Plex Sans Arabic", "Archivo", system-ui, sans-serif; }
@@ -655,3 +653,23 @@ html.is-flipped { overflow-x: hidden; }
 .bug.is-squash { animation: bug-squash .45s forwards !important; }
 html[lang="ar"] .stop-open, html[lang="ar"] .stop-name { text-align: right; }
 @media (min-width: 861px) { html[lang="ar"] .sec-h { max-width: 10em; font-size: clamp(2rem, 4.4vw, 4.2rem); } }
+
+/* language switch: a panel sweeps across in the direction the new language reads */
+.lang-wipe { position: fixed; inset: 0; z-index: 98; pointer-events: none; display: grid; place-items: center; overflow: hidden; }
+.lang-wipe::before, .lang-wipe::after { content: ""; position: absolute; inset: -10% -30%; transform: translateX(var(--from)) skewX(-14deg); transition: transform .62s cubic-bezier(.7, 0, .25, 1); }
+.lang-wipe::before { background: var(--accent); }
+.lang-wipe::after { background: var(--bg); inset: -10% -28%; transition-delay: .07s; }
+.lang-wipe.to-ar { --from: 135%; --to: -135%; }
+.lang-wipe.to-en { --from: -135%; --to: 135%; }
+.lang-wipe.is-in::before, .lang-wipe.is-in::after { transform: translateX(0) skewX(-14deg); }
+.lang-wipe.is-out::before { transform: translateX(var(--to)) skewX(-14deg); transition-delay: .06s; transition-duration: .72s; }
+.lang-wipe.is-out::after { transform: translateX(var(--to)) skewX(-14deg); transition-delay: 0s; transition-duration: .72s; }
+.lw-in { position: relative; z-index: 1; display: grid; justify-items: center; gap: 10px; opacity: 0; transform: scale(.85); transition: opacity .3s .25s, transform .5s .25s cubic-bezier(.34, 1.56, .64, 1); }
+.lang-wipe.is-in .lw-in { opacity: 1; transform: none; }
+.lang-wipe.is-out .lw-in { opacity: 0; transform: scale(1.12); transition: opacity .25s, transform .35s; }
+.lw-ring { width: 54px; height: 54px; border-radius: 50%; border: 5px solid var(--accent); box-shadow: 0 0 40px var(--accent); animation: lw-spin 1s linear infinite; border-top-color: transparent; }
+@keyframes lw-spin { to { rotate: 360deg; } }
+.lw-k { font: 500 .78rem var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.lw-k:lang(ar), .lang-wipe.to-en .lw-k { font-family: "IBM Plex Sans Arabic", var(--font-mono); letter-spacing: 0; }
+.lw-w { font: 900 clamp(3rem, 9vw, 7rem)/1 var(--font-display); font-stretch: 120%; color: var(--text); }
+.lw-w[lang="ar"] { font-family: "IBM Plex Sans Arabic", var(--font-display); font-stretch: 100%; font-weight: 600; }
