@@ -996,7 +996,7 @@
     $('.sound-t', soundBtn).textContent = state ? 'Sound on' : 'Sound off';
   });
   /* ---------- the sound tip: two choices, and a Skip that fights back ----------
-     Skip: 1) you can't skip, 2) trust me, 3) press it 100 times, 4) at 100: kidding.
+     Skip: 1) you can't skip, 2) trust me, 3) press it 10 times, 4) at 10: kidding.
      Sound on: a fake 12 GB download that stalls at 99%, then praise.
      The tip never blocks the page: the site works while it is open. */
   const hint = $('.sound-hint');
@@ -1044,7 +1044,7 @@
       if (!reduceMotion) body.animate([{ opacity: 0, transform: 'translateY(8px)', filter: 'blur(3px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 360, easing: 'cubic-bezier(.16,1,.3,1)' });
     }
     const shake = () => { if (!reduceMotion) hint.animate([{ transform: 'none' }, { transform: 'translateX(-7px) rotate(-1deg)' }, { transform: 'translateX(7px) rotate(1deg)' }, { transform: 'translateX(-4px)' }, { transform: 'none' }], { duration: 420 }); };
-    const LINES = { 25: 'Your thumb doing okay?', 50: 'Halfway there. Still sure?', 75: 'The sound button is right there, you know.', 90: 'So close. Ten more.', 99: 'One more…' };
+    const LINES = { 3: 'Your thumb doing okay?', 5: 'Halfway there. Still sure?', 7: 'The sound button is right there, you know.', 9: 'One more…' };
     hint.addEventListener('pointerdown', () => hint.classList.add('is-engaged'));
     hint.addEventListener('focusin', () => hint.classList.add('is-engaged'));
     skipB.addEventListener('click', () => {
@@ -1055,22 +1055,22 @@
       if (skips === 1) { say('<b>Nice try.</b> This trip can\u2019t be skipped.'); shake(); skipB.textContent = 'Skip'; }
       else if (skips === 2) { say('<b>Trust me</b> on this one. It sounds so much better.'); shake(); skipB.textContent = 'Skip anyway'; }
       else if (skips === 3) {
-        say('<b>Fine.</b> You can skip if you press Skip <b>100 times</b>.');
+        say('<b>Fine.</b> You can skip if you press Skip <b>10 times</b>.');
         meter.hidden = false; hint.classList.add('is-counting');
-        skipB.textContent = 'Skip (0/100)';
+        skipB.textContent = 'Skip (0/10)';
       } else {
         const n = skips - 3;
-        fill.style.transform = `scaleX(${Math.min(n, 100) / 100})`;
-        mN.textContent = `${Math.min(n, 100)} / 100`;
-        skipB.textContent = `Skip (${Math.min(n, 100)}/100)`;
+        fill.style.transform = `scaleX(${Math.min(n, 10) / 10})`;
+        mN.textContent = `${Math.min(n, 10)} / 10`;
+        skipB.textContent = `Skip (${Math.min(n, 10)}/10)`;
         if (!reduceMotion) skipB.animate([{ transform: 'scale(.9)' }, { transform: 'none' }], { duration: 180 });
         if (LINES[n]) say(LINES[n]);
-        if (n === 60 || n === 85) { soundBtn.classList.remove('is-calling'); void soundBtn.offsetWidth; soundBtn.classList.add('is-calling'); }
-        if (n >= 100) {
+        if (n === 4 || n === 8) { soundBtn.classList.remove('is-calling'); void soundBtn.offsetWidth; soundBtn.classList.add('is-calling'); }
+        if (n >= 10) {
           busy = true;
           meter.classList.add('is-done');
           say('<b>Kidding!</b> You could skip all along. But the trip is best with sound on.');
-          sparks(skipB, 10, ['100', '!', '\u2713', '100']);
+          sparks(skipB, 10, ['10', '!', '\u2713', '10']);
           setTimeout(() => {
             busy = false;
             skipB.textContent = 'Continue without sound';

@@ -31,7 +31,7 @@
     [/^Stop (\d+) \/ (\d+)$/, (m) => `المحطة ${m[1]} / ${m[2]}`],
     [/^Seen in (.+)$/, (m) => 'تجده في ' + (AR[m[1]] || m[1])],
     [/^Welcome aboard, (.+)\.$/, (m) => `أهلًا بك على متن الرحلة، ${m[1]}.`],
-    [/^Skip \((\d+)\/100\)$/, (m) => `تخطَّ (${m[1]}/100)`],
+    [/^Skip \((\d+)\/10\)$/, (m) => `تخطَّ (${m[1]}/10)`],
     [/^Stuck at (\d+)%$/, (m) => `عالق عند ${m[1]}%`],
     [/^Bug (\d) of 3 fixed\.(.*)$/, (m) => `<b>تم إصلاح الخلل ${m[1]} من 3.</b>` + (AR[norm(m[2])] ? ' ' + AR[norm(m[2])] : '')],
     [/^(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$/, (m) => m[1] + ' ' + { Jan: 'يناير', Feb: 'فبراير', Mar: 'مارس', Apr: 'أبريل', May: 'مايو', Jun: 'يونيو', Jul: 'يوليو', Aug: 'أغسطس', Sep: 'سبتمبر', Oct: 'أكتوبر', Nov: 'نوفمبر', Dec: 'ديسمبر' }[m[2]]],
@@ -114,9 +114,27 @@
   });
   const TITLE_EN = document.title;
   const langBtn = $('.lang-btn');
+  // the big hero name: written in Arabic in the Arabic version, one piece per word so the letters stay joined
+  const heroName = $('.hero-name');
+  let heroEN = null;
+  function nameFor(l) {
+    if (!heroName) return;
+    if (heroEN === null) heroEN = { html: heroName.innerHTML, label: heroName.getAttribute('aria-label') };
+    if (l === 'ar') {
+      heroName.innerHTML = '<span class="hl" aria-hidden="true"><span class="wd"><span class="ch" style="--i:0">ياسين</span></span></span> '
+        + '<span class="hl hl-2" aria-hidden="true"><span class="wd"><span class="ch" style="--i:3">عبدالرحمن</span></span></span>';
+      heroName.setAttribute('aria-label', 'ياسين عبدالرحمن');
+      heroName.classList.add('is-ar');
+    } else {
+      heroName.innerHTML = heroEN.html;
+      if (heroEN.label) heroName.setAttribute('aria-label', heroEN.label);
+      heroName.classList.remove('is-ar');
+    }
+  }
   function setLang(l, save) {
     lang = l;
     busy = true;
+    nameFor(l);
     if (l === 'ar') {
       root.lang = 'ar'; root.dir = 'rtl';
       translate(document.body);
