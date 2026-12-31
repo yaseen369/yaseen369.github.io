@@ -393,7 +393,10 @@
     for (let k = 0; k < tops.length; k++) if (tops[k].top <= mid) i = k;
     setWorld(i);
     const t = tops[i];
-    if (t) scene.p = clamp((mid - t.top) / Math.max(t.h, 1), 0, 1);
+    // the last world can't scroll all the way past the middle of the screen,
+    // so its progress counts up to the bottom of the page instead (its drawing finishes there)
+    const maxMid = Math.max(document.documentElement.scrollHeight - vh, 0) + vh * 0.5;
+    if (t) scene.p = clamp((mid - t.top) / Math.max(Math.min(t.h, maxMid - t.top), 1), 0, 1);
     scene.v = 0;
     if (introWords.length) {
       if (!introWords[0].isConnected) introWords = $$('.w', intro);   // the language switch rebuilt the words
