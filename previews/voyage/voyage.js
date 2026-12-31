@@ -946,6 +946,7 @@
       ui(kind) {
         if (kind === 'open') tone({ f: note(76), dur: 0.15, vol: 0.05, type: 'triangle' });
         else if (kind === 'close') tone({ f: note(64), dur: 0.15, vol: 0.05, type: 'triangle' });
+        else if (kind === 'boing') { tone({ f: 180, to: 520, dur: 0.18, vol: 0.08, type: 'sine', wet: 0.1 }); tone({ f: 520, to: 160, t: 0.16, dur: 0.3, vol: 0.06, type: 'triangle', wet: 0.2 }); }
         else if (kind === 'tick') tone({ f: 2400, dur: 0.03, vol: 0.03, type: 'square', cut: 4000, wet: 0 });
         else tone({ f: note(84), dur: 0.08, vol: 0.04, type: 'sine', wet: 0.1 });
         count('ui:' + kind);
@@ -988,28 +989,198 @@
     soundBtn.setAttribute('aria-pressed', String(state));
     $('.sound-t', soundBtn).textContent = state ? 'Sound on' : 'Sound off';
   });
-  /* ---------- a friendly tip that points at the sound button ---------- */
+  /* ---------- the sound tip: two choices, and a Skip that fights back ----------
+     Skip: 1) you can't skip, 2) trust me, 3) press it 100 times, 4) at 100: kidding.
+     Sound on: a fake 12 GB download that stalls at 99%, then praise.
+     The small x and Escape always close it, so nobody is ever stuck. */
   const hint = $('.sound-hint');
   let hintSeen = false;
   try { hintSeen = localStorage.getItem('voyage-sound-hint') === '1'; } catch (e) { /* storage blocked */ }
-  function hideHint(remember) {
-    if (!hint || hint.hidden) return;
-    hint.classList.remove('is-on');
+  const remember = () => { try { localStorage.setItem('voyage-sound-hint', '1'); } catch (e) { /* storage blocked */ } };
+  function hideHint() {
+    if (!hint || hint.hidden || hint.classList.contains('is-leaving')) return;
+    hint.classList.remove('is-on'); hint.classList.add('is-leaving');
     soundBtn && soundBtn.classList.remove('is-calling');
-    setTimeout(() => { hint.hidden = true; }, 500);
-    if (remember) try { localStorage.setItem('voyage-sound-hint', '1'); } catch (e) { /* storage blocked */ }
+    setTimeout(() => { hint.hidden = true; hint.classList.remove('is-leaving'); }, 520);
+    remember();
   }
-  if (hint && soundBtn && !hintSeen) {
-    const showHint = () => {
-      if (sound.on || $('.pass-wrap:not([hidden])')) return setTimeout(showHint, 800);
-      hint.hidden = false;
-      requestAnimationFrame(() => requestAnimationFrame(() => hint.classList.add('is-on')));
-      soundBtn.classList.add('is-calling');
-    };
-    setTimeout(showHint, 1600);
-    $('.sh-x', hint).addEventListener('click', () => hideHint(true));
-    soundBtn.addEventListener('click', () => hideHint(true));
+  function sparks(from, n, words) {
+    // little sound waves and notes that burst out of a button
+    if (reduceMotion || !from) return;
+    const r = from.getBoundingClientRect();
+    const glyphs = words || ['♪', '♫', '))', '♪', '♬', ')))'];
+    for (let k = 0; k < n; k++) {
+      const s = document.createElement('span');
+      s.className = 'sh-spark';
+      s.textContent = glyphs[k % glyphs.length];
+      s.style.left = (r.left + r.width / 2) + 'px'; s.style.top = (r.top + r.height / 2) + 'px';
+      document.body.appendChild(s);
+      const a = (k / n) * Math.PI * 2 + Math.random() * 0.4, d = 60 + Math.random() * 70;
+      s.animate([
+        { transform: 'translate(-50%,-50%) scale(.4)', opacity: 1 },
+        { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d - 30}px)) scale(1.1) rotate(${(Math.random() - 0.5) * 60}deg)`, opacity: 0 },
+      ], { duration: 900 + Math.random() * 400, easing: 'cubic-bezier(.16,1,.3,1)' }).onfinish = () => s.parentNode && s.parentNode.removeChild(s);
+    }
   }
+  function toast(html) {
+    const t = document.createElement('div');
+    t.className = 'sh-toast'; t.setAttribute('role', 'status'); t.innerHTML = html;
+    document.body.appendChild(t);
+    requestAnimationFrame(() => t.classList.add('is-on'));
+    setTimeout(() => { t.classList.remove('is-on'); setTimeout(() => t.parentNode && t.parentNode.removeChild(t), 600); }, 2600);
+  }
+  if (hint && soundBtn) {
+    const text = $('.sh-t', hint), body = $('.sh-body', hint), meter = $('.sh-meter', hint), fill = $('.sh-meter-fill', hint), mN = $('.sh-meter-n', hint);
+    const onB = $('.sh-on', hint), skipB = $('.sh-skip', hint);
+    let skips = 0, busy = false;
+    // swap the words with a small slide, so every step feels like a reply
+    function say(html) {
+      text.innerHTML = html;
+      if (!reduceMotion) body.animate([{ opacity: 0, transform: 'translateY(8px)', filter: 'blur(3px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 360, easing: 'cubic-bezier(.16,1,.3,1)' });
+    }
+    const shake = () => { if (!reduceMotion) hint.animate([{ transform: 'none' }, { transform: 'translateX(-7px) rotate(-1deg)' }, { transform: 'translateX(7px) rotate(1deg)' }, { transform: 'translateX(-4px)' }, { transform: 'none' }], { duration: 420 }); };
+    const LINES = { 25: 'Your thumb doing okay?', 50: 'Halfway there. Still sure?', 75: 'The sound button is right there, you know.', 90: 'So close. Ten more.', 99: 'One more…' };
+    hint.addEventListener('pointerdown', () => hint.classList.add('is-engaged'));
+    hint.addEventListener('focusin', () => hint.classList.add('is-engaged'));
+    skipB.addEventListener('click', () => {
+      if (busy) return;
+      if (skips >= 1000) { hideHint(); return; }
+      skips++;
+      sound.ui('tick');
+      if (skips === 1) { say('<b>Nice try.</b> This trip can\u2019t be skipped.'); shake(); skipB.textContent = 'Skip'; }
+      else if (skips === 2) { say('<b>Trust me</b> on this one. It sounds so much better.'); shake(); skipB.textContent = 'Skip anyway'; }
+      else if (skips === 3) {
+        say('<b>Fine.</b> You can skip if you press Skip <b>100 times</b>.');
+        meter.hidden = false; hint.classList.add('is-counting');
+        skipB.textContent = 'Skip (0/100)';
+      } else {
+        const n = skips - 3;
+        fill.style.transform = `scaleX(${Math.min(n, 100) / 100})`;
+        mN.textContent = `${Math.min(n, 100)} / 100`;
+        skipB.textContent = `Skip (${Math.min(n, 100)}/100)`;
+        if (!reduceMotion) skipB.animate([{ transform: 'scale(.9)' }, { transform: 'none' }], { duration: 180 });
+        if (LINES[n]) say(LINES[n]);
+        if (n === 60 || n === 85) { soundBtn.classList.remove('is-calling'); void soundBtn.offsetWidth; soundBtn.classList.add('is-calling'); }
+        if (n >= 100) {
+          busy = true;
+          meter.classList.add('is-done');
+          say('<b>Kidding!</b> You could skip all along. But the trip is best with sound on.');
+          sparks(skipB, 10, ['100', '!', '\u2713', '100']);
+          setTimeout(() => {
+            busy = false;
+            skipB.textContent = 'Continue without sound';
+            skipB.classList.add('is-final');
+            skips = 1000;
+          }, 900);
+        }
+      }
+    });
+    onB.addEventListener('click', () => {
+      if (busy) return;
+      busy = true;
+      if (!sound.on) soundBtn.click();
+      // the twist: a huge download that is not real
+      meter.hidden = false; hint.classList.add('is-counting', 'is-loading');
+      fill.style.transition = 'transform 1.6s cubic-bezier(.2,.8,.2,1)';
+      say('Downloading <b>12 GB</b> of sound…');
+      skipB.disabled = true; onB.disabled = true;
+      requestAnimationFrame(() => { fill.style.transform = 'scaleX(.99)'; });
+      let pct = 0;
+      const tick = setInterval(() => { pct = Math.min(99, pct + 7 + Math.random() * 9); mN.textContent = Math.floor(pct) + '%'; }, 110);
+      setTimeout(() => { say('Stuck at 99%. Classic.'); shake(); }, 1800);
+      setTimeout(() => {
+        clearInterval(tick);
+        fill.style.transform = 'scaleX(1)'; mN.textContent = '100%';
+        say('<b>Kidding, it\u2019s instant.</b> Smart move. Your ears will thank you.');
+        hint.classList.add('is-win');
+        sparks(soundBtn, 12);
+        setTimeout(hideHint, 2600);
+      }, 3200);
+    });
+    $('.sh-x', hint).addEventListener('click', hideHint);
+    hint.addEventListener('keydown', (e) => { if (e.key === 'Escape') { hideHint(); soundBtn.focus({ preventScroll: true }); } });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && hint.classList.contains('is-on')) hideHint(); });
+    // turning sound on with the main button: no tricks, just a thank-you
+    soundBtn.addEventListener('click', () => {
+      if (busy || !sound.on) return;
+      if (hint.classList.contains('is-on')) {
+        say('<b>Great decision.</b> Welcome aboard, with sound.');
+        hint.classList.add('is-win');
+        sparks(soundBtn, 12);
+        setTimeout(hideHint, 1900);
+      } else if (!hintSeen) { sparks(soundBtn, 8); }
+    });
+    if (!hintSeen) {
+      const showHint = () => {
+        if (sound.on) return;
+        if ($('.pass-wrap:not([hidden])')) return setTimeout(showHint, 800);
+        hint.hidden = false;
+        requestAnimationFrame(() => requestAnimationFrame(() => hint.classList.add('is-on')));
+        soundBtn.classList.add('is-calling');
+      };
+      setTimeout(showHint, 1600);
+    } else {
+      // seen before: no tip, but the first sound-on still gets a thank-you
+      soundBtn.addEventListener('click', () => { if (sound.on && !toast.done) { toast.done = 1; toast('<b>Smart move.</b> Every stop sounds different.'); } });
+    }
+  }
+
+  /* ---------- little jokes around the site ----------
+     Each one happens once per visit and costs one extra press at most.
+     Contact buttons, links out and the CV are never part of a joke. */
+  const jokes = (() => {
+    let done = {};
+    try { done = JSON.parse(sessionStorage.getItem('voyage-jokes') || '{}'); } catch (e) { done = {}; }
+    const save = () => { try { sessionStorage.setItem('voyage-jokes', JSON.stringify(done)); } catch (e) { /* storage blocked */ } };
+    function bubble(el, html) {
+      const r = el.getBoundingClientRect();
+      const b = document.createElement('div');
+      b.className = 'joke'; b.setAttribute('role', 'status'); b.innerHTML = html;
+      document.body.appendChild(b);
+      const w = b.offsetWidth;
+      const x = Math.max(12, Math.min(innerWidth - w - 12, r.left + Math.min(r.width, 360) / 2 - w / 2));
+      const below = r.top < 150;
+      b.style.left = x + 'px';
+      b.style.top = (below ? r.bottom + 14 : r.top - b.offsetHeight - 14) + 'px';
+      b.style.setProperty('--ax', Math.max(18, Math.min(w - 18, r.left + Math.min(r.width, 360) / 2 - x)) + 'px');
+      b.classList.toggle('is-below', below);
+      requestAnimationFrame(() => b.classList.add('is-on'));
+      setTimeout(() => { b.classList.remove('is-on'); setTimeout(() => b.parentNode && b.parentNode.removeChild(b), 500); }, 2600);
+    }
+    function squish(el) {
+      if (reduceMotion) return;
+      el.animate([{ transform: 'none' }, { transform: 'scale(1.06, .9)' }, { transform: 'scale(.96, 1.05)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'none' }], { duration: 520, easing: 'ease-out' });
+    }
+    // block the first press on a matching element, say something, and let the next one through
+    function once(key, selector, html) {
+      document.addEventListener('click', (e) => {
+        const el = e.target.closest(selector);
+        if (!el || done[key]) return;
+        if (e.detail === 0 && e.isTrusted && !e.pointerType) return;   // keyboard presses go straight through
+        done[key] = 1; save();
+        e.preventDefault(); e.stopPropagation();
+        squish(el);
+        bubble(el, html);
+        sound.ui('boing');
+      }, true);
+    }
+    once('name', '.stop-open[aria-expanded="false"]', '<b>Not hard enough.</b> Press again, a little firmer.');
+    once('trip', '.hero-cta a[href="#recrify"]', '<b>Seatbelt first.</b> Okay, now press again.');
+    once('all', '.all-tog', '<b>All five at once?</b> Bold. Press again if you\u2019re sure.');
+    once('game', '.ship-again', '<b>Again?</b> The weekend can wait. Press once more.');
+    // Shuffle: the sample site flashes in the worst font, then recovers
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.shuffle') || done.comic) return;
+      done.comic = 1; save();
+      const s = $('.site');
+      if (!s) return;
+      s.classList.add('is-comic');
+      bubble(e.target.closest('.shuffle'), '<b>Comic Sans everywhere!</b> Kidding. That would be a crime.');
+      sound.ui('boing');
+      setTimeout(() => s.classList.remove('is-comic'), 1500);
+    }, true);
+    return { done };
+  })();
 
   document.addEventListener('voyage:sfx', (e) => sound.game(e.detail));
   routeLinks.forEach((a, i) => a.addEventListener('pointerenter', () => sound.on && sound.route(i)));
