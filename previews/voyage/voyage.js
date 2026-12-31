@@ -397,6 +397,8 @@
     // so its progress counts up to the bottom of the page instead (its drawing finishes there)
     const maxMid = Math.max(document.documentElement.scrollHeight - vh, 0) + vh * 0.5;
     if (t) scene.p = clamp((mid - t.top) / Math.max(Math.min(t.h, maxMid - t.top), 1), 0, 1);
+    // at the very bottom the last world is always finished, whatever the browser's toolbars did to the height
+    if (i === tops.length - 1 && mid >= maxMid - 6) scene.p = 1;
     scene.v = 0;
     if (introWords.length) {
       if (!introWords[0].isConnected) introWords = $$('.w', intro);   // the language switch rebuilt the words
@@ -766,6 +768,11 @@
   addEventListener('resize', () => { clearTimeout(resize.t); resize.t = setTimeout(resize, 120); });
   addEventListener('load', () => { measure(); onScroll(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); onScroll(); });
+  // anything that changes the page's height (fonts, pictures, an opened project, the language) measures again
+  if ('ResizeObserver' in window) {
+    let ro = 0;
+    new ResizeObserver(() => { cancelAnimationFrame(ro); ro = requestAnimationFrame(() => { measure(); onScroll(); }); }).observe(document.body);
+  }
   setInterval(measure, 2000);   // demos and images can change the page height
   resize();
   setWorld(Math.max(current, 0), true);
