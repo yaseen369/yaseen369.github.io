@@ -4,11 +4,11 @@
    world drawn on a canvas behind it, and the page's colours
    change as you travel from one stop to the next.
    ========================================================== */
-@property --bg { syntax: "<color>"; inherits: true; initial-value: #05060B; }
-@property --text { syntax: "<color>"; inherits: true; initial-value: #EDEFF7; }
-@property --accent { syntax: "<color>"; inherits: true; initial-value: #8FA8FF; }
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #0D0406; }
+@property --text { syntax: "<color>"; inherits: true; initial-value: #FCE9EC; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #FF4D5E; }
 :root {
-  --bg: #05060B; --text: #EDEFF7; --accent: #8FA8FF; --accent-ink: #05060B;
+  --bg: #0D0406; --text: #FCE9EC; --accent: #FF4D5E; --accent-ink: #0D0406;
   --muted: #A4A9BA; --dim: #6C7184; --surface: #0E1018; --chip: rgba(237, 239, 247, .08);
   --line: rgba(237, 239, 247, .12); --line-2: rgba(237, 239, 247, .24);
   --bad: #FF6B5E; --ok: #7CF29A; --tip-bg: #EDEFF7; --tip-fg: #05060B;
@@ -50,7 +50,8 @@ main, .contact { position: relative; z-index: 2; }
 .top { position: fixed; inset: 0 0 auto; z-index: 60; display: flex; align-items: center; gap: 20px; padding: 16px var(--gutter); transition: background-color .4s, transform .5s var(--ease), rotate 1s cubic-bezier(.6, -.3, .3, 1.3); }
 .top.is-scrolled { background: color-mix(in srgb, var(--bg) 70%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-stretch: 118%; text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; }
-.brand-ring { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--accent); box-shadow: 0 0 14px var(--accent); }
+.brand-ring { width: 24px; height: 24px; flex: none; display: grid; place-items: center; border-radius: 7px; background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 16px color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); }
+.brand-ring svg { width: 15px; height: 15px; display: block; filter: drop-shadow(0 0 4px var(--accent)); }
 .top-nav { display: flex; gap: 2px; margin: 0 auto; }
 .top-nav a { padding: 8px 14px; border-radius: 999px; text-decoration: none; color: var(--muted); font-weight: 600; font-size: .92rem; transition: color .2s, background-color .2s; }
 .top-nav a:hover { color: var(--text); background: var(--chip); }
@@ -213,12 +214,12 @@ main, .contact { position: relative; z-index: 2; }
 .pass-wrap.is-board .pass { animation: pass-out .9s var(--ease) forwards; }
 @keyframes pass-out { to { opacity: 0; transform: translateY(-80vh) rotate(8deg) scale(.8); } }
 .pass-main { padding: 28px 30px 24px; }
-.pass-k { font: 500 .72rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: #6B5BFF; }
+.pass-k { font: 500 .72rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: #D92B3C; }
 .pass-title { margin-top: 8px; font-weight: 900; font-stretch: 122%; font-size: clamp(1.6rem, 3.6vw, 2.4rem); line-height: 1; letter-spacing: -0.03em; }
 .pass-field { display: grid; gap: 6px; margin-top: 20px; }
 .pass-field span { font: 500 .7rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: #6E6F78; }
 .pass-name { font: 700 1.2rem var(--font-body); font-stretch: 110%; padding: 10px 14px; border-radius: 12px; border: 1.5px solid #CFCBC0; background: #FFFDF8; color: #0B0C10; outline: none; }
-.pass-name:focus { border-color: #6B5BFF; }
+.pass-name:focus { border-color: #D92B3C; }
 .pass-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 16px; margin-top: 18px; padding-top: 16px; border-top: 1.5px dashed #CFCBC0; }
 .pass-grid dt { font: 500 .64rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: #6E6F78; }
 .pass-grid dd { font-weight: 800; font-stretch: 112%; font-size: 1rem; }
@@ -570,7 +571,7 @@ html[lang="ar"] .quick :is(.q-role, .q-h) { font-family: "IBM Plex Sans Arabic",
 .loader { position: fixed; inset: 0 0 auto; z-index: 95; height: 3px; pointer-events: none; opacity: 0; transition: opacity .5s; }
 .loader.is-on { opacity: 1; }
 .loader.is-done { opacity: 0; }
-.loader-fill { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #8FA8FF, #FF8A3D); box-shadow: 0 0 12px #8FA8FF; transition: width .8s cubic-bezier(.2, .8, .2, 1); }
+.loader-fill { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #FF4D5E, #FF8A3D); box-shadow: 0 0 12px #FF4D5E; transition: width .8s cubic-bezier(.2, .8, .2, 1); }
 .loader.is-back .loader-fill { transition: width .5s cubic-bezier(.6, 0, .4, 1); background: linear-gradient(90deg, #FF5D73, #FF8A3D); }
 .loader-t { position: absolute; top: 8px; right: 14px; padding: 3px 10px; border-radius: 999px; background: rgba(5, 6, 11, .75); color: #EDEFF7; font: 500 .7rem var(--font-mono); letter-spacing: .06em; white-space: nowrap; }
 html[lang="ar"] .loader-t { right: auto; left: 14px; }
