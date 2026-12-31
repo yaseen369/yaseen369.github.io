@@ -270,6 +270,7 @@ window.VOYAGE_AR = {
 "Gold": "ذهبي",
 "Black": "أسود",
 "Deploy progress": "تقدم النشر",
+"Sample website preview": "معاينة الموقع النموذجي",
 "Your name": "اسمك",
 "Screenshot": "لقطة شاشة",
 "Open the Recrify project": "افتح مشروع Recrify",

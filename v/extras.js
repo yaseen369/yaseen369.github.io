@@ -34,6 +34,7 @@
     [/^Skip \((\d+)\/100\)$/, (m) => `تخطَّ (${m[1]}/100)`],
     [/^Stuck at (\d+)%$/, (m) => `عالق عند ${m[1]}%`],
     [/^Bug (\d) of 3 fixed\.(.*)$/, (m) => `<b>تم إصلاح الخلل ${m[1]} من 3.</b>` + (AR[norm(m[2])] ? ' ' + AR[norm(m[2])] : '')],
+    [/^(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$/, (m) => m[1] + ' ' + { Jan: 'يناير', Feb: 'فبراير', Mar: 'مارس', Apr: 'أبريل', May: 'مايو', Jun: 'يونيو', Jul: 'يوليو', Aug: 'أغسطس', Sep: 'سبتمبر', Oct: 'أكتوبر', Nov: 'نوفمبر', Dec: 'ديسمبر' }[m[2]]],
     [/^I used$/, () => 'استخدمت'], [/^is in$/, () => 'موجودة في'], [/^and$/, () => 'و'],
   ];
   const lookup = (t) => {
@@ -58,7 +59,7 @@
     n.nodeValue = lead + v.replace(/<[^>]+>/g, '') + tail;
   }
   function trAttrs(el) {
-    for (const a of ['aria-label', 'placeholder']) {
+    for (const a of ['aria-label', 'placeholder', 'title']) {
       const v0 = el.getAttribute(a);
       if (!v0 || !/[A-Za-z]/.test(v0)) continue;
       const v = lookup(norm(v0));
@@ -69,6 +70,7 @@
   }
   function translate(node) {
     if (node.nodeType === 3) { if (!node.parentElement || !node.parentElement.closest(SKIP)) trNode(node); return; }
+    if (node.nodeType === 1 && node.matches('input') && !node.closest('.site')) trAttrs(node);
     if (node.nodeType !== 1 || node.matches(SKIP) || node.closest(SKIP)) return;
     trAttrs(node);
     // the intro lights up word by word, so its Arabic gets the same word spans

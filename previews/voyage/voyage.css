@@ -631,3 +631,4 @@ html[lang="ar"] :is(.hero-name, .stop-name) { font-family: "Archivo", "Segoe UI"
 @media (max-width: 560px) { .pass { grid-template-columns: minmax(0, 1fr); } }
 .play .ctl input[type="text"] { width: 100%; min-width: 0; }
 .play-grid > * { min-width: 0; }
+html[lang="ar"] :is(.pass-k, .pass-field span, .pass-grid dt, .pass-skip, .pass-stub-t, .q-role, .q-h, .q-date, .label-n, .label-t) { font-family: "IBM Plex Sans Arabic", var(--font-mono); letter-spacing: 0; }
