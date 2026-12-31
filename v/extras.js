@@ -42,7 +42,7 @@
     for (const [re, fn] of PATTERNS) { const m = t.match(re); if (m) return fn(m); }
     return null;
   };
-  const SKIP = 'script, style, svg, canvas, textarea, input, .demo, .site, .hero-name, .stop-name, .pass-code, .tags, .skill, .used-names, .lang-btn, kbd';
+  const SKIP = 'script, style, svg, canvas, textarea, input, .ic-bar, .demo, .site, .hero-name, .stop-name, .pass-code, .tags, .skill, .used-names, .lang-btn, kbd';
   const SIMPLE = new Set(['B', 'STRONG', 'I', 'EM', 'BR']);
   const textOrig = new Map();   // text node -> English text
   const htmlOrig = new Map();   // element -> English inner HTML
