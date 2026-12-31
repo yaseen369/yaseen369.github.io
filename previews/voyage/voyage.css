@@ -489,3 +489,12 @@ main, .contact { transition: opacity .9s, filter .9s, transform 1s var(--ease); 
 .site.is-comic, .site.is-comic * { font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive !important; }
 .site.is-comic { animation: comic .5s ease-in-out 2; }
 @keyframes comic { 25% { transform: rotate(-1.5deg); } 75% { transform: rotate(1.5deg); } }
+
+/* neon joke on the playground sample site */
+.site.is-neon { --pc: #FF2BD6 !important; filter: hue-rotate(0deg) saturate(1.6); box-shadow: 0 0 0 3px #FF2BD6, 0 0 60px -6px #FF2BD6; transition: box-shadow .3s; }
+.site.is-neon * { color: #FF2BD6 !important; }
+
+/* the stop list only catches the pointer on its dots (and on its labels once open),
+   so it never covers buttons beside it */
+.route, .route::before, .route a { pointer-events: none; }
+.route .r-n, .route a.is-on, .route:hover a, .route:focus-within a { pointer-events: auto; }

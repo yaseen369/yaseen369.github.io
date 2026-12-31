@@ -994,9 +994,8 @@
      Sound on: a fake 12 GB download that stalls at 99%, then praise.
      The tip never blocks the page: the site works while it is open. */
   const hint = $('.sound-hint');
-  let hintSeen = false;
-  try { hintSeen = localStorage.getItem('voyage-sound-hint') === '1'; } catch (e) { /* storage blocked */ }
-  const remember = () => { try { localStorage.setItem('voyage-sound-hint', '1'); } catch (e) { /* storage blocked */ } };
+  const hintSeen = false; // the tip shows on every page load, by design
+  const remember = () => {};
   function hideHint() {
     if (!hint || hint.hidden || hint.classList.contains('is-leaving')) return;
     hint.classList.remove('is-on'); hint.classList.add('is-leaving');
@@ -1176,6 +1175,113 @@
       sound.ui('boing');
       setTimeout(() => s.classList.remove('is-comic'), 1500);
     }, true);
+    // ---- more jokes, each once per visit; none blocks reading, contact or the CV ----
+    const at = (x, y) => ({ getBoundingClientRect: () => ({ left: x, right: x, top: y, bottom: y, width: 0, height: 0 }) });
+    const center = () => at(innerWidth / 2, innerHeight * 0.42);
+    const first = (key) => { if (done[key]) return false; done[key] = 1; save(); return true; };
+    const say2 = (el, html, s) => { bubble(el, html); if (s !== false) sound.ui(s || 'boing'); };
+    const pageReady = () => !$('.pass-wrap:not([hidden])');
+
+    // presses that cost one extra press
+    once('route', '.route a', '<b>Skipping ahead?</b> The scenic route was nicer. Press again.');
+    once('closep', '.stop-close', '<b>Leaving already?</b> That took me weeks. Press again to close.');
+    once('skill', '.skill', '<b>Picky!</b> Press again and I\u2019ll show you where I used it.');
+    once('deploy', '.ship-btn', '<b>Did you run the tests?</b> No? Classic. Press again.');
+
+    // the hire button is shy the first time a mouse comes close
+    const hire = $('.hero-cta a[href="#contact"]');
+    if (hire && matchMedia('(hover: hover)').matches) {
+      hire.addEventListener('pointerenter', () => {
+        if (!first('shy') || reduceMotion) return;
+        hire.animate([{ transform: 'none' }, { transform: 'translate(70px, -10px) rotate(4deg)' }, { transform: 'translate(70px, -10px) rotate(4deg)' }, { transform: 'none' }], { duration: 1300, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+        say2(hire, '<b>Whoa, not so fast.</b> Buy me dinner first. Okay, it stays now.');
+      });
+    }
+
+    // services: the first card you point at gets jealous of the others
+    $$('.svc').forEach((card) => card.addEventListener('pointerenter', () => {
+      if (!pageReady() || !first('svc')) return;
+      squish(card);
+      say2(card, '<b>Good choice.</b> The other five are now jealous.', 'tick');
+    }));
+
+    // playground: first name typed, first colour, corners all the way
+    const biz = $('.biz');
+    if (biz) biz.addEventListener('input', () => { if (biz.value.length > 2 && first('biz')) say2(biz, '<b>Great name.</b> I\u2019d have gone with \u201CYaseen\u2019s\u201D, but okay.', 'tick'); });
+    $$('.sw').forEach((b) => b.addEventListener('click', () => {
+      if (!first('swatch')) return;
+      const s = $('.site');
+      if (s) { s.classList.add('is-neon'); setTimeout(() => s.classList.remove('is-neon'), 1100); }
+      say2(b, '<b>Neon pink for everyone!</b> No? Fine, here\u2019s yours.');
+    }));
+    const radius = $('.radius');
+    if (radius) radius.addEventListener('input', () => {
+      const v = +radius.value;
+      if (v >= +radius.max && first('round')) say2(radius, '<b>Very round.</b> A website shaped like a pill. Bold.', 'tick');
+      if (v <= +radius.min && first('square')) say2(radius, '<b>Sharp corners.</b> Careful, someone could get hurt.', 'tick');
+    });
+
+    // contact: a little push, never in the way
+    const cl = $('.contact-links');
+    if (cl) cl.addEventListener('pointerenter', () => { if (first('contact')) say2(cl, '<b>Go on, press it.</b> I reply fast, I promise.', 'tick'); });
+
+    // speed reader: reaching the end very fast
+    const t0 = performance.now();
+    const contact = $('#contact');
+    if (contact && 'IntersectionObserver' in window) {
+      new IntersectionObserver((en, ob) => {
+        if (!en[0].isIntersecting) return;
+        ob.disconnect();
+        if (performance.now() - t0 < 25000 && pageReady() && first('speed')) say2($('.contact-h') || contact, '<b>Speed reader!</b> The projects were up there, you know. Five of them.');
+      }, { threshold: 0.35 }).observe(contact);
+    }
+
+    // idle: nothing happens for 40 seconds
+    let idleT;
+    const idle = () => { clearTimeout(idleT); if (done.idle) return; idleT = setTimeout(() => { if (!document.hidden && pageReady() && first('idle')) say2(center(), '<b>Still there?</b> The 3D worlds are getting lonely. Scroll a little.'); }, 40000); };
+    ['pointermove', 'scroll', 'keydown', 'touchstart'].forEach((ev) => addEventListener(ev, idle, { passive: true }));
+    idle();
+
+    // clicking like crazy anywhere
+    let clicks = [];
+    addEventListener('pointerdown', (e) => {
+      if (done.spam) return;
+      const now = performance.now();
+      clicks = clicks.filter((t) => now - t < 1400); clicks.push(now);
+      if (clicks.length >= 7 && !e.target.closest('.ship, .sound-wrap') && first('spam')) say2(at(e.clientX, e.clientY), '<b>Easy there.</b> Save that energy for the deploy game further down.');
+    }, { passive: true });
+
+    // shaking the mouse
+    let lastX = 0, dir = 0, flips = [];
+    addEventListener('pointermove', (e) => {
+      if (done.shake || e.pointerType !== 'mouse') return;
+      const d = Math.sign(e.clientX - lastX); lastX = e.clientX;
+      if (d && d !== dir) { dir = d; const now = performance.now(); flips = flips.filter((t) => now - t < 1200); flips.push(now); }
+      if (flips.length >= 8 && pageReady() && first('shake')) say2(at(e.clientX, e.clientY), '<b>Calm down.</b> Nothing here is going to run away. Except one button.');
+    }, { passive: true });
+
+    // copying text, right-clicking, leaving the tab
+    addEventListener('copy', () => { if (first('copy')) say2(center(), '<b>Copying my homework?</b> Just hire me, it\u2019s faster.'); });
+    addEventListener('contextmenu', (e) => { if (first('ctx')) say2(at(e.clientX, e.clientY), '<b>Looking for the source?</b> Every line is handmade, no peeking.', 'tick'); });
+    const title = document.title;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { document.title = 'Come back, the trip isn\u2019t over'; return; }
+      document.title = title;
+      if (pageReady() && first('back')) say2(center(), '<b>Welcome back.</b> I didn\u2019t touch anything. Probably.');
+    });
+
+    // scrolling back to the top after reaching the end
+    let reachedEnd = false;
+    addEventListener('scroll', () => {
+      const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+      if (y > max - 40) reachedEnd = true;
+      else if (reachedEnd && y < 300 && first('again')) say2(center(), '<b>Round two?</b> I knew you\u2019d be back.', 'tick');
+    }, { passive: true });
+
+    // losing the game
+    document.addEventListener('voyage:sfx', (e) => {
+      if (e.detail && e.detail.name === 'ship-lose' && first('lost')) setTimeout(() => say2($('.ship-board') || center(), '<b>Don\u2019t worry.</b> Real deploys fail on Fridays too. Mostly mine.'), 900);
+    });
     return { done };
   })();
 
