@@ -8,6 +8,10 @@
    ========================================================== */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 
 const V = window.VOYAGE;
 const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
@@ -88,9 +92,10 @@ function start() {
   const N = sections.length;
   const POS = sections.map((_, i) => new THREE.Vector3(Math.sin(i * 1.7) * 16, Math.cos(i * 1.15) * 7, -i * 95));
   const W = [];
+  const c3 = (x) => x.clone();
   const BUILD = {
     top: gate, recrify: papers, arhkaka: dice, hiringtracker: globe, cleancut: wave, perf: city,
-    services: monoliths, process: orbits, experience: constellation, game: swarm, contact: arrival,
+    play: workshop, services: monoliths, process: orbits, experience: constellation, game: swarm, contact: arrival,
   };
   sections.forEach((el, i) => {
     const d = el.dataset;
@@ -100,7 +105,12 @@ function start() {
     scene.add(group);
     const make = BUILD[el.id] || gate;
     const api = make(group, col, i) || {};
-    W.push({ el, col, group, update: api.update || (() => {}), i });
+    const neb = new THREE.Group();
+    [[c3(col.ac), 34, 0.22, -14, -6, -26], [c3(col.fg), 26, 0.07, 16, 8, -30], [c3(col.ac), 22, 0.12, -6, 10, -20]].forEach(([cc, s2, o, x, y, z]) => {
+      const sp = glow(cc, s2, o, new THREE.Vector3(x, y, z)); sp.material.fog = false; neb.add(sp);
+    });
+    group.add(neb);
+    W.push({ el, col, group, update: api.update || (() => {}), i, intro: 0, pulse: 0, neb });
   });
 
   // dust along the whole route, so you feel the speed between worlds
@@ -119,6 +129,17 @@ function start() {
   dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
   const dustMat = pointsMat(0xffffff, 0.16, 0.55);
   scene.add(new THREE.Points(dustGeo, dustMat));
+
+  const skyN = mobile ? 1200 : 2600;
+  const skyP = new Float32Array(skyN * 3);
+  for (let k = 0; k < skyN; k++) {
+    const u = rnd() * 2 - 1, a = rnd() * TAU, r = Math.sqrt(1 - u * u);
+    skyP[k * 3] = Math.cos(a) * r * 180; skyP[k * 3 + 1] = u * 180; skyP[k * 3 + 2] = Math.sin(a) * r * 180;
+  }
+  const skyG = new THREE.BufferGeometry(); skyG.setAttribute('position', new THREE.BufferAttribute(skyP, 3));
+  const skyM = pointsMat(0xffffff, 0.9, 0.7); skyM.fog = false;
+  const sky = new THREE.Points(skyG, skyM); sky.frustumCulled = false;
+  scene.add(sky);
 
   // speed lines that streak past during a jump (they live with the camera)
   const lineN = mobile ? 90 : 180;
@@ -428,6 +449,66 @@ function start() {
     };
   }
 
+  // 6b Workshop: a website being built in 3D, following the playground's choices
+  function workshop(g, c) {
+    const accent = new THREE.MeshStandardMaterial({ color: new THREE.Color('#E8452C'), emissive: new THREE.Color('#E8452C'), emissiveIntensity: 0.35, roughness: 0.35 });
+    const paper = new THREE.MeshStandardMaterial({ color: new THREE.Color('#FFFFFF'), roughness: 0.6 });
+    const card = new THREE.MeshStandardMaterial({ color: new THREE.Color('#F5F3F0'), roughness: 0.6 });
+    const ink = new THREE.MeshStandardMaterial({ color: new THREE.Color('#151515'), roughness: 0.5 });
+    const site = new THREE.Group(); g.add(site);
+    const frame = new THREE.Mesh(new RoundedBoxGeometry(11, 7.2, 0.3, 4, 0.35), paper); site.add(frame);
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(11, 0.55, 0.32), ink); bar.position.set(0, 3.32, 0.01); site.add(bar);
+    [-5, -4.5, -4].forEach((x) => { const d = new THREE.Mesh(new THREE.CircleGeometry(0.12, 16), new THREE.MeshBasicMaterial({ color: 0x777777 })); d.position.set(x, 3.32, 0.18); site.add(d); });
+    // parts of the sample page, each with a place for both layouts
+    const parts = [];
+    const add = (mesh, split, center) => { site.add(mesh); parts.push({ mesh, split: new THREE.Vector3(...split), center: new THREE.Vector3(...center), off: new THREE.Vector3(rr(-6, 6), rr(-4, 4), rr(2, 9)), spin: rr(-3, 3) }); return mesh; };
+    add(new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.7, 0.2), ink), [-2.6, 1.6, 0.25], [0, 0.3, 0.25]);            // headline
+    add(new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.22, 0.15), ink), [-3, 0.8, 0.25], [0, -0.45, 0.25]);           // line
+    add(new THREE.Mesh(new RoundedBoxGeometry(1.6, 0.55, 0.25, 3, 0.2), accent), [-3.6, -0.1, 0.3], [0, -1.15, 0.3]);  // button
+    const art = add(new THREE.Group(), [2.4, 0.9, 0.25], [0, 2.0, 0.25]);
+    const artBg = new THREE.Mesh(new RoundedBoxGeometry(4.2, 3.2, 0.2, 3, 0.3), card); art.add(artBg);
+    const blobs = [[-0.5, 0.2, 0.9], [1.1, 0.7, 0.5], [0.8, -0.9, 0.65]].map(([x, y, r]) => { const b = new THREE.Mesh(new THREE.SphereGeometry(r, 28, 18), accent); b.position.set(x, y, 0.4); art.add(b); return b; });
+    for (let k = 0; k < 3; k++) add(new THREE.Mesh(new RoundedBoxGeometry(3.2, 1.4, 0.2, 3, 0.25), card), [-3.6 + k * 3.6, -2.4, 0.25], [-3.6 + k * 3.6, -2.6, 0.25]);
+    g.add(glow(c.ac, 16, 0.25, new THREE.Vector3(0, 0, -3)));
+    // floating tools around it
+    const tools = [];
+    for (let k = 0; k < 10; k++) {
+      const m = new THREE.Mesh(k % 3 === 0 ? new THREE.TorusGeometry(0.35, 0.09, 8, 24) : k % 3 === 1 ? new THREE.OctahedronGeometry(0.35) : new THREE.BoxGeometry(0.5, 0.5, 0.5), k % 2 ? accent : paper);
+      g.add(m); tools.push({ m, a: rnd() * TAU, r: rr(7.5, 9.5), y: rr(-3.5, 3.5), sp: rr(0.15, 0.35) });
+    }
+    let layout = 'split', target = new THREE.Color('#E8452C'), boom = 0, flip = 1, bg = new THREE.Color('#FFFFFF').multiplyScalar(0.72), cardC = new THREE.Color('#F5F3F0').multiplyScalar(0.72);
+    const MOOD = { fresh: ['#FFFFFF', '#F5F3F0'], warm: ['#FFF4E6', '#FBE6CF'], luxe: ['#1B1B20', '#2A2A31'], play: ['#F2F0FF', '#FFFFFF'] };
+    document.addEventListener('voyage:play', (e) => {
+      const d = e.detail;
+      if (d.color) target.set(d.color);
+      if (d.layout) layout = d.layout;
+      if (d.mood && MOOD[d.mood]) { bg.set(MOOD[d.mood][0]).multiplyScalar(0.72); cardC.set(MOOD[d.mood][1]).multiplyScalar(0.72); }
+      if (d.what === 'shuffle' || d.what === 'mood' || d.what === 'layout') boom = 1;
+      if (d.what === 'rtl') flip = -flip;
+    });
+    const P = new THREE.Vector3();
+    return {
+      update(t, p, dt) {
+        accent.color.lerp(target, 0.08); accent.emissive.lerp(target, 0.08);
+        paper.color.lerp(bg, 0.08); card.color.lerp(cardC, 0.08);
+        boom = Math.max(0, boom - dt * 0.9);
+        const build = smooth(0.0, 0.45, p);        // the page assembles as you arrive
+        const burst = Math.sin(boom * Math.PI);    // pieces fly out and come back on a change
+        parts.forEach((q, k) => {
+          P.copy(layout === 'center' ? q.center : q.split);
+          P.x *= flip;
+          P.addScaledVector(q.off, (1 - build) + burst * 0.6);
+          q.mesh.position.lerp(P, 0.12);
+          q.mesh.rotation.z = q.spin * ((1 - build) + burst * 0.5);
+        });
+        blobs.forEach((b, k) => { b.position.y += Math.sin(t * 1.4 + k) * 0.003; });
+        site.rotation.y = Math.sin(t * 0.25) * 0.18 + (p - 0.5) * 0.5;
+        site.rotation.x = -0.08 + Math.sin(t * 0.3) * 0.04;
+        tools.forEach((o) => { const a = o.a + t * o.sp; o.m.position.set(Math.cos(a) * o.r, o.y + Math.sin(t + o.a) * 0.4, Math.sin(a) * o.r * 0.5 - 1); o.m.rotation.set(t * 0.7, t * 0.5, 0); });
+      },
+    };
+  }
+
   // 6 Services: four standing stones, one per service, that turn to face you
   function monoliths(g, c) {
     const items = [...document.querySelectorAll('#services .svc')].map((li) => ({ n: li.querySelector('.svc-n')?.textContent || '', h: li.querySelector('h3')?.textContent || '' }));
@@ -599,6 +680,7 @@ function start() {
 
   /* ---------- frame loop ---------- */
   let cPos = Math.max(V.current, 0), cVel = 0, warp = 0, last = performance.now();
+  let fly = null;
   let fov = 48, mx = 0, my = 0, tmx = 0, tmy = 0;
   const camPos = new THREE.Vector3(), look = new THREE.Vector3(), ahead = new THREE.Vector3(), tmp = new THREE.Vector3();
   const bgA = new THREE.Color(), bgB = new THREE.Color(), acNow = new THREE.Color();
@@ -606,11 +688,20 @@ function start() {
   function resize() {
     W_ = innerWidth; H_ = innerHeight;
     renderer.setSize(W_, H_, false);
+    if (composer) { composer.setSize(W_, H_); composer.setPixelRatio(renderer.getPixelRatio()); }
     camera.aspect = W_ / H_;
     // On wide screens the world sits to the right of the text.
     if (W_ >= 861) camera.setViewOffset(W_, H_, -W_ * 0.2, 0, W_, H_);
     else camera.setViewOffset(W_, H_, 0, -H_ * 0.12, W_, H_);   // phones: a little lower, under the title
     camera.updateProjectionMatrix();
+  }
+  let composer = null, bloom = null;
+  if (!mobile) {
+    composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.6, 0.5, 0.8);
+    composer.addPass(bloom);
+    composer.addPass(new OutputPass());
   }
   resize();
   addEventListener('resize', resize);
@@ -626,9 +717,19 @@ function start() {
     // hold near a world while reading, jump in the last part of its section
     const target = i + smooth(0.8, 1, p);
     // a critically damped spring, so a jump starts fast and lands softly
-    const k = 9;
-    const acc = k * k * (target - cPos) - 2 * k * cVel;
-    cVel += acc * dt; cPos += cVel * dt;
+    if (fly) {
+      // flying home: an eased path back through every world
+      const u = clamp((now - fly.t0) / fly.ms, 0, 1);
+      const e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      const prev = cPos;
+      cPos = fly.from * (1 - e);
+      cVel = (cPos - prev) / Math.max(dt, 1e-3);
+      if (u >= 1) fly = null;
+    } else {
+      const k = 9;
+      const acc = k * k * (target - cPos) - 2 * k * cVel;
+      cVel += acc * dt; cPos += cVel * dt;
+    }
     cPos = clamp(cPos, 0, N - 1);
     const speed = Math.abs(cVel);
     warp = lerp(warp, clamp(speed * 1.1, 0, 1), 0.15);
@@ -666,7 +767,17 @@ function start() {
     W.forEach((w) => {
       const on = Math.abs(w.i - cPos) < 1.35;
       w.group.visible = on;
-      if (on) w.update(t, w.i === i ? p : (w.i < i ? 1 : 0), dt);
+      const here = Math.abs(w.i - cPos) < 0.5;
+      w.intro = here ? Math.min(1, w.intro + dt * 0.8) : Math.max(0, w.intro - dt * 1.5);
+      w.pulse = Math.max(0, w.pulse - dt * 0.9);
+      if (on) {
+        const e = 1 - Math.pow(1 - w.intro, 3);
+        const s = (0.55 + 0.45 * e) * (1 + Math.sin(w.pulse * Math.PI) * 0.22);
+        w.group.scale.setScalar(s * (w.base || 1));
+        w.group.rotation.z = (1 - e) * 0.5;
+        w.neb.children.forEach((n, k) => { n.material.opacity = (k ? 0.08 : 0.2) * (0.4 + 0.6 * e) + w.pulse * 0.25; n.position.x += Math.sin(t * 0.2 + k) * 0.01; });
+        w.update(t, w.i === i ? p : (w.i < i ? 1 : 0), dt);
+      }
     });
 
     // speed lines
@@ -681,14 +792,18 @@ function start() {
       });
       lgeo.attributes.position.needsUpdate = true;
     }
-    renderer.render(scene, camera);
+    sky.position.copy(camera.position);
+    if (composer) { bloom.strength = 0.55 + warp * 0.8; composer.render(); } else renderer.render(scene, camera);
 
     // if this device is too slow, fall back to the flat version
     frames++;
-    if (frames > 30 && frames < 240 && dt > 0.045) slow++;
-    if (frames === 240 && slow > 150) { renderer.setPixelRatio(1); }
+    if (frames > 20 && frames < 110 && dt > 0.045) slow++;
+    if (frames === 110 && slow > 60) { renderer.setPixelRatio(1); composer = null; }
   }
 
+  W.forEach((w) => { w.base = w.group.scale.x; });
+  V.onOpen = (i, open) => { const w = W[i]; if (!w) return; w.pulse = open ? 1 : 0.5; warp = Math.max(warp, open ? 0.7 : 0.3); };
+  V.flyHome = (ms) => { fly = { t0: performance.now(), ms, from: cPos }; };
   V.take();
   requestAnimationFrame(frame);
   window.__voyage3d = { get cPos() { return cPos; }, get warp() { return warp; }, renderer };
