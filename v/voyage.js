@@ -394,6 +394,7 @@
     if (t) scene.p = clamp((mid - t.top) / Math.max(t.h, 1), 0, 1);
     scene.v = 0;
     if (introWords.length) {
+      if (!introWords[0].isConnected) introWords = $$('.w', intro);   // the language switch rebuilt the words
       const r = intro.getBoundingClientRect();
       const p = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.35), 0, 1);
       const n = Math.round(p * introWords.length);
@@ -1180,7 +1181,7 @@
     const center = () => at(innerWidth / 2, innerHeight * 0.42);
     const first = (key) => { if (done[key]) return false; done[key] = 1; save(); return true; };
     const say2 = (el, html, s) => { bubble(el, html); if (s !== false) sound.ui(s || 'boing'); };
-    const pageReady = () => !$('.pass-wrap:not([hidden])');
+    const pageReady = () => !$('.pass-wrap:not([hidden])') && !document.documentElement.classList.contains('quick-on');
 
     // presses that cost one extra press
     once('route', '.route a', '<b>Skipping ahead?</b> The scenic route was nicer. Press again.');
@@ -1286,6 +1287,7 @@
   })();
 
   document.addEventListener('voyage:sfx', (e) => sound.game(e.detail));
+  document.addEventListener('voyage:ui', (e) => { if (sound.on) sound.ui(e.detail); });
   routeLinks.forEach((a, i) => a.addEventListener('pointerenter', () => sound.on && sound.route(i)));
   $$('.skill').forEach((b, i) => b.addEventListener('pointerenter', () => sound.on && sound.skill(i)));
   document.addEventListener('click', (e) => {

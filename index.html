@@ -4,19 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yaseen Abdelrhman, Software Engineer</title>
-<meta name="description" content="Yaseen Abdelrhman, software engineer in Cairo, Egypt. Websites, apps, backends and AI, with live demos you can try in the browser.">
+<meta name="description" content="Yaseen Abdelrhman, software engineer in Cairo, Egypt, open to backend and AI roles. Projects with live demos you can try in the browser.">
 <meta property="og:title" content="Yaseen Abdelrhman, Software Engineer">
-<meta property="og:description" content="You bring the idea. I build the software around it. A 3D trip through my projects, with live demos.">
+<meta property="og:description" content="Software engineer open to backend and AI roles. A 3D trip through my projects, with live demos.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yaseen369.github.io/">
+<meta property="og:site_name" content="Yaseen Abdelrhman">
+<meta property="og:image" content="https://yaseen369.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yaseen Abdelrhman, software engineer in Cairo, Egypt">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yaseen Abdelrhman, Software Engineer">
+<meta name="twitter:description" content="Software engineer open to backend and AI roles. A 3D trip through my projects, with live demos.">
+<meta name="twitter:image" content="https://yaseen369.github.io/assets/og-image.png">
 <link rel="canonical" href="https://yaseen369.github.io/">
 <meta name="theme-color" content="#05060B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060B'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%238FA8FF' stroke-width='5'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="v/base.css?v=202612310352">
-<link rel="stylesheet" href="v/voyage.css?v=202612310352">
+<link rel="stylesheet" href="v/base.css?v=202612310432">
+<link rel="stylesheet" href="v/voyage.css?v=202612310432">
 <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 <body>
@@ -30,6 +39,8 @@
     <a href="#recrify">Work</a><a href="#services">Services</a><a href="#experience">Logbook</a><a href="#contact">Contact</a>
   </nav>
   <div class="top-end">
+    <button type="button" class="quick-open quick-top">Quick view</button>
+    <button type="button" class="lang-btn" aria-label="العربية" lang="ar"><span class="lang-t">ع</span></button>
     <span class="sound-wrap">
     <button type="button" class="sound" aria-pressed="false" aria-describedby="sound-hint"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-t">Sound off</span></button>
     <span class="sound-hint" id="sound-hint" role="group" aria-label="Sound for this trip" hidden>
@@ -57,12 +68,13 @@
     <div class="hero-in">
       <p class="label"><span class="label-n">Departure</span> <span class="label-t">Software engineer · Cairo, Egypt</span></p>
       <h1 class="hero-name" id="hero-h"><span class="hl">Yaseen</span> <span class="hl hl-2">Abdelrhman</span></h1>
-      <p class="hero-say">You bring the idea. I build the software around it, from the screen people tap to the server they never see. <span class="welcome" aria-live="polite"></span></p>
+      <p class="hero-say">Give me a hard problem and a good team. I’ll build the software around it, from the screen people tap to the server they never see. <span class="welcome" aria-live="polite"></span></p>
       <p class="hero-lede">I build backend and AI-powered web apps, from LLM resume screening to speech-to-text video tools.</p>
       <div class="hero-cta">
         <a class="pill pill-solid" href="#recrify">Start the trip <span aria-hidden="true">&darr;</span></a>
-        <a class="pill pill-line" href="#contact">Hire me for a project</a>
+        <a class="pill pill-line" href="#contact">Hire me</a>
       </div>
+      <p class="quick-hint"><button type="button" class="quick-open">In a hurry? See everything on one page</button></p>
       <dl class="hero-meta">
         <div><dt>Based in</dt><dd>Cairo, Egypt</dd></div>
         <div><dt>Stops</dt><dd>5 live projects</dd></div>
@@ -387,7 +399,7 @@
 
   <section class="services world" id="services" data-scene="grid" data-bg="#120B22" data-fg="#EEE8FB" data-ac="#B595FF" data-label="Services" aria-labelledby="svc-h">
     <div class="sec-in">
-      <p class="label"><span class="label-n">Services</span> <span class="label-t">What I can build for you</span></p>
+      <p class="label"><span class="label-n">Services</span> <span class="label-t">What I can build for your team</span></p>
       <h2 id="svc-h" class="sec-h">Any software you need, from the first sketch to launch day.</h2>
       <ol class="svc-list">
       <li class="svc">
@@ -415,7 +427,8 @@
         <div><h3>Testing, tools and IT support</h3><p>Load and stability tests, internal tools, reports and dashboards, and the IT support that keeps a team working.</p><p class="svc-proof">Seen in Web App Performance Tester, Hakeem Engineering</p></div>
       </li>
       </ol>
-      <p class="sec-cta"><a class="pill pill-solid" href="#contact">Start a project with me</a></p>
+      <button type="button" class="bug" data-bug="1" aria-label="A hidden bug"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14" rx="5" ry="6.2"/><circle cx="12" cy="6.6" r="2.6"/><path d="M12 8.6v11.4M7 11 3.6 9.4M7 15H3.2M7.6 18.6 4.6 21M17 11l3.4-1.6M17 15h3.8M16.4 18.6l3 2.4M10.6 4.4 9 2.4M13.4 4.4 15 2.4"/></svg></button>
+      <p class="sec-cta"><a class="pill pill-solid" href="#contact">Let’s work together</a></p>
     </div>
   </section>
 
@@ -475,6 +488,7 @@
         <div class="stack-side">
           <ul class="used-names"><li data-id="recrify"><button type="button" data-go="recrify">Recrify</button></li><li data-id="arhkaka"><button type="button" data-go="arhkaka">Arhkaka</button></li><li data-id="hiringtracker"><button type="button" data-go="hiringtracker">Hiring Tracker</button></li><li data-id="cleancut"><button type="button" data-go="cleancut">CleanCut</button></li><li data-id="perf"><button type="button" data-go="perf">Web App Performance Tester</button></li></ul>
           <p class="skill-used" aria-live="polite">Point at a skill to see where I used it.</p>
+          <button type="button" class="bug" data-bug="2" aria-label="A hidden bug"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14" rx="5" ry="6.2"/><circle cx="12" cy="6.6" r="2.6"/><path d="M12 8.6v11.4M7 11 3.6 9.4M7 15H3.2M7.6 18.6 4.6 21M17 11l3.4-1.6M17 15h3.8M16.4 18.6l3 2.4M10.6 4.4 9 2.4M13.4 4.4 15 2.4"/></svg></button>
         </div>
       </div>
     </div>
@@ -528,6 +542,7 @@
     </figure>
     <footer class="foot">
       <p>© 2026 Yaseen Abdelrhman</p>
+      <p class="bug-hint">3 bugs are hiding on this page. Can you find them? <button type="button" class="bug" data-bug="3" aria-label="A hidden bug"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14" rx="5" ry="6.2"/><circle cx="12" cy="6.6" r="2.6"/><path d="M12 8.6v11.4M7 11 3.6 9.4M7 15H3.2M7.6 18.6 4.6 21M17 11l3.4-1.6M17 15h3.8M16.4 18.6l3 2.4M10.6 4.4 9 2.4M13.4 4.4 15 2.4"/></svg></button></p>
       <p class="kbd-hint">Press <kbd>?</kbd> for keyboard shortcuts</p>
     </footer>
   </div>
@@ -560,6 +575,76 @@
   </div>
 </div>
 
+<div class="quick" role="dialog" aria-modal="true" aria-labelledby="q-title" hidden>
+  <div class="quick-in">
+    <div class="q-bar"><button type="button" class="q-close">Back to the trip</button></div>
+    <header class="q-head">
+      <h2 id="q-title">Yaseen Abdelrhman</h2>
+      <p class="q-role">Software engineer · Cairo, Egypt</p>
+      <p>I'm looking for a software engineering role, backend or AI-focused. Email is the fastest way to reach me.</p>
+      <p class="q-cta"><a class="q-link q-cv" href="assets/Yaseen_Abdelrhman_CV.pdf" download>Download my CV</a><a class="q-link" href="https://github.com/yaseen369" rel="noopener noreferrer" target="_blank">GitHub<span class="link-sub">github.com/yaseen369</span></a><a class="q-link" href="https://www.linkedin.com/in/yaseen-abdelrhman-905aaa253" rel="noopener noreferrer" target="_blank">LinkedIn<span class="link-sub">Yaseen Abdelrhman</span></a><a class="q-link" href="mailto:yassin.freelance.eng@gmail.com">Email<span class="link-sub">yassin.freelance.eng@gmail.com</span></a><a class="q-link" href="https://wa.me/905488665458" rel="noopener noreferrer" target="_blank">WhatsApp<span class="link-sub">+90 548 866 5458</span></a></p>
+    </header>
+    <section aria-labelledby="q-p"><h3 class="q-h" id="q-p">Projects</h3><article class="q-proj">
+        <h3>Recrify</h3><p class="q-k">Graduation project, 2026</p>
+        <p>AI hiring in Arabic and English: scores resumes, runs the interview, ranks everyone.</p>
+        <p class="q-res">A live app with a hiring board, bulk CV upload with OCR and AI job posts. Its job search also runs as a paid Apify Actor over about 190 company career pages.</p>
+        <p class="q-stack">React, FastAPI, Node.js, PostgreSQL, LLMs, Apify</p>
+        <p class="q-links"><a class="q-link" href="https://recrify.pages.dev" target="_blank" rel="noopener noreferrer">Open the live app <span aria-hidden="true">&nearr;</span></a> <a class="q-link" href="https://github.com/yaseen369/Recrify" target="_blank" rel="noopener noreferrer">App code <span aria-hidden="true">&nearr;</span></a> <a class="q-link" href="https://github.com/yaseen369/apify-job-search" target="_blank" rel="noopener noreferrer">Actor code <span aria-hidden="true">&nearr;</span></a></p>
+      </article>
+<article class="q-proj">
+        <h3>Arhkaka</h3><p class="q-k">Personal project, 2026</p>
+        <p>Party games for friends: one phone makes a room, everyone plays on their own phone.</p>
+        <p class="q-res">13 games in Arabic and English, among them Sudan Estates, with accounts, friends and leaderboards, or quick guest play.</p>
+        <p class="q-stack">React, TypeScript, Cloudflare Workers, WebSockets, WebRTC, Supabase</p>
+        <p class="q-links"><a class="q-link" href="https://arhkaka.yaseen369.workers.dev" target="_blank" rel="noopener noreferrer">Open the live app <span aria-hidden="true">&nearr;</span></a> <a class="q-link" href="https://github.com/yaseen369/arhkaka" target="_blank" rel="noopener noreferrer">View code on GitHub <span aria-hidden="true">&nearr;</span></a></p>
+      </article>
+<article class="q-proj">
+        <h3>Hiring Tracker</h3><p class="q-k">Personal project, 2026</p>
+        <p>One search across nine job sites, every job ranked against your CV, letters written for you.</p>
+        <p class="q-res">A free bilingual web app on Cloudflare Workers, tested and put live by GitHub Actions on every push.</p>
+        <p class="q-stack">Cloudflare Workers, Workers AI, JavaScript, REST APIs, GitHub Actions, Arabic and English</p>
+        <p class="q-links"><a class="q-link" href="https://hiring-tracker.yaseen369.workers.dev" target="_blank" rel="noopener noreferrer">Open the live app <span aria-hidden="true">&nearr;</span></a> <a class="q-link" href="https://github.com/yaseen369/hiring-tracker" target="_blank" rel="noopener noreferrer">View code on GitHub <span aria-hidden="true">&nearr;</span></a></p>
+      </article>
+<article class="q-proj">
+        <h3>CleanCut</h3><p class="q-k">NEU IT Center, 2026</p>
+        <p>Finds swear words in a video and bleeps or mutes them, right in the browser.</p>
+        <p class="q-res">Videos never leave the device. Each word is bleeped or muted and marked on the timeline.</p>
+        <p class="q-stack">Node.js, Express, Whisper, ffmpeg, Web Audio API</p>
+        <p class="q-links"><a class="q-link" href="https://yaseen369.github.io/CleanCut/" target="_blank" rel="noopener noreferrer">Open the live app <span aria-hidden="true">&nearr;</span></a> <a class="q-link" href="https://github.com/yaseen369/CleanCut" target="_blank" rel="noopener noreferrer">View code on GitHub <span aria-hidden="true">&nearr;</span></a></p>
+      </article>
+<article class="q-proj">
+        <h3>Web App Performance Tester</h3><p class="q-k">Personal project, 2025</p>
+        <p>A Python tool that stress-tests any website, API or bot and writes the report.</p>
+        <p class="q-res">A CSV and PDF report. A real run of 506 requests found the site timing out at 10 seconds and caught all 15 broken endpoints.</p>
+        <p class="q-stack">Python, requests, psutil, pandas, matplotlib, SQLite</p>
+        <p class="q-links"><a class="q-link" href="https://github.com/yaseen369/Web-Applications-test" target="_blank" rel="noopener noreferrer">View code on GitHub <span aria-hidden="true">&nearr;</span></a></p>
+      </article></section>
+    <section aria-labelledby="q-x"><h3 class="q-h" id="q-x">Experience and education</h3><ul class="q-list"><li><span class="q-date">2026</span><b>Software Development Trainee</b><span>Near East University IT Center, Nicosia</span><span class="q-d">Built CleanCut, a web app that mutes or bleeps swear words in videos.</span></li>
+<li><span class="q-date">Jun to Aug 2025</span><b>Software Engineering Intern</b><span>Hakeem Engineering Company Ltd., Khartoum</span><span class="q-d">Developed and tested features for the company's project tracking software, built reports and dashboards, and handled requirements analysis and IT support.</span></li>
+<li><span class="q-date">2022 to 2026</span><b>B.Sc. Software Engineering</b><span>Near East University, Nicosia</span><span class="q-d">Graduation project: Recrify, supervised by Prof. Dr. Fadi Al-Turjman.</span></li></ul></section>
+    <section aria-labelledby="q-s"><h3 class="q-h" id="q-s">Skills</h3><ul class="q-list q-skills"><li><b>Languages</b><span>Python, Java, JavaScript, TypeScript, SQL</span></li>
+<li><b>Backend</b><span>FastAPI, Flask, Node.js, Express, REST APIs, WebSockets</span></li>
+<li><b>Frontend</b><span>React, Next.js, Tailwind CSS, HTML and CSS</span></li>
+<li><b>Data and AI</b><span>PostgreSQL, SQLite, Hugging Face APIs, Whisper, Tesseract OCR</span></li><li><b>Languages</b><span>Arabic, English, Turkish</span></li></ul></section>
+    <p class="q-end"><button type="button" class="q-close">Back to the trip</button></p>
+  </div>
+</div>
+
+<div class="loader" aria-hidden="true"><span class="loader-fill"></span><span class="loader-t">Loading the trip…</span></div>
+
+<div class="cookie" role="region" aria-label="Cookies" hidden>
+  <p class="cookie-t"><b>This site uses cookies.</b> Only the chocolate kind. No tracking, I promise.</p>
+  <button type="button" class="cookie-ok">Accept cookies <span aria-hidden="true">🍪</span></button>
+</div>
+
+<div class="badge" role="dialog" aria-modal="false" aria-labelledby="badge-t" hidden>
+  <div class="badge-medal" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><path d="m21 33 8 8 15-17"/></svg></div>
+  <p class="badge-k">Code review</p>
+  <p class="badge-t" id="badge-t">You'd pass my code review.</p>
+  <p class="badge-s">All 3 bugs found. Most reviewers stop at 2.</p>
+  <button type="button" class="pill pill-solid pill-small badge-ok">Thanks</button>
+</div>
+
 <div class="shortcuts" role="dialog" aria-modal="false" aria-labelledby="sc-title" hidden>
   <p id="sc-title" class="sc-title">Keyboard shortcuts</p>
   <dl>
@@ -578,9 +663,11 @@
 <div class="tip" role="tooltip" id="tip" hidden></div>
 
 
-<script src="v/common.js?v=202612310352" defer></script>
-<script src="v/demos.js?v=202612310352" defer></script>
-<script src="v/ship.js?v=202612310352" defer></script>
-<script src="v/voyage.js?v=202612310352" defer></script>
+<script src="v/common.js?v=202612310432" defer></script>
+<script src="v/demos.js?v=202612310432" defer></script>
+<script src="v/ship.js?v=202612310432" defer></script>
+<script src="v/voyage.js?v=202612310432" defer></script>
+<script src="v/ar.js?v=202612310432" defer></script>
+<script src="v/extras.js?v=202612310432" defer></script>
 </body>
 </html>
